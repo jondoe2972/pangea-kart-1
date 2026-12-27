@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Atacama Çölü</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tilt+Warp&family=Bai+Jamjuree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="atacama/kart.css">
+</head>
+<body>
+<div id="k">
+  <main id="yol" tabindex="0" aria-label="Atacama Çölü"></main>
+  <div id="sahne"></div>
+  <div id="el" hidden aria-label="Gece göğü"></div>
+  <div id="kunye" hidden></div>
+  <button id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div>
+<template id="oyunyazi">
+  <div class="yuk"><h2>Işıkları kapat, göğü gör</h2></div>
+  <div class="kol"><output id="yer">Büyük şehir</output><p id="yaz"></p><input id="isik" type="range" min="0" max="100" step="1" value="0" aria-label="Şehir ışıklarını kapat"></div>
+</template>
+<script src="atacama/kart.js"></script>
+<script src="gec.js"></script>
+</body>
+</html>

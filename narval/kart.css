@@ -1,0 +1,37 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#05101e;overflow:hidden;overscroll-behavior:none}
+body{font:500 17px/1.42 "Mulish",sans-serif,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#k{position:fixed;inset:0;margin:0 auto;max-width:560px;overflow:hidden;container-type:size;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#fff}
+#sahne,section{position:absolute;inset:0}
+#sahne{z-index:2;pointer-events:none}
+section{overflow:hidden;visibility:hidden;transform-origin:100% 100%;background:#05101e}
+section>img,section>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+section::before{content:"";position:absolute;inset:0;z-index:1;background:var(--g,none)}section::after{content:"";position:absolute;inset:0;z-index:3;background:#000;opacity:var(--k,0)}
+#yol{position:absolute;inset:0;overflow:hidden scroll;scroll-snap-type:y mandatory;scrollbar-width:none;outline:0}#yol::-webkit-scrollbar{display:none}
+#yol i{display:block;height:100cqh;scroll-snap-align:start;scroll-snap-stop:always}
+#gec{position:absolute;inset:0;width:100%;height:100%;z-index:50}
+h1,h2{line-height:1}
+article{position:absolute;z-index:2;left:7cqw;right:7cqw}section.a article{bottom:max(30px,4.6cqh)}section.u article{top:max(34px,5cqh)}
+section.on article button{pointer-events:auto}
+h2{font-size:min(11cqw,6cqh);letter-spacing:-.035em;margin-bottom:12px;text-wrap:balance}section.u h2{padding-right:52px}
+p{text-wrap:pretty;max-width:33em}
+#kaydir{display:flex;align-items:center;gap:12px;font-weight:700;padding:10px 0;margin-top:4px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#kaydir svg{animation:in 2.2s ease-in-out infinite}@keyframes in{50%{transform:translateY(-5px)}}
+dl{display:grid;gap:14px}dt{font:400 20px/1.15 "Oranienbaum",serif;color:#ffd98a}dd{margin-top:3px;font-size:17px;line-height:1.36}
+.ikili{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.ikili button,.dug{padding:13px 21px;border-radius:99px;font-weight:700;background:#fff;color:#12304e}.ikili button+button{background:#ffffff2e;color:#fff}
+/* oyun */
+section article[data-mod]{inset:0}[data-mod]>div{display:none}[data-mod=bekle] .once,[data-mod=oyna] .ust,[data-mod=bitti] .sonuc{display:block}
+.once,.sonuc{position:absolute;left:0;right:0;bottom:0;padding:90px 7cqw max(30px,4.6cqh);background:linear-gradient(#05101e00,#05101ef0 40%)}.sonuc{animation:gel .6s both}@keyframes gel{from{opacity:0;transform:translateY(20px)}}.dug{margin-top:16px}
+.ust{position:absolute;left:7cqw;top:max(20px,3.4cqh);text-shadow:0 1px 10px #04101a}.var{font:400 min(10cqw,6cqh)/1 "Oranienbaum",serif;font-variant-numeric:tabular-nums}.ust span{font-weight:600;margin-left:8px;font-size:19px}
+#el{position:absolute;inset:80px 0 0;z-index:3;touch-action:none;cursor:pointer}
+#kapat{position:absolute;right:10px;top:max(12px,2.4cqh);width:48px;height:48px;display:grid;place-items:center;filter:drop-shadow(0 0 5px #0008);z-index:5}
+#kunye{position:absolute;inset:0;z-index:4;background:#05101ef7;overflow:auto;padding:max(30px,5cqh) 7cqw 40px}#kunye ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:16px}
+[hidden]{display:none!important}:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){#kaydir svg,h1 i,.sonuc{animation:none}}
+/* Narval */
+h1{font:400 min(30cqw,16cqh)/.86 "Oranienbaum",serif;margin:0 0 14px -.02em}h1 span{display:block}
+h2{font:400 min(12.4cqw,6.6cqh)/.98 "Oranienbaum",serif;margin-bottom:12px;text-wrap:balance}section.u h2{padding-right:52px;margin-bottom:min(18px,2.2cqh)}
+article p+p{margin-top:9px}section.u p,section.u dd,section.u dt{text-shadow:0 1px 8px #05101e}dl{gap:min(15px,1.8cqh)}dd{font-size:min(16.5px,2.25cqh);line-height:1.38}
+#sahne{background:#05101e}h1{letter-spacing:-.035em}h2{letter-spacing:-.018em}article p{font-size:min(18px,2.5cqh);line-height:1.42}article dt{font:400 min(25px,3.3cqh)/1.1 "Oranienbaum",serif;margin-bottom:2px}article dl{margin-top:min(15px,1.8cqh)}.ikili button:first-child{background:#ffd98a;color:#1c1405}#sahne section:nth-of-type(2) article{inset:0}.alt{position:absolute;left:0;right:0;bottom:0;padding:90px 7cqw max(30px,4.6cqh);background:linear-gradient(#05101e00,#05101ef5 90px)}.tuv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#dis{position:absolute;left:50%;top:50%;height:auto;transform-origin:50% 50%;filter:drop-shadow(0 10px 22px #000b)}#ust_,#alt_{position:absolute;left:0;right:0}#ust_{top:0;height:56%}#alt_{bottom:0;height:52%}#ust_ i{float:right;width:100%;height:100%;shape-outside:polygon(100% 0,96% 0,50% 100%,100% 100%)}#alt_ i{float:left;width:100%;height:100%;shape-outside:polygon(0 0,59% 0,10% 100%,0 100%)}#ust_ div,#alt_ div{height:100%}#ust_ div{padding-left:7cqw}#alt_ div{padding-right:6cqw}#ust_ s{display:block;width:1px;height:max(66px,9cqh)}#alt_ s{display:block;width:1px;height:15%}#ust_ h2{margin:0 0 .35em}#ust_ p,#alt_ p{margin:0 0 .6em}#met{position:absolute;left:0;right:0;top:max(58px,7.6cqh);text-align:center;font:400 min(23cqw,12cqh)/.95 "Oranienbaum",serif;color:#fff;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;pointer-events:none}#met small{display:block;font:700 16px/1.3 "Mulish";letter-spacing:0}

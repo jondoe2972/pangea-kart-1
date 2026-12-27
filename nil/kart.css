@@ -1,0 +1,53 @@
+/* Nil Nehri: açık papirüs yeşili zemin, kara toprak yazı, nilüfer moru vurgu */
+#k{--pap:#dee5c4;--top:#241b10;--nil:#5a3fb0;--u:var(--top);--d:var(--top);background:var(--pap);color:var(--top);font-family:"Catamaran",system-ui,sans-serif;font-weight:500}
+.s{background:var(--pap)}
+h1,h2,.b b,#yak,#bas,#soz.buyuk,#kol b,#gecd,#kaynak h3,#liste button{font-family:"Amarante",Georgia,serif;font-weight:400;font-synthesis:none}
+h1{line-height:.86;letter-spacing:-.01em}h1 span{display:block;font-size:92px}h1 span+span{font-size:84px;margin-top:4px}
+h2{font-size:35px;line-height:1.02;letter-spacing:.002em}
+.yz{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:62px 24px 70px;pointer-events:none}
+.yz p{font-size:18.5px;line-height:1.36;text-wrap:pretty;margin-top:9px}
+.b{margin-top:10px}.b b{display:block;font-size:58px;line-height:.95;color:var(--nil)}.b p{margin-top:7px}
+.zm,#sahne{position:absolute;inset:0;width:100%;height:100%}.zm{pointer-events:none;z-index:1}
+.et{position:absolute;z-index:3;left:24px;bottom:24px;max-width:calc(100% - 146px);font-size:14.5px;line-height:1.16;pointer-events:none}
+#kapat,#menu,#gecd{color:var(--u)}#geri,#ileri,.et{color:var(--d)}
+#gecd{filter:none;font-size:20px}#gecd::before{background:#0003}
+/* kapak */
+#kapak .f{object-position:100% 0}#kapak .yz{padding-bottom:58px}#kapak p{font-size:19.5px;line-height:1.3;max-width:235px;margin-top:12px}
+/* çiçek */
+#k[data-s=cicek]{--u:#f4f6e4;--d:#f4f6e4}#cicek{background:#000}#cicek .yz{color:#f7f8ea;padding-top:58px;padding-bottom:64px}
+#k[data-s=cicek] :is(#kapat,#menu,#geri,#ileri){filter:drop-shadow(0 0 4px #0008)}
+#cicek .yz{background:linear-gradient(0deg,#1f1006b3,#1f100600 17%)}#bas:not([hidden])~.et{max-width:calc(100% - 205px)}#cicek .et{text-shadow:0 0 8px #000,0 0 3px #000}
+#yedek{position:absolute;inset:0}#yedek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#yedek img+img{transition:opacity .5s}#yedek.gece img+img{opacity:0}
+#sahne{background:#000}
+#soz{font-size:22px!important;line-height:1.24!important;margin-top:0!important;max-width:345px;transition:opacity .25s;text-shadow:0 0 16px #000a,0 1px 4px #0009}#soz.buyuk{font-size:35px!important;line-height:1!important}
+#alt2{font-size:17px!important;line-height:1.3!important;margin-top:6px!important;max-width:335px;transition:opacity .25s;text-shadow:0 0 12px #000c,0 1px 3px #000b}#soz.git,#alt2.git{opacity:0}#alt2:empty{display:none}
+#cicek .a{min-height:74px;display:flex;flex-direction:column;justify-content:flex-end}
+#yak{pointer-events:auto;align-self:flex-start;font-size:27px;line-height:1;padding:15px 24px 16px;color:#241b10;background:#e3eac9;border-radius:3px 26px 3px 26px;box-shadow:0 6px 26px #0007;animation:nef 2.6s ease-in-out infinite}
+@keyframes nef{50%{box-shadow:0 6px 26px #0007,0 0 0 9px #e3eac933}}
+#gun{position:relative;height:56px;outline-offset:6px}#gun::before{content:"";position:absolute;left:0;right:0;bottom:12px;height:2px;background:linear-gradient(90deg,#ffe9a8,#f0a35ecc 55%,#8b7be0cc);border-radius:2px}
+#gun span{position:absolute;right:0;top:0;font-size:17px;font-weight:700;text-shadow:0 0 10px #000,0 0 3px #000;transition:opacity .3s}.gunduz #gun span{opacity:0}
+#gun i{position:absolute;bottom:0;right:calc(var(--g,0)*(100% - 26px));width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,#ffe08a 60%,#ffb84d);box-shadow:0 0 22px 5px #ffcf6e99}
+#bas{position:absolute;z-index:4;right:114px;bottom:10px;height:46px;padding:0 12px;font-size:19px;color:#f7f8ea;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;text-shadow:0 0 8px #000,0 0 3px #000}
+#yer{position:absolute;inset:0;z-index:1;pointer-events:none;color:#fff7e2;font-weight:700;font-size:16px;line-height:1}
+#yer span{position:absolute;left:0;top:0;opacity:0;transition:opacity .5s;white-space:nowrap;text-shadow:0 0 9px #000,0 0 4px #000,0 0 2px #000}#yer span.v{opacity:1}
+#yer span::before{content:"";position:absolute;left:0;top:0;height:1.5px;width:20px;background:#fff7e2cc}
+#yer .ys{margin:-8px 0 0 36px}#yer .ys::before{left:-28px;top:8px}
+#yer .yl{margin:-8px 0 0 -36px;translate:-100% 0}#yer .yl::before{left:auto;right:-28px;top:8px}
+#yer .yu{font-size:14.5px;margin:-36px 0 0 0;translate:-50% 0}#yer .yu::before{left:50%;top:17px;width:1.5px;height:14px}
+/* öbür sayfalar */
+#serit .f{height:64%;object-position:34% 40%}
+#k[data-s=uzun]{--u:#fff;--d:#fff}#uzun .f{object-position:62% 100%}#uzun .yz{background:linear-gradient(#0a5a9900,#0a5a9959 38%,#0a5a9900 60%);color:#fff;text-shadow:0 0 12px #0a4f86,0 0 3px #0a4f86}
+.ik{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ik .b{margin-top:14px}.ik .b b{font-size:36px;color:#ffe9b8;white-space:nowrap}
+#kuzey .f{top:auto;bottom:0;height:62%;object-position:46% 100%}#k[data-s=kuzey]{--d:#fff}#kuzey .et{text-shadow:0 0 9px #12200e,0 0 3px #12200e}
+#hartum .f{height:66%;object-position:40% 62%}#kol{position:absolute;inset:0;z-index:1;pointer-events:none}#kol b{position:absolute;left:0;top:0;font-size:25px;line-height:1;color:#fff;white-space:nowrap;text-shadow:0 0 10px #1d2410,0 0 4px #1d2410,0 0 2px #1d2410}
+#takvim .f{top:auto;bottom:0;height:64%;object-position:40% 70%}#k[data-s=takvim]{--d:#fff}#takvim .yz{background:linear-gradient(0deg,#1d130ae6,#1d130a99 17%,#1d130a00 36%)}#takvim .kck{color:#fff;font-weight:700;font-size:17.5px;max-width:270px;text-shadow:0 0 12px #160d05,0 0 5px #160d05,0 0 2px #160d05}
+#baraj .f{height:62%;object-position:52% 26%}
+#k[data-s=timsah]{--u:#f2f6e2;--d:#f2f6e2}#timsah{background:#10170b}#timsah .f{object-position:50% 47%}#timsah .yz{color:#f4f8e6;text-shadow:0 0 12px #0a1006}#timsah .a{padding-bottom:22px}
+#k[data-s=soru]{--u:#fff}#soru .f{height:38%;object-position:50% 90%}#soru .yz{padding:30vh 0 62px;justify-content:flex-start}#soru .a{display:flex;flex-direction:column;min-height:0;flex:1;pointer-events:auto}#soru h2{padding:0 24px;margin-top:22px}
+#soru .sss{position:static;flex:1;min-height:0;padding:4px 24px 6px}.sss button{font-size:19px;font-weight:700;padding:8px 0;min-height:44px}.sss button::after{background:var(--nil);border-radius:2px 14px 2px 14px;width:15px;height:15px;transition:border-radius .3s}.sss button[aria-expanded=true]::after{border-radius:14px 2px 14px 2px}.sss p{font-size:18px;margin-top:0;line-height:1.34}
+#kay{margin:2px 24px 0;align-self:flex-start;font-size:17px;color:var(--top);text-decoration-color:var(--nil);pointer-events:auto}
+#kaynak,#liste{background:var(--pap);color:var(--top)}#kaynak h3{font-size:25px}#liste button[aria-current=true]{color:var(--nil)}
+.liste :is(#kapat,#menu),.kay-acik #kapat{color:var(--top)!important;filter:none!important}
+@media(min-height:840px){h1 span{font-size:106px}h1 span+span{font-size:97px}#kapak p{font-size:21px;max-width:260px}h2{font-size:40px}.yz p{font-size:20px}.b b{font-size:66px}.ik .b b{font-size:40px}#soz{font-size:24px!important}#soz.buyuk{font-size:39px!important}#alt2{font-size:18.5px!important}.sss button{font-size:20.5px;padding:10px 0}.sss p{font-size:19px}}
+@media(max-width:360px),(max-height:620px){h1 span{font-size:70px}h1 span+span{font-size:62px}#kapak p{font-size:17px;max-width:190px;line-height:1.24;margin-top:8px}#kapak .yz{padding-bottom:50px}h2{font-size:28px}.yz{padding-left:20px;padding-right:20px;padding-top:56px;padding-bottom:60px}.yz p{font-size:16.5px;line-height:1.3;margin-top:6px}.b{margin-top:6px}.b b{font-size:42px}.ik .b b{font-size:29px}#soz{font-size:18px!important}#soz.buyuk{font-size:29px!important}#alt2{font-size:16px!important}#yak{font-size:23px;padding:12px 20px 13px}#cicek .yz{padding-top:52px;padding-bottom:58px}#soru .yz{padding:25vh 0 56px}#soru h2{padding:0 20px}#soru .sss{padding:2px 20px 4px}.sss button{font-size:17.5px;padding:4px 0;min-height:38px}.sss p{font-size:16.5px}#kay{margin-left:20px}.et{left:20px;font-size:13.5px}#serit .f{height:58%}#hartum .f{height:56%}#baraj .f{height:54%}#kuzey .f{height:58%}#takvim .f{height:56%}#takvim .yz{background:linear-gradient(0deg,#1d130ae6,#1d130a99 17%,#1d130a00 36%)}#takvim .kck{font-size:16px;max-width:215px}#kol b{font-size:21px}#gun span{font-size:16px}#yer .yu{margin-top:17px;font-size:13.5px}#yer .yu::before{top:-15px}}
+@media(prefers-reduced-motion:reduce){#yak{animation:none}#yedek img+img{transition:none}}

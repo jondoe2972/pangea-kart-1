@@ -1,0 +1,31 @@
+/* Lascaux: mangan siyahı, aşı boyası kızılı, sarı toprak, kalsit beyazı. Başlıklar yontma harfli */
+#k{--mn:#14100f;--kz:#8b1f12;--sr:#e0a024;--ks:#f4f4f1;background:#060302;color:var(--ks);font:500 19px/1.38 Hind,system-ui,sans-serif}.s{background:var(--mn)}
+h1,h2,h3,#liste button,.zam b,#ad{font-family:Risque,"Trebuchet MS",sans-serif;font-weight:400;line-height:1.02}
+h2{font-size:min(11.8vw,7.4vh,72px);text-wrap:balance}@media(min-aspect-ratio:3/4){h2{font-size:min(6.8vh,60px)}}
+small{display:block;font-size:14px;line-height:1.3;margin-top:8px;opacity:.82}
+#kapat svg,#menu svg,#geri svg,#ileri svg{stroke-width:2.3}#kapat,#menu,#geri,#ileri{filter:drop-shadow(0 1px 3px #000c)}
+.yuva{position:absolute;inset:0;background:#060302}.gk{position:absolute;inset:0;width:100%;height:100%;-webkit-touch-callout:none}#gez .yuva{touch-action:none}
+#kapak h1{position:absolute;z-index:2;left:22px;right:22px;top:max(58px,7.4vh);font-size:min(20.500vw,11.600vh,118px);line-height:.9;color:var(--ks);text-shadow:0 0 24px #000,0 2px 10px #000;pointer-events:none}
+#kapak p{position:absolute;z-index:2;left:22px;right:70px;bottom:24px;font-size:19px;text-shadow:0 0 12px #000,0 0 4px #000;pointer-events:none}#kapak::after{content:"";position:absolute;inset:auto 0 0;height:230px;background:linear-gradient(#06030200,#060302e6 62%);pointer-events:none}
+.ub{position:absolute;z-index:2;left:22px;right:22px;top:60px;pointer-events:none;transition:opacity .5s;text-shadow:0 0 16px #000,0 0 6px #000}.tut .ub{opacity:0}
+#gez::after{content:"";position:absolute;inset:auto 0 0;height:170px;background:linear-gradient(#06030200,#060302d9 60%);pointer-events:none}
+#alt{position:absolute;z-index:3;left:22px;right:116px;bottom:20px;pointer-events:none;text-shadow:0 0 10px #000,0 0 4px #000}#alt small{margin:0 0 3px;color:#f2b65a;opacity:1}#alt p{min-height:2.76em}
+#ad{position:absolute;z-index:2;translate:-50% -100%;font-size:25px;color:#ffe2b0;text-shadow:0 0 10px #000,0 0 3px #000,0 1px 2px #000;white-space:nowrap;opacity:0;transition:opacity .6s;pointer-events:none}#ad.v{opacity:1}
+/* hayvanın bütün göründüğü sayfalar: başlık, kaya kesiti gibi kenarlı resim, yazı */
+.bnt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:58px 0 62px}.bnt h2,.bnt>div{padding:0 22px}.bnt figure{margin:0;aspect-ratio:var(--o,4/3);max-height:48%;width:100%;overflow:hidden}.bnt img{width:100%;height:100%;object-fit:cover;
+ --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M0 12L22 7L41 11L60 3L88 8L117 2L139 9L171 5L196 11L228 4L259 8L281 1L312 7L344 3L369 10L400 5L400 289L377 295L351 290L322 298L290 292L262 296L231 289L203 297L172 293L148 299L117 291L86 296L58 290L31 297L0 291Z'/%3E%3C/svg%3E");-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+#neden{background:var(--kz)}#kim{background:#c98512;color:#170d05}#gorme{background:#fff;color:#1a1210}#boya{background:#a3280f}#hareket{background:#1f1a19}#hareket h2{color:var(--sr)}#kim{--o:1.62}#hareket{--o:1.72}#gorme img{object-fit:contain;--m:none}#gorme{--o:1.38}#gorme h2{color:var(--kz)}#neden,#boya{--o:1.38}
+#gorme.acik~:is(#kapat,#menu,#geri,#ileri),#kim.acik~:is(#kapat,#menu,#geri,#ileri){color:#1a1210;filter:none}
+/* fotoğraf sayfaları: yazı kayanın üstünde, kenarı mağara ağzı gibi girintili */
+.pn{padding-left:22px;padding-right:22px}.alt .pn{background:var(--c1);padding-top:6px;padding-bottom:62px}.alt .pn::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:30px;background:var(--c1);-webkit-mask:var(--ky) 0 0/100% 100% no-repeat;mask:var(--ky) 0 0/100% 100% no-repeat}
+#k{--ky:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath d='M0 9L16 4L31 12L49 8L66 17L84 14L103 22L127 18L149 25L174 20L196 26L221 21L243 25L262 17L287 20L306 11L329 15L347 6L366 10L383 2L400 7L400 30L0 30Z'/%3E%3C/svg%3E")}
+.foto.alt .f{height:calc(100% - var(--ph,240px) + 2px)}
+#bulus{--c1:#1d2a18}#kapandi{--c1:#241510}#bugun{--c1:#8b1f12}#son{--c1:#7a1d10}#kapandi h2{color:#ffc35c}.pn p{margin-top:8px}
+#akraba{background:#2a1713}#akraba>.kay{inset:0 0 60px;padding-bottom:16px}#akraba h2{font-size:min(10.4vw,6.6vh,60px);white-space:nowrap;margin-bottom:14px}#akraba article{display:grid;grid-template-columns:47% 1fr;gap:14px;align-items:center;margin-bottom:12px}#akraba article img{width:100%;height:min(23.500vh,200px)}#akraba article>div{padding:0 16px 0 0}#akraba h3{font-size:min(6.6vw,30px);color:var(--sr);margin-bottom:3px}#akraba p{font-size:.93em;line-height:1.3}
+#zaman{background:#8b1f12}.zam li{margin-bottom:min(11px,1.5vh)}.zam b{font-size:min(7.4vw,32px);color:#ffc35c}
+#sss{background:#d9971d;color:#170d05;--st:max(116px,min(30vw,148px))}.sss button{font-size:19px}.sss button::after{background:var(--kz);width:17px;height:14px;border-radius:52% 48% 40% 60%/60% 44% 56% 40%}.sss div p{opacity:0;transition:opacity .25s}.sss div.a p{opacity:1}#sss h2{white-space:nowrap}
+#sss.acik~:is(#kapat,#menu,#geri,#ileri){color:#170d05;filter:none}
+#liste{background:#14100f}#liste button{font-size:min(23px,2.9vh)}#liste [aria-current=true]{color:var(--sr)}#kaynak{background:#14100f}#kaynak h3{font-size:30px;color:var(--sr)}
+
+@media(max-width:360px){#k{font-size:16.500px}#kapak p{font-size:16.500px}h2{font-size:min(11vw,6.6vh)}small{font-size:13px;margin-top:5px}.bnt{padding:52px 0 58px}#alt p{font-size:16px}}
+@media(min-height:860px) and (max-aspect-ratio:3/4){#k,#kapak p{font-size:20.500px}}

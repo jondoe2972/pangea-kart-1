@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Arşimet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito+Sans:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ars/kart.css">
+</head>
+<body>
+<div id="k">
+  <main id="yol" tabindex="0" aria-label="Arşimet"></main>
+  <div id="sahne"></div>
+  <div id="el" hidden aria-label="Daire çizme oyunu"></div>
+  <div id="kunye" hidden></div>
+  <button id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div>
+<template id="oyunyazi">
+<div class="once"><h2>Kusursuz bir daire çizebilir misin?</h2><p>Arşimet yere daireler çizip uzun uzun incelerdi. Sen de tek seferde, elinle bir daire çiz. Kaçta kaç doğru olduğunu görelim.</p><button class="dg basla">Dene</button></div>
+<div class="ust"><p class="soz">Parmağını kaldırmadan büyük bir daire çiz.</p></div>
+<div class="sonuc"><h2>Dairenin sırrı</h2><p>Arşimet dairenin içine ve dışına 96 kenarlı şekiller yerleştirip kenarlarını hesapladı. Pi sayısını böylece 3,14 diye buldu. Okulda bugün de bu sayıyı kullanıyoruz.</p><button class="dg ik tekrar">Yeniden çiz</button></div>
+</template>
+<script src="ars/kart.js"></script>
+<script src="gec.js"></script>
+</body>
+</html>

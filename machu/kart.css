@@ -1,0 +1,25 @@
+#k{background:#0d2f2a;color:#fff;font:500 18.500px/1.4 Sen,system-ui,sans-serif}.s{background:#0d2f2a}
+h1,h2,h3{font-family:"Bakbak One",Sen,sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.012em}
+h2{font-size:min(10.400vw,6.200vh,66px);text-wrap:balance}@media(min-aspect-ratio:3/4){h2{font-size:min(6.200vh,60px)}}
+#kapat svg,#menu svg,#geri svg,#ileri svg{stroke-width:2.6;stroke-linecap:square;stroke-linejoin:miter}#kapat,#menu,#geri,#ileri{filter:drop-shadow(0 1px 4px #000b)}
+canvas.gk{position:absolute;inset:0;width:100%;height:100%;-webkit-touch-callout:none;background:url(kapak.webp) 50% 62%/cover}
+#kapak h1{position:absolute;z-index:2;left:20px;right:20px;top:max(56px,7.500vh);font-size:min(22.500vw,13vh,150px);line-height:.86;letter-spacing:-.025em;color:#e6ff3d;text-shadow:0 3px 30px #06201ecc,0 0 3px #06201e66;pointer-events:none}
+#kapak::after{content:"";position:absolute;inset:auto 0 0;height:210px;background:linear-gradient(#08201c00,#08201ce6 62%);pointer-events:none}#kapak p{position:absolute;z-index:2;left:22px;right:76px;bottom:26px;font-size:19px;line-height:1.34;pointer-events:none;text-wrap:pretty}
+/* pano: teras basamakları */
+.pn{padding:0 24px}.pn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c1)}.pn::after{content:"";position:absolute;left:0;right:0;height:73px;z-index:-1;background:var(--c1);clip-path:var(--b)}
+.b1{--b:polygon(0 100%,0 76%,28% 76%,28% 51%,55% 51%,55% 26%,80% 26%,80% 0,100% 0,100% 100%)}
+.b2{--b:polygon(0 0,100% 0,100% 100%,82% 100%,82% 66%,60% 66%,60% 33%,34% 33%,34% 8%,0 8%)}
+.b3{--b:polygon(0 100%,0 0,17% 0,17% 26%,40% 26%,40% 51%,70% 51%,70% 76%,100% 76%,100% 100%)}
+.alt .pn{padding-top:4px;padding-bottom:70px}.alt .pn::after{top:-72px}.ust .pn{padding-top:62px;padding-bottom:0}.ust .pn::after{bottom:-72px}
+.foto.alt .f{height:calc(100% - var(--ph,220px) + 20px)}.foto.ust .f{top:auto;bottom:0;height:calc(100% - var(--ph,220px) + 10px)}
+#tas{--c1:#c4125a}#deprem{--c1:#dff53a;--y:#0b2b22}#teras{--c1:#0c4632}#su{--c1:#3423b0}#ad{--c1:#c4125a}#bingham{--c1:#0a5a63}#lama{--c1:#dff53a;--y:#0b2b22}#inti{--c1:#3423b0}#son{--c1:#0c4632}
+#teras h2,#son h2,#bingham h2,#su h2{color:#e6ff3d}
+#akraba{background:#0a5a63}#akraba article{margin-bottom:18px}#akraba article img{height:min(48vw,240px);clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),72% calc(100% - 30px),72% calc(100% - 15px),38% calc(100% - 15px),38% 100%,0 100%)}#akraba h3{font-size:min(7.600vw,34px);color:#e6ff3d}
+#zaman{background:#8d0d43}.zam li{margin-bottom:min(11px,1.500vh)}.zam b{font:400 min(7vw,30px)/1.02 "Bakbak One",sans-serif;color:#e6ff3d}
+#sss{background:#0c4632;--st:max(112px,min(29vw,142px))}#sss h2{white-space:nowrap;color:#e6ff3d}.sss button::after{background:#e6ff3d;border-radius:0;width:20px;height:18px;clip-path:polygon(0 100%,0 66%,33% 66%,33% 33%,66% 33%,66% 0,100% 0,100% 100%)}
+#liste{background:#0d2f2a}#liste button{font:400 min(22px,2.900vh)/1.05 "Bakbak One",sans-serif}#liste [aria-current=true]{color:#e6ff3d}#kaynak{background:#0d2f2a}#kaynak h3{font-size:28px;color:#e6ff3d}
+@media(max-width:360px){#k{font-size:16px}#kapak p{font-size:16.500px;bottom:22px}#kapak h1{top:50px}.pn::after{height:49px}.alt .pn::after{top:-48px}.ust .pn::after{bottom:-48px}.ust .pn{padding-top:56px}}
+#kapak small{display:block;font-size:16px;font-weight:700;color:#e6ff3d;margin-top:5px}
+#k[data-s=deprem] :is(#kapat,#menu),#k[data-s=lama] :is(#geri,#ileri){color:#0b2b22;filter:none}
+#sss{background:linear-gradient(#0a5a63 0 0) 100% 100%/24% 25% no-repeat,linear-gradient(#0a5a63 0 0) 100% 100%/50% 19% no-repeat,linear-gradient(#0a5a63 0 0) 100% 100%/75% 13% no-repeat,linear-gradient(#0a5a63 0 0) 0 100%/100% 7% no-repeat,#0c4632}
+#kapak::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:110px;background:linear-gradient(#08201cb3,#08201c00);pointer-events:none}

@@ -1,0 +1,41 @@
+'use strict';
+const $=(s,e=document)=>e.querySelector(s),FOT=[["Kapak", "CEphoto, Uwe Aranas, CC BY-SA 3.0, Wikimedia Commons"], ["Havadan", "Yazarı bilinmiyor, CC0, Wikimedia Commons"], ["Merdiven", "Gunawan Kartapranata, CC BY-SA 3.0, Wikimedia Commons"], ["Gemi kabartması", "MichaelJLowe, CC BY-SA 2.5, Wikimedia Commons"], ["Gemi maketi", "Naval Scene, CC BY 4.0, Wikimedia Commons"], ["1800’lerin sonu", "Woodbury & Page (Batavia), CC BY 4.0, Wikimedia Commons"], ["Eski hava fotoğrafı", "UNESCO, CC BY-SA 3.0 igo, Wikimedia Commons"], ["Taş oluk", "Edogang1, CC0, Wikimedia Commons"], ["Taş çanlar", "Heaven's Army (uploader at EN.Wikipedia), CC BY 3.0, Wikimedia Commons"], ["Gün doğumu", "Christopher Michel, CC BY-SA 4.0, Wikimedia Commons"]],OY=-1,NOT='Fotoğraflar ekrana göre kırpıldı. Gemi kabartmasının, 1800’lerin sonundaki fotoğrafın ve eski hava fotoğrafının renkleri değiştirildi. Gemi maketi, denize açılan kopyanın kendisi değil. 1814’ten kalma fotoğraf yok; yapının ağaçlar arasındaki görüntüsü daha sonra çekildi.';
+const S=[
+['kapak','<h1>Borobudur</h1><div class="alt"><b>Bu dev taş yapı yüzyıllar boyunca kül ve orman altında unutuldu.</b><button id="kaydir" data-git="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>Yukarı kaydır</button></div>','x','linear-gradient(#1d223600 60%,#1d2236e6 84%)'],
+['tas','<h2>İki milyona yakın taş, hiç harç yok</h2><p>Borobudur, Endonezya’nın Java adasında. 1.200 yıl kadar önce yapıldı. Bir kenarı bir futbol sahasından uzun.</p><p>Taşları birbirine yapıştıran hiçbir şey yok. Birinin çıkıntısı ötekinin oyuğuna oturuyor. Yapı böyle ayakta duruyor.</p>','a','linear-gradient(#2b211400 40%,#2b2114f0 62%)'],
+['kat','<h2>Dokuz kat çıkıyorsun</h2><p>Dik merdivenler seni kattan kata götürüyor. Koridorların duvarları oyma resimlerle kaplı. Hikâye anlatan resimlerin toplam uzunluğu 3 kilometreye yakın.</p><p>Bu kapının kemeri de harçsız. Taşlar iki yandan azar azar öne çıkarak ortada buluşuyor.</p>','a','linear-gradient(#1d223600 44%,#1d2236f0 65%)'],
+['gemi','<h2>Duvardaki gemi denize indi</h2><p>Üstteki resim duvara 1.200 yıl kadar önce oyuldu. 2003’te bu resme bakılarak gerçek bir gemi yapıldı.</p><p>Gemi Endonezya’dan yola çıktı, Hint Okyanusu’nu geçti ve Afrika’nın öbür yanındaki Gana’ya vardı. Bugün Borobudur’un yanındaki müzede duruyor.</p>','x','none'],
+['kul','<h2>Neden bırakıp gittiler?</h2><p>Kesin yanıtı bilen yok. 900’lerde Java’nın merkezi adanın doğusuna taşındı. Bunda yanardağların payı olduğu sanılıyor.</p><p>Merapi Yanardağı yapıya yalnız 28 kilometre uzakta. Boş kalan taşların üstünü zamanla kül, toprak ve ağaçlar örttü.</p>','u','none'],
+['orman','<h2>200 kişi ormanı kazdı</h2><p>1814’te adayı yöneten İngiliz Raffles, ormanın içinde büyük bir yapı olduğunu duydu. Mühendis Cornelius’u gönderdi.</p><p>200 işçi ağaçları kesti, çalıları yaktı, toprağı taşıdı. İki ay sonra Borobudur yeniden görünüyordu. Köylüler ise orada bir şey olduğunu hep biliyordu.</p>','x','none'],
+['su','<h2>Bir milyon taş söküldü</h2><p>Yağmur yapının içine sızıyor, duvarları eğiyordu. Gördüğün taş ağız, suyu dışarı atan eski oluklardan biri.</p><p>1975’te büyük onarım başladı. Bir milyondan fazla taş söküldü, numaralandı, temizlendi ve yerine kondu. Altına yeni su yolları döşendi. İş 1982’ye kadar sürdü.</p>','u','none'],
+['can','<h2>Şimdi terlikle geziliyor</h2><p>Milyonlarca ayakkabı merdivenleri aşındırdı. Artık yukarı günde en çok 1.200 kişi çıkabiliyor. Herkese bambudan yumuşak bir terlik veriliyor.</p><p>En üstte böyle 72 delikli taş çan var.</p>','u','linear-gradient(#cfeaf5 24%,#cfeaf500 48%)'],
+['son','<h2>Kül bir kez daha yağdı</h2><p>Merapi 2010’da patladı. Yapının üstünü iki buçuk santim kül kapladı. Ekipler taşları tek tek temizledi, tıkanan su yolları için 55 bin taşı yeniden söktü.</p><p>Borobudur bu kez unutulmadı.</p><div class="ikili"><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a','linear-gradient(#1a0d1200 44%,#1a0d12ee 64%)']];
+/* ortak iskelet: sayfalar, kaydırma, künye. Her kart kendi kes() ve ust() geçişini verir */
+const sah=$('#sahne'),yol=$('#yol'),L=[],KLS=document.currentScript.src.replace(/^.*\/([^/]+)\/kart\.js.*$/,'$1');
+S.forEach(([f,h,yer,g],i)=>{const z=document.createElement('section'),m=i===OY?document.createElement('canvas'):new Image;if(i===OY)m.id='oyun';else m.alt='';z.className=yer;z.style.zIndex=20-i;if(g)z.style.setProperty('--g',g);z.append(m);
+  const t=document.createElement('article');t.innerHTML=i===OY?$('#oyunyazi').innerHTML:h;z.append(t);sah.append(z);L.push({z,m,f,t});yol.append(document.createElement('i'))});
+const gec=document.createElement('canvas'),kx=gec.getContext('2d');gec.id='gec';sah.append(gec);
+const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,behavior:yumusak?'smooth':'instant'})}};
+const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
+function ciz(){
+  const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
+  const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
+}
+addEventListener('resize',()=>{KB.p=-1});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-git]');if(b)KB.git(+b.dataset.git,Math.abs(+b.dataset.git-KB.p)<1.5)});
+$('#kac').onclick=()=>{const k=$('#kunye');k.hidden=false;k.innerHTML=`<h2>Fotoğraflar</h2><p>${NOT}</p><ul></ul>`;FOT.forEach(f=>{const l=document.createElement('li');l.textContent=f[0]+': '+f[1];$('ul',k).append(l)})};
+$('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}if(parent!==window)parent.postMessage('kart-kapat','*');else if(history.length>1)history.back();else location.href='index.html'};
+const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
+/* geçiş: iki yandan gelen taşlar ortada birbirine kenetlenir, harçsız duvar aşağıdan yukarı örülür; sonra duvar yere iner, arkasında yeni sayfa */
+const TAS=new Image;TAS.src=KLS+'/doku.webp';const SR=9,KP=.56;
+function kes(z,yeni,e,n,W,H){z.style.setProperty('--k',0);if(yeni)z.style.clipPath=e<KP?'inset(100% 0 0 0)':'none'}
+/* sol taşın sağ ucu: dişli kenar; sağ taş bunun tersi */
+const dis=(c,x,y,h,d)=>{c.lineTo(x,y+h*.28);c.lineTo(x+d,y+h*.2);c.lineTo(x+d,y+h*.8);c.lineTo(x,y+h*.72)};
+function tas(c,s,W,h,y,r,kay){const x=W*(.3+.4*rast(r+3)),d=h*.34;c.save();c.translate(s*kay,y);c.beginPath();if(s<0){c.moveTo(-60,0);c.lineTo(x,0);dis(c,x,0,h,d);c.lineTo(x,h);c.lineTo(-60,h)}else{c.moveTo(W+60,0);c.lineTo(x,0);dis(c,x,0,h,d);c.lineTo(x,h);c.lineTo(W+60,h)}c.closePath();c.save();c.clip();
+ const g=h*1.12*3.37,o=-60-rast(r*7+s)*g*.5;for(let q=o;q<W+60;q+=g)c.drawImage(TAS,q,-h*.06,g+1,h*1.12);const p=rast(r*3+s);c.fillStyle=`rgba(${p>.5?'10,14,24':'255,235,210'},${.08+.16*Math.abs(p-.5)})`;c.fillRect(-60,0,W+120,h);
+ c.fillStyle='#fff3';c.fillRect(-60,0,W+120,1.5);c.fillStyle='#0007';c.fillRect(-60,h-2.5,W+120,2.5);c.restore();c.lineWidth=1.6;c.strokeStyle='#0a0c14aa';c.stroke();c.restore()}
+function ust(c,e,n,W,H){if(!TAS.complete||!TAS.naturalWidth)return;const h=H/SR,in_=e<KP?0:yum(sin(0,1,(e-KP)/(1-KP)))*(H+10);
+ for(let r=0;r<SR;r++){const t=yum(sin(0,1,(e/KP-r*.075)/.38)),kay=(1-t)*(W+70),y=H-h*(r+1)+in_;if(t<=0||y>H)continue;tas(c,-1,W,h+.6,y,r,kay);tas(c,1,W,h+.6,y,r,kay)}}
+(function don(){ciz();requestAnimationFrame(don)})();yol.focus({preventScroll:true});

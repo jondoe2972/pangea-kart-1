@@ -1,0 +1,39 @@
+/* Yazı tipi gelmezse başlık taşmasın diye daraltılmış yedek */
+@font-face{font-family:Yedek;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Roboto"),local("Helvetica-Bold");size-adjust:84%}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#16060a;overflow:hidden;overscroll-behavior:none}
+body{font:500 17px/1.42 "Instrument Sans",sans-serif,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#k{position:fixed;inset:0;margin:0 auto;max-width:560px;overflow:hidden;container-type:size;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#fff}
+#sahne,section{position:absolute;inset:0}
+#sahne{z-index:2;pointer-events:none}
+section{overflow:hidden;visibility:hidden;transform-origin:100% 100%;background:#16060a}
+section>img,section>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+section::before{content:"";position:absolute;inset:0;z-index:1;background:var(--g,none)}section::after{content:"";position:absolute;inset:0;z-index:3;background:#000;opacity:var(--k,0)}
+#yol{position:absolute;inset:0;overflow:hidden scroll;scroll-snap-type:y mandatory;scrollbar-width:none;outline:0}#yol::-webkit-scrollbar{display:none}
+#yol i{display:block;height:100cqh;scroll-snap-align:start;scroll-snap-stop:always}
+#gec{position:absolute;inset:0;width:100%;height:100%;z-index:50}
+h1,h2{line-height:1}
+article{position:absolute;z-index:2;left:7cqw;right:7cqw}section.a article{bottom:max(30px,4.6cqh)}section.u article{top:max(34px,5cqh)}
+section.on article button{pointer-events:auto}
+h2{font-size:min(11cqw,6cqh);letter-spacing:-.035em;margin-bottom:12px;text-wrap:balance}section.u h2{padding-right:52px}
+p{text-wrap:pretty;max-width:33em}
+#kaydir{display:flex;align-items:center;gap:12px;font-weight:700;padding:10px 0;margin-top:4px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#kaydir svg{animation:in 2.2s ease-in-out infinite}@keyframes in{50%{transform:translateY(-5px)}}
+dl{display:grid;gap:14px}dt{font:400 20px/1.15 "Protest Guerrilla",Yedek,sans-serif;color:#ffe23d}dd{margin-top:3px;font-size:17px;line-height:1.36}
+.ikili{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.ikili button,.dug{padding:13px 21px;border-radius:99px;font-weight:700;background:#fff;color:#ffe23d}.ikili button+button{background:#ffffff2e;color:#fff}
+/* oyun */
+section article[data-mod]{inset:0}[data-mod]>div{display:none}[data-mod=bekle] .once,[data-mod=oyna] .ust,[data-mod=bitti] .sonuc{display:block}
+.once,.sonuc{position:absolute;left:0;right:0;bottom:0;padding:90px 7cqw max(30px,4.6cqh);background:linear-gradient(#16060a00,#16060af0 40%)}.sonuc{animation:gel .6s both}@keyframes gel{from{opacity:0;transform:translateY(20px)}}.dug{margin-top:16px}
+.ust{position:absolute;left:7cqw;top:max(20px,3.4cqh);text-shadow:0 1px 10px #04101a}.var{font:400 min(10cqw,6cqh)/1 "Protest Guerrilla",Yedek,sans-serif;font-variant-numeric:tabular-nums}.ust span{font-weight:600;margin-left:8px;font-size:19px}
+#el{position:absolute;inset:80px 0 0;z-index:3;touch-action:none;cursor:pointer}
+#kapat{position:absolute;right:10px;top:max(12px,2.4cqh);width:48px;height:48px;display:grid;place-items:center;filter:drop-shadow(0 0 5px #0008);z-index:5}
+#kunye{position:absolute;inset:0;z-index:4;background:#16060af7;overflow:auto;padding:max(30px,5cqh) 7cqw 40px}#kunye ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:16px}
+[hidden]{display:none!important}:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){#kaydir svg,h1 i,.sonuc{animation:none}}
+/* Mermi karıncası */
+h1{font:400 min(29cqw,14.6cqh)/.84 "Protest Guerrilla",Yedek,sans-serif;margin:0 0 14px -.02em}h1 span{display:block}
+h2{font:400 min(12.4cqw,6.5cqh)/1 "Protest Guerrilla",Yedek,sans-serif;margin-bottom:12px;text-wrap:balance}section.u h2{padding-right:52px;margin-bottom:min(18px,2.2cqh)}
+article p+p{margin-top:9px}section.u p,section.u dd,section.u dt{text-shadow:0 1px 8px #16060a}dl{gap:min(15px,1.8cqh)}dd{font-size:min(16.5px,2.25cqh);line-height:1.38}
+h1,h2{text-transform:uppercase}dt{font-size:22px;letter-spacing:.01em}#sahne section:nth-of-type(1) article{inset:0}#sahne section:nth-of-type(1) h1{position:absolute;left:6cqw;top:max(66px,9.6cqh);margin:0;color:#fff;text-shadow:0 3px 30px #0b1a0680}#sahne section:nth-of-type(1) h1 span:last-child{font-size:.545em;line-height:1;color:#ffe23d}#sahne section:nth-of-type(1).on h1 span:first-child{animation:vur .42s .15s cubic-bezier(.1,1.5,.3,1) both;transform-origin:0 60%}@keyframes vur{0%{transform:scale(3.4);opacity:0}60%{opacity:1}}.alt{position:absolute;left:0;right:0;bottom:0;padding:120px 7cqw max(24px,3.4cqh);background:linear-gradient(#16060a00,#16060af2 56%)}.alt b{display:block;font:400 30px/1.02 "Protest Guerrilla",Yedek,sans-serif;text-transform:uppercase;margin-bottom:8px}#sahne section:nth-of-type(2) article{inset:0}.boy{position:absolute;left:0;right:0;top:min(84px,9cqh);display:flex;gap:18px;align-items:center;padding-left:9cqw}.boy img{height:min(200px,26cqh);display:block}.on .boy img{animation:kip .16s steps(2) infinite}@keyframes kip{0%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg) translateY(-1px)}}.boy p{max-width:15ch;font-weight:700;margin:0}.not2{position:absolute;left:7cqw;right:7cqw;bottom:max(24px,3.4cqh)}.kar2{display:flex;gap:9cqw;align-items:flex-end;margin-bottom:14px}.kar2 div{font-weight:700;font-size:15px}.kar2 b{display:block;font:400 min(17cqw,8.6cqh)/.9 "Protest Guerrilla",Yedek,sans-serif}.kar2 .k b{font-size:min(40cqw,19cqh);color:#ffe23d}.on .kar2 .k b{animation:tit .09s steps(2) infinite}@keyframes tit{0%{transform:translate(-1.5px,1px) rotate(-.6deg)}50%{transform:translate(1.5px,-1.5px) rotate(.7deg)}}@media(prefers-reduced-motion:reduce){.on .kar2 .k b,.on .boy img{animation:none}}.dug,.ikili button{border-radius:4px 18px 4px 18px;color:#16060a}.ikili .dug{margin:0}.ikili button+button{color:#fff}.once,.sonuc{background:linear-gradient(#16060a00,#16060af2 34%)}

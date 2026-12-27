@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Şahmaran</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mogra&family=Anek+Latin:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sahmaran/kart.css">
+</head>
+<body>
+<div id="k">
+  <main id="yol" tabindex="0" aria-label="Şahmaran"></main>
+  <div id="sahne"></div>
+  <div id="el" hidden aria-label="Pullar"></div>
+  <div id="kunye" hidden></div>
+  <button id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div>
+<template id="oyunyazi">
+  <div class="alt"><div data-g="bekle"><h2>Yerini söyler miydin?</h2><p>Yıllar sonra ülkenin padişahı ağır hastalandı. Veziri, tek çarenin Şahmaran’ın eti olduğunu söyledi. <b>Cemşab’ın yerinde olsan ne yapardın?</b></p><div class="sec"><button data-c="soyle">Söylerim</button><button data-c="sus">Susarım</button></div></div>
+  <div data-g="soyle"><h2>Dostunu verdin</h2><p>Padişah kurtulur, ödülü de alırsın ama seni yıllarca koruyan dost ölür.</p><p>Masaldaki Cemşab bunu istemedi. <b>Uzun süre sustu.</b></p><button class="yine">Tekrar seç</button></div>
+  <div data-g="sus"><h2>Sözünü tuttun</h2><p>Cemşab da senin gibi yaptı ve kimseye bir şey söylemedi.</p><p>Ama vezir bir şey biliyordu. <b>Şahmaran’ı gören kişi bir iz taşırdı.</b></p><button class="yine">Tekrar seç</button></div></div>
+</template>
+<script src="sahmaran/kart.js"></script>
+<script src="gec.js"></script>
+</body>
+</html>

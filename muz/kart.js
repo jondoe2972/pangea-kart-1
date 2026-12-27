@@ -1,0 +1,56 @@
+'use strict';
+const $=(s,e=document)=>e.querySelector(s),FOT=[["Kapaktaki muzlar", "Gabriel Mihalcea, Unsplash"], ["Muz bitkisi ve salkımı", "Ahnaf Piash, Unsplash"], ["Tek muz", "Mockup Graphics, Unsplash"], ["Çekirdekli yabani muz", "Forest and Kim Starr, CC BY 3.0 us, Wikimedia Commons"], ["Kosta Rika’da eski muz tarlası, yaklaşık yüz yıl önce", "Artemas Ward, Kamu malı, Wikimedia Commons"], ["Panama hastalığına yakalanmış muz gövdesi", "Scot Nelson, CC0, Wikimedia Commons"], ["Aynı muz gün ışığında ve morötesi ışıkta", "Xofc, CC BY-SA 3.0, Wikimedia Commons"], ["Muz kabuğu", "Louis Hansel, Unsplash"], ["Soyulmuş muz", "charlesdeluvio, Unsplash"]],OY=7,NOT='Bazı muzların çevresi silinip renkli zemine yerleştirildi. Morötesi sayfasındaki iki fotoğraf döndürüldü, ilki biraz aydınlatıldı. Bazı fotoğraflar ekrana göre kırpıldı ve uzatıldı.';
+const OK0='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
+const S=[
+['yesil','<h1>Muz</h1><img class="dem" src="muz/demet.webp" alt="Bir el muz"><div class="alt"><b>Marketlerde gördüğün muzların neredeyse hepsi birbirinin kopyasıdır.</b><button id="kaydir" data-git="1">'+OK0+'Yukarı kaydır</button></div>','x','none'],
+['bitki','<h2>Muz ağaçta yetişmez</h2><p>Ağaç gibi duran bu bitki aslında dev bir ot. Gövdesi odun değil, üst üste sarılmış yapraklardan oluşuyor.</p><p>Boyu çoğunlukla 3 ile 7 metre arasında. Her gövde yalnız bir kez meyve verir, sonra ölür. Dibinden çıkan sürgün onun yerini alır.</p>','a','linear-gradient(#0c2f1a00 46%,#0c2f1ad8 61%,#0c2f1a 78%)'],
+['lila','<h2>Muz neden eğri?</h2><p>Küçük muzlar önce aşağı bakar. Büyürken yukarı, ışığa doğru dönerler. Bu dönüş onları kıvırır.</p><p>Uzağa satılacak muz yeşilken koparılır. Gemide serin tutulur, marketlere gitmeden önce özel odalarda sarartılır.</p><p>Buzdolabına koyarsan kabuğu kararır ama içi bir süre daha yenir.</p><img class="egr" src="muz/tek.webp" alt="Eğri bir muz">','x','none'],
+['yabani','<h2>Yabani muz çekirdek dolu</h2><p>Yabani muzun içi bu kadar sert çekirdekle doludur. Yemesi zordur.</p><p>İnsanlar muzu yaklaşık 7.000 yıl önce Yeni Gine’de yetiştirmeye başladı. Zamanla çekirdeksiz olanları seçip çoğalttılar.</p><p>Yediğin muzun ortasındaki minik siyah noktalar, büyümemiş çekirdeklerdir.</p>','a','linear-gradient(#16210a00 40%,#16210ad8 55%,#16210a 72%)'],
+['mor','<h2>Hepsi aynı muz</h2><p>Marketteki muzun adı Cavendish. Çekirdeği olmadığı için kökünden çıkan sürgünlerle çoğaltılır. Yani her bitki bir öncekinin kopyasıdır.</p><p>Dünyada yetişen muzların yarıya yakını bu çeşit. Adını, 1830’larda onu serasında yetiştiren bir İngiliz dükünün ailesinden aldı.</p><div class="kop" aria-hidden="true">'+'<img src="muz/kucuk.webp" alt="">'.repeat(24)+'</div>','x','none'],
+['eski','<h2>Eskiden başka muz yenirdi</h2><p>1950’lere kadar dünyaya satılan muz Gros Michel’di. Tadının daha yoğun olduğu söylenir.</p><p>Topraktaki bir mantar bu muzun tarlalarını kuruttu. Panama hastalığı yüzünden şirketler, o mantara dayanan Cavendish’e geçti.</p><p>Kosta Rika’daki bu tarlanın fotoğrafı yaklaşık yüz yıllık.</p>','a','linear-gradient(#11150f00 42%,#11150fd8 57%,#11150f 73%)'],
+['hasta','<h2>Hastalık geri döndü</h2><p>Aynı mantarın yeni bir türü artık Cavendish’i de hasta ediyor. 2019’da Güney Amerika’ya ulaştı.</p><p>Bu, hastalığa yakalanmış bir muz gövdesinin içi. Kahverengi çizgiler mantarın tıkadığı yollar.</p><p>Muzlar kopya olduğu için aynı hastalık hepsine bulaşabiliyor. Toprağı temizleyen bir ilaç yok, dayanıklı yeni çeşitler deneniyor.</p>','a','linear-gradient(#1c120a00 36%,#1c120ad8 52%,#1c120a 69%)'],
+[],
+['mercan','<h2>Kabuğuna basan gerçekten kayar mı?</h2><p>Evet. Japon araştırmacılar kabuğa ayakkabıyla basıp ölçtü. Ezilen kabuğun içinden kaygan bir jel çıkıyor ve yer, yağlanmış metalden bile kaygan oluyor.</p><p>Bu çalışma 2014’te Ig Nobel ödülü aldı. Bu ödül, önce güldüren sonra düşündüren araştırmalara veriliyor.</p><img class="kab" src="muz/kabuk.webp" alt="Yerde muz kabuğu">','x','none'],
+['yesil','<h2>Muz radyoaktif mi?</h2><p>Çok az. İçindeki potasyumun küçücük bir kısmı ışın yayar. Miktarı o kadar düşük ki sana zararı olmaz.</p><p>Senin vücudunda da potasyum var, yani sen de çok az ışın yayıyorsun. Çok muz yesen bile vücudun fazla potasyumu dışarı atar.</p><img class="soy" src="muz/soyulmus.webp" alt="Yarısı soyulmuş muz"><div class="ikili"><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','x','none']];
+/* ortak iskelet: sayfalar, kaydırma, künye. Her kart kendi kes() ve ust() geçişini verir */
+const sah=$('#sahne'),yol=$('#yol'),L=[],KLS=document.currentScript.src.replace(/^.*\/([^/]+)\/kart\.js.*$/,'$1');
+S.forEach(([f,h,yer,g],i)=>{const z=document.createElement('section'),m=i===OY?document.createElement('canvas'):new Image;if(i===OY)m.id='oyun';else m.alt='';z.className=yer;z.style.zIndex=20-i;if(g)z.style.setProperty('--g',g);z.append(m);
+  const t=document.createElement('article');t.innerHTML=i===OY?$('#oyunyazi').innerHTML:h;z.append(t);sah.append(z);L.push({z,m,f,t});yol.append(document.createElement('i'))});
+/* yazı katmanındaki resimler kart açılırken yüklenip çözülür; sayfaya yaklaşınca yeniden çözülür ki hızlı geçişte boş kalmasın */
+const ONC=[];sah.querySelectorAll('article img').forEach(x=>{x.decoding='sync';x.fetchPriority='high';const q=new Image;q.fetchPriority='high';q.src=x.src;ONC.push(q);q.decode().catch(()=>{})});
+const coz=s=>{for(const i of[s,s+1,s+2,s-1])if(L[i])L[i].t.querySelectorAll('img').forEach(x=>x.decode&&x.decode().catch(()=>{}))};
+const gec=document.createElement('canvas'),kx=gec.getContext('2d');gec.id='gec';sah.append(gec);
+const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,behavior:yumusak?'smooth':'instant'})}};
+const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
+function ciz(){
+  const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
+  const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s);coz(s)}
+}
+addEventListener('resize',()=>{KB.p=-1});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-git]');if(b)KB.git(+b.dataset.git,Math.abs(+b.dataset.git-KB.p)<1.5)});
+$('#kac').onclick=()=>{const k=$('#kunye');k.hidden=false;k.innerHTML=`<h2>Fotoğraflar</h2><p>${NOT}</p><ul></ul>`;FOT.forEach(f=>{const l=document.createElement('li');l.textContent=f[0]+': '+f[1];$('ul',k).append(l)})};
+$('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}if(parent!==window)parent.postMessage('kart-kapat','*');else if(history.length>1)history.back();else location.href='index.html'};
+const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
+/* geçiş: muzlar yuvarlana yuvarlana aşağıdan yukarı çıkar, geçtikleri yerde yeni sayfa kalır */
+const MZ=new Image;MZ.src='muz/kucuk.webp';const ON=(e,H)=>H*(1.16-1.36*e);
+function kes(z,yeni,e,n,W,H){if(!yeni){z.style.setProperty('--k',.12*Math.min(1,e*3));return}z.style.setProperty('--k',0);if(e<.01){z.style.clipPath='inset(100% 0 0 0)';return}if(e>.985)return;const y=ON(e,H);let l=[];for(let i=0;i<=12;i++)l.push(`${(W*i/12).toFixed(1)} ${(y+Math.sin(i*1.05+e*7)*H*.012).toFixed(1)}`);z.style.clipPath=`path("M${l.join('L')}L${W} ${H*2}L0 ${H*2}Z")`}
+function ust(c,e,n,W,H){if(e<.01||e>.985||!MZ.naturalWidth)return;const y=ON(e,H),g=W*.47,h=g*MZ.naturalHeight/MZ.naturalWidth;
+for(let r=0;r<3;r++)for(let i=0;i<5;i++){const k=r*5+i,yon=r%2?-1:1,sp=W*1.5,x=(((i*.3+r*.13)*W+yon*e*W*(.5+.12*r)+sp*3)%sp)-W*.25,yy=y+(r-1)*H*.043+(rast(k)-.5)*H*.022;c.save();c.translate(x,yy);c.rotate(rast(k+3)*6.28+yon*e*(4.2+rast(k+7)*2));c.drawImage(MZ,-g/2,-h/2,g,h);c.restore()}}
+/* deneme: aynı muzun morötesi fotoğrafı, parmağın götürdüğü ışığın içinde görünür */
+const O=L[OY].m,ox=O.getContext('2d'),K=L[OY].t,U=KB.u={mod:'bekle',x:.5,y:.3,yol:0,r:0,he:0,kir:1},GU=new Image,IS=new Image;GU.onload=IS.onload=()=>U.kir=1;GU.src='muz/gunduz.webp';IS.src='muz/isik.webp';let W=0,H=0,gd=1;
+function mod(m){U.mod=K.dataset.mod=m;const o=m==='oyna';yol.style.overflowY=o?'hidden':'';yol.style.touchAction=o?'none':'';U.he=m==='bekle'?0:o?.27:2.6;U.kir=1}
+KB.gec=()=>{if(U.mod==='oyna'){mod('bitti');return true}};
+K.addEventListener('click',e=>{if(e.target.closest('.basla,.tekrar')){e.stopPropagation();Object.assign(U,{x:.5,y:.3,yol:0,r:0});KB.git(OY);mod('oyna')}});
+let el=null;const kk=$('#k');kk.addEventListener('pointerdown',e=>{if(U.mod==='oyna'&&!e.target.closest('button')){el=[e.clientX,e.clientY];tasi(e)}});
+function tasi(e){const b=O.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;U.yol+=Math.hypot(e.clientX-el[0],e.clientY-el[1])/b.width;el=[e.clientX,e.clientY];U.x=x;U.y=y;U.kir=1}
+kk.addEventListener('pointermove',e=>{if(el&&U.mod==='oyna')tasi(e)});for(const a of['pointerup','pointercancel'])addEventListener(a,()=>{el=null;if(U.mod==='oyna'&&U.yol>2.6)mod('bitti')});
+function oyunCiz(d){if(U.r!==U.he){U.r+=(U.he-U.r)*Math.min(1,d*(U.mod==='bitti'?2.4:8));if(Math.abs(U.r-U.he)<.004)U.r=U.he;U.kir=1}if(!U.kir||!GU.naturalWidth||!IS.naturalWidth)return;U.kir=0;const c=ox,o=Math.max(W/GU.naturalWidth,H/GU.naturalHeight),g=GU.naturalWidth*o,h=GU.naturalHeight*o,q=[(W-g)/2,(H-h)/2,g,h];c.setTransform(gd,0,0,gd,0,0);c.drawImage(GU,...q);
+if(U.mod!=='bekle'){c.fillStyle='rgba(6,2,30,.55)';c.fillRect(0,0,W,H)}
+if(U.r>.01){const x=U.x*W,y=U.y*H,R=U.r*W;c.save();c.beginPath();c.arc(x,y,R,0,7);c.clip();c.drawImage(IS,...q);c.restore();if(U.mod==='oyna'){const l=c.createRadialGradient(x,y,R*.72,x,y,R*1.3);l.addColorStop(0,'#8a6bff00');l.addColorStop(.46,'#a78bffcc');l.addColorStop(1,'#6a3cff00');c.fillStyle=l;c.fillRect(x-R*1.4,y-R*1.4,R*2.8,R*2.8)}}
+const b=H*(U.mod==='oyna'?.66:.45),l=c.createLinearGradient(0,b,0,H);l.addColorStop(0,'#12083a00');l.addColorStop(.42,'#12083ad8');l.addColorStop(.75,'#12083a');c.fillStyle=l;c.fillRect(0,b,W,H-b)}
+function olc(){gd=Math.min(2,devicePixelRatio||1);W=yol.clientWidth;H=yol.clientHeight;O.width=W*gd;O.height=H*gd;U.kir=1}
+mod('bekle');olc();addEventListener('resize',olc);let once=0;
+hazir=s=>{if(U.mod==='oyna'&&s!==OY)mod('bekle');$('#kapat').style.color=s===2?'#4a1fc4':'';$('#kapat').style.filter=[0,2,4,8,9].includes(s)?'none':''};
+(function don(z){const d=Math.min(.05,(z-once)/1000||0);once=z;ciz();if(!document.hidden&&Math.abs(KB.p-OY)<1)oyunCiz(d);requestAnimationFrame(don)})(0);yol.focus({preventScroll:true});

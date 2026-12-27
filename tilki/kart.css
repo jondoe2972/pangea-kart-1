@@ -1,0 +1,30 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#dfe4f0;overflow:hidden;overscroll-behavior:none}
+body{font:500 18px/1.42 "Wix Madefor Text",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#k{position:fixed;inset:0;margin:0 auto;max-width:560px;overflow:hidden;container-type:size;user-select:none;-webkit-user-select:none;background:linear-gradient(var(--a),var(--b) 92%);color:#272a3d}
+#iz{position:absolute;inset:0;overflow:scroll hidden;display:flex;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0;touch-action:none}#iz::-webkit-scrollbar{display:none}
+/* bütün fotoğraflar tek uzun kar şeridinde durur, kenarları birbirine karışır */
+#serit{position:absolute;left:0;top:0;height:100%;pointer-events:none}
+/* her fotoğraf kendi sayfasında kalır; yalnız sayfa sınırında komşusuyla erir */
+figure{position:absolute;top:0;height:100%;width:108cqw;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#0000,#000 7.400%,#000 92.600%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7.400%,#000 92.600%,#0000)}
+#serit img{position:absolute;transform:translate(-50%,-50%) translateX(var(--k,0px));will-change:transform}
+section{position:relative;flex:0 0 100cqw;height:100cqh;scroll-snap-align:start;scroll-snap-stop:always;color:var(--r,inherit)}
+/* kar ve izler fotoğrafın üstünde, yazının altında */
+#cv{position:sticky;left:0;flex:0 0 100cqw;width:100cqw;height:100cqh;margin-right:-100cqw;pointer-events:none}
+h1,h2{font-family:"Coiny",system-ui,sans-serif;font-weight:400;letter-spacing:-.012em}
+h2{position:absolute;left:7cqw;right:18cqw;top:max(24px,3.8cqh);font-size:min(12cqw,6.2cqh);line-height:1.02;text-wrap:balance}
+h1{position:absolute;left:0;right:0;top:10.5cqh;text-align:center;font-size:min(22cqw,12cqh);line-height:.9}
+.alt{position:absolute;left:7cqw;right:7cqw;bottom:max(34px,5cqh)}p{text-wrap:pretty;max-width:34em}
+#kaydir{display:flex;align-items:center;gap:12px;margin:0 auto;font-weight:700;padding:12px 0}
+svg{fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}#kaydir svg,#kapat svg{width:22px;height:22px}
+#kaydir svg{animation:g 2.200s ease-in-out infinite}@keyframes g{50%{transform:translateY(-5px)}}
+dl{display:grid;gap:14px}dt{font:400 20px/1.15 "Coiny",sans-serif}dd{font-size:17px;line-height:1.38;margin-top:2px}
+#harita{position:absolute;left:0;right:0;top:19cqh;height:min(100cqw,54cqh);width:100%;stroke-width:1;-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 78%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 78%,#0000)}
+#harita .kara{fill:#fbfcff;stroke:#a9b8cf;stroke-width:.8}#harita .yol{stroke:#e0533a;stroke-width:5;stroke-dasharray:.1 8.500}#harita .m{stroke:#fff;stroke-width:12;stroke-linecap:butt;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 0s}.acik #harita .m{stroke-dashoffset:0;transition:stroke-dashoffset 4.500s .3s cubic-bezier(.4,.1,.4,1)}
+#harita text{font:700 14px "Wix Madefor Text",sans-serif;fill:#272a3d;stroke:none}#harita circle{fill:#272a3d;stroke:none}
+.ikili{display:flex;gap:10px;margin-top:18px}.ikili button{padding:13px 20px;border-radius:99px;font-weight:700;background:#fff;color:#33264f}.ikili button+button{background:#ffffff2b;color:#fff}
+#kapat{position:absolute;right:10px;top:max(12px,2.4cqh);width:48px;height:48px;display:grid;place-items:center;color:var(--x,#272a3d);transition:color .3s;z-index:5}
+#kunye{position:absolute;inset:0;z-index:4;background:#eef1f8fa;color:#272a3d;overflow:auto;padding:max(30px,5cqh) 7cqw 40px}#kunye h3{font:400 32px "Coiny",sans-serif;margin-bottom:12px}#kunye ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:16px}
+[hidden]{display:none!important}:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){#kaydir svg{animation:none}.acik #harita .m{transition:none}}

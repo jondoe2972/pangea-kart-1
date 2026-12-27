@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Galata Kulesi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Rakkas&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="galata/kart.css">
+</head>
+<body>
+<div id="k">
+  <div id="sahne" aria-hidden="true"></div>
+  <canvas id="kus" aria-hidden="true"></canvas>
+  <main id="yol" tabindex="0" aria-label="Galata Kulesi"></main>
+  <div id="yazi"></div>
+  <div id="tut" hidden aria-label="Basılı tut, yüksel"></div>
+  <div id="kunye" hidden></div>
+  <button id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div>
+<template id="oyunyazi">
+  <div class="once"><h2 style="padding-right:46px">Üsküdar’a uçabilir misin?</h2><p>Basılı tutunca yükselir, bırakınca hızlanırsın. Martıların döndüğü yerde hava seni kaldırır.</p><button class="uc">Kuleden atla</button></div>
+  <div class="ust"><b class="sayac">3.200 m</b><span>Üsküdar’a kalan</span></div>
+  <div class="sonuc"><h2></h2><p></p><button class="uc">Bir daha uç</button></div>
+</template>
+<script src="galata/kart.js"></script>
+<script src="gec.js"></script>
+</body>
+</html>

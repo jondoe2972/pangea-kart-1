@@ -1,0 +1,61 @@
+#k{background:#6d93ad;color:#fff6e6;font:400 17px/1.42 Spectral,Georgia,serif}
+#gok{position:absolute;inset:0;width:100%;height:100%}
+#gecis{position:absolute;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;display:none}
+h1,h2{text-shadow:0 1px 22px #0b10184d}.acik-gun h2,.beyaz h2{text-shadow:none}
+h1,h2,.yil b,#ust b{font-family:"Abril Fatface",Didot,serif;font-weight:400;letter-spacing:-.012em}
+h1{position:absolute;left:22px;right:10px;top:16%;font-size:min(21vw,13vh,96px);line-height:.92;text-shadow:0 2px 30px #0b10187a}
+h2{position:absolute;left:22px;right:22px;font-size:min(13.2vw,8vh,60px);line-height:.95;text-wrap:balance}
+.alt{position:absolute;left:22px;right:26px;bottom:66px;max-width:460px;text-wrap:pretty}
+.s::after{content:"";position:absolute;inset:auto 0 0;height:46%;z-index:0;pointer-events:none}.s>:is(h1,h2,.alt,.yil,.temsil,button,.yazi){z-index:1}
+#kapak::after,#gunes::after,#yillar::after,#son::after,#bos::after{background:linear-gradient(#0c111a00,#0c111ab8 62%,#0c111ad9)}
+#kapak .alt{font-size:21px;line-height:1.3;max-width:330px}
+#gunes h2{bottom:240px}#gunes .alt{bottom:66px}
+#son h2{bottom:204px;font-size:min(12vw,7vh,56px)}
+/* gündüz sayfaları */
+.acik-gun{background:linear-gradient(#bcd3dc,#e9ece4 52%,#f4ead6);color:#1c2733}
+#erkek h2{top:86px;font-size:min(16.6vw,10vh,76px);color:#7c2f25}
+#erkek .kus{position:absolute;width:112%;max-width:none;left:-5%;top:49%;transform:translateY(-50%);mix-blend-mode:multiply;height:auto;-webkit-mask:linear-gradient(#000 82%,#0000 99%);mask:linear-gradient(#000 82%,#0000 99%)}
+#orman{background:none}#orman .f{mix-blend-mode:multiply}
+#orman::after{z-index:0;height:52%;background:linear-gradient(#0c0a0800,#0c0a08d9 60%)}
+#orman h2,#orman .alt{z-index:1}#orman h2{bottom:216px}
+.koyu{background:#000}
+#av .deri{position:absolute;height:88%;width:auto;top:7%;right:-9%}
+#av .yazi{position:absolute;left:22px;bottom:68px;width:52%}
+#av h2{position:static;font-size:min(9.6vw,5.4vh,44px);margin-bottom:14px;color:#ffd9c4}#av p+p{margin-top:9px}
+/* yüz yıl */
+.yil{position:absolute;left:0;right:0;top:12%;text-align:center;pointer-events:none}.yil b{display:block;font-size:min(37vw,23vh,156px);line-height:.9;font-variant-numeric:lining-nums;text-shadow:0 2px 40px #0b10186b}
+#olay{margin:12px auto 0;width:min(320px,82%);font-size:19px;line-height:1.3;min-height:3.9em;text-shadow:0 1px 14px #0b1018b3;text-wrap:balance}
+#cetvel{z-index:1;position:absolute;inset:80px 0 0;touch-action:none;cursor:ew-resize}#cetvel canvas{position:absolute;left:0;bottom:74px;width:100%;height:96px}
+.temsil{position:absolute;left:22px;bottom:24px;font-size:14px;font-style:italic;opacity:.85;pointer-events:none}
+#martha h2{top:74px;font-size:min(27vw,16vh,122px);color:#e9b98e}#martha .f{height:81%;top:11.5%;object-position:60% 50%}
+#martha::after{height:34%;background:linear-gradient(#0000,#000d 50%)}#martha .alt,#martha h2,#an .alt,#an h2{z-index:1}
+#an .f{height:80%;object-position:46% 50%}#an h2{bottom:178px;font-size:min(12vw,7.2vh,56px)}#an::after{z-index:0;height:50%;background:linear-gradient(#0000,#000d 48%,#000 62%)}
+.beyaz{background:#fff;color:#2b1c14}
+#don{position:absolute;left:0;right:0;top:56px;bottom:200px;touch-action:none;cursor:grab}#don canvas{position:absolute;inset:0;width:100%;height:100%}
+#cevir h2{bottom:172px;font-size:min(9.6vw,5.6vh,44px);color:#a3421f}
+#donus{background:#0c1a20}#donus .f{height:66%;object-position:36% 50%}#donus::after{z-index:0;height:62%;background:linear-gradient(#0c1a2000,#0c1a20 46%)}#donus h2,#donus .alt{z-index:1}#donus h2{bottom:222px}
+#soy h2{top:72px;color:#ffd9c4}#agac{position:absolute;left:0;right:0;top:150px;bottom:62px}#agac svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dal{position:absolute;display:flex;gap:12px;align-items:center;left:36%;right:14px;transform:translateY(-50%)}.dal img{width:62px;height:62px;border-radius:50%;object-fit:cover;flex:none}.dal b{display:block;font:400 20px/1.05 "Abril Fatface",serif}.dal span{font-size:15px;line-height:1.2;display:block;opacity:.86;margin-top:3px}.dal.ol img{filter:grayscale(.2)}
+.seri{position:absolute;inset:0;scroll-snap-type:y proximity}
+.seri article{position:relative;height:92%;min-height:480px;overflow:hidden;scroll-snap-align:center}.seri article:last-child{margin-bottom:70px}.seri img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.seri .tam{inset:62px 0 auto;height:calc(100% - 200px);object-fit:contain}
+.seri div{position:absolute;left:0;right:0;bottom:0;padding:80px 22px 40px;background:linear-gradient(#0000,#000d 50%)}.seri h3{font:400 34px/1 "Abril Fatface",serif;margin-bottom:6px}
+#merak h2{top:68px;font-size:min(10.6vw,6vh,46px);color:#7c2f25}.sss{position:absolute;left:0;right:0;top:min(24vh,170px);bottom:62px;padding:0 22px 20px}
+.sss button{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;font:400 21px/1.2 "Abril Fatface",serif;padding:13px 0;border-top:1px solid #1c273340}.sss button::after{content:"+";font:400 24px/1 Spectral,serif;transition:rotate .3s}.sss button[aria-expanded=true]::after{rotate:45deg}
+.sss div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.sss div.a{grid-template-rows:1fr}.sss p{overflow:hidden}.sss div.a p{padding-bottom:14px}
+#bos h2{bottom:226px}#bos .alt{bottom:118px}#kay{position:absolute;left:22px;bottom:62px;min-height:44px;text-decoration:underline;text-underline-offset:5px;font-style:italic}
+/* sayaç */
+#ust{position:absolute;z-index:20;top:12px;left:56px;right:56px;height:38px;display:flex;gap:7px;justify-content:center;align-items:baseline;pointer-events:none;color:#fff6e6;text-shadow:0 1px 12px #0008;transition:color .4s}
+#ust b{font-size:25px;line-height:38px;letter-spacing:.01em}#ust i{font-size:16px}
+#k:is([data-s=erkek],[data-s=cevir],[data-s=merak]):not(.liste,.kay-acik) :is(#ust,#kapat,#menu,#geri,#ileri){color:#1c2733;text-shadow:none}
+#kapat,#menu,#geri,#ileri{transition:color .4s;filter:drop-shadow(0 1px 5px #0005)}
+#liste,#kaynak{background:#0e141cf2;z-index:35}#liste button{font:400 min(24px,3.5vh)/1.1 "Abril Fatface",serif}#liste button[aria-current=true]{color:#ff9f7c}
+#kaynak{position:absolute;inset:0;z-index:38;padding:70px 22px 40px;visibility:hidden;opacity:0;transition:.3s;font-size:15.5px;user-select:text;-webkit-user-select:text}.kay-acik #kaynak{visibility:visible;opacity:1}#kaynak h3{font:400 26px/1.1 "Abril Fatface",serif;margin:22px 0 8px}#kaynak h3:first-child{margin-top:0}#kaynak li{margin:0 0 7px;list-style:none;overflow-wrap:anywhere}#kaynak ul{padding:0}
+.kay-acik :is(#geri,#ileri,#menu,#ust){visibility:hidden}
+/* geçiş: sürü önden süpürür, arkasında yeni sayfa açılır */
+.gelen{--g:0;z-index:5;-webkit-mask:linear-gradient(calc(var(--yon)*90deg),#000 calc(var(--g)*1%),#0000 calc(var(--g)*1% + 14%));mask:linear-gradient(calc(var(--yon)*90deg),#000 calc(var(--g)*1%),#0000 calc(var(--g)*1% + 14%))}
+.giden{-webkit-mask:linear-gradient(calc(var(--yon)*90deg),#0000 calc(var(--g)*1%),#000 calc(var(--g)*1% + 14%));mask:linear-gradient(calc(var(--yon)*90deg),#0000 calc(var(--g)*1%),#000 calc(var(--g)*1% + 14%))}
+.kisa h1{top:13%}.kisa .alt{font-size:16px;line-height:1.36}.kisa #gunes h2{bottom:228px}.kisa #kapak .alt{font-size:19px}.kisa .yil{top:11%}
+#gunes::after{height:62%;background:linear-gradient(#0c111a00,#0c111ac7 42%,#0c111af0)}#bos::after{height:60%;background:linear-gradient(#1a121a00,#1a121aa8 40%,#0c111ae0)}#son::after{height:54%}
+#yillar::before{content:"";position:absolute;inset:0 0 auto;height:46%;background:linear-gradient(#0c111ab0,#0c111a9c 60%,#0c111a00);z-index:0;pointer-events:none}#olay{font-weight:600}
+@media(max-height:700px){#soy h2{top:60px}#agac{top:112px;bottom:56px}.dal{gap:10px;right:10px}.dal b{font-size:17.5px}.dal span{font-size:13.5px;line-height:1.15;margin-top:2px}}
+#liste,#kaynak{background:#121a24}

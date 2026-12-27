@@ -1,0 +1,47 @@
+/* Nelson Mandela: her sayfa başka bir gömlek rengi. Okyanus mavisi, nar kırmızısı, yaprak yeşili, kiremit; aralarında gömlek deseni şeridi */
+#k{--mav:#0d628a;--nar:#8e1b3a;--yap:#17614a;--kir:#a5391b;--sef:#ffd2ba;--saf:#ffcf6b;--z:var(--mav);--v:var(--sef);background:var(--mav);color:#fff;font-family:"Bai Jamjuree",system-ui,sans-serif;font-weight:500}
+.s{background:var(--z);color:#fff}
+h1,h2,.dg,#liste button,#kaynak h3,#say{font-family:Ojuju,"Arial Rounded MT Bold",sans-serif;font-weight:800}
+h2{font-size:29px;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+.yz{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:60px 24px 64px;pointer-events:none}
+.yz p{font-size:17px;line-height:1.36;text-wrap:pretty;margin-top:8px}
+.b{margin-top:12px}.b b{display:block;font-size:19.5px;line-height:1.16;font-weight:700;color:var(--v)}.b p{margin-top:3px}
+.et{position:absolute;z-index:3;left:24px;bottom:20px;max-width:calc(100% - 146px);font-size:13.5px;line-height:1.2;pointer-events:none}
+.u,.a{position:relative}
+/* gömlek deseni şeridi: kart.js çizer */
+.ser{position:absolute;left:0;width:100%;height:26px;z-index:2;pointer-events:none}
+/* fotoğrafın üstündeki renk örtüsü: kart.js çizer (geçiş resmine de girsin diye tuval) */
+.ton{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+/* kapak */
+#kapak .f{height:auto;aspect-ratio:526/799;bottom:auto;object-position:50% 0}
+#kapak .kp{position:absolute;z-index:3;left:24px;right:20px;bottom:62px}#kapak h1{font-size:min(14.6vw,64px);line-height:.84;letter-spacing:-.025em}#ks{font-size:18.5px;line-height:1.34;margin-top:13px;text-wrap:pretty}
+#kapak .ser{bottom:calc(var(--kph,220px) + 74px)}
+#k:is([data-s=kapak],[data-s=ayrim],[data-s=oyver],[data-s=af]) :is(#kapat,#menu){filter:drop-shadow(0 0 4px #0009) drop-shadow(0 0 2px #0008)}
+/* yaş */
+#yas{--y-vur:var(--saf);--y-ya:#fff;--y-baslik:Ojuju,sans-serif}#yas .yk b{font-weight:800;font-size:84px}#yas .yk b.o{color:#fff}
+#k[data-s=yas] :is(#kapat,#menu) svg{background:#0d628ad9;border-radius:50%;box-shadow:0 0 0 7px #0d628ad9}#gecd{font-family:inherit;font-weight:700}
+/* ayrım */
+#ayrim{--z:var(--nar)}#ayrim .f{height:47%;object-position:46% 40%}#ayrim .ser{top:calc(47% - 13px)}#ayrim .yz{top:47%;padding-top:20px;justify-content:flex-start}
+/* neden hapse girdi */
+#neden{--z:var(--mav)}#neden .f{top:auto;bottom:0;height:43%;object-position:92% 50%}#neden .ser{bottom:calc(43% - 13px)}#neden .yz{justify-content:flex-start}
+#k[data-s=neden] :is(#geri,#ileri),#k[data-s=mac] :is(#geri,#ileri){filter:drop-shadow(0 0 4px #000) drop-shadow(0 0 2px #000)}#neden .et,#mac .et{text-shadow:0 0 5px #000,0 0 2px #000}
+/* çizgiler */
+#gun{--z:var(--mav)}#duv{position:absolute;left:0;top:0;width:100%;height:var(--dh,62%)}#gun .yz{top:var(--dh,62%);padding-top:10px;justify-content:flex-start}#k[data-s=gun] :is(#kapat,#menu){color:#26333b}
+#say{font-size:46px;line-height:1.12;color:var(--saf);font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:6px}#olay{min-height:3.9em}#gun canvas{touch-action:pan-y}
+/* günleri */
+#gunleri{--z:var(--yap);--v:var(--saf)}#gunleri .f{top:var(--ft,130px);height:var(--fh,28%);object-position:50% 62%}#gunleri .ser{top:calc(var(--ft,130px) + var(--fh,28%) - 13px)}#gunleri .b:first-child{margin-top:0}
+/* affetti */
+#af{--v:var(--saf)}#af .f{object-position:40% 50%}
+/* oy */
+#oyver{--z:var(--kir)}#oyver .f{height:56%;object-position:60% 6%}#oyver .yz{justify-content:flex-end}
+/* maç */
+#mac{--z:var(--yap);--v:var(--saf)}#mac .f{top:auto;bottom:0;height:38%;object-position:45% 40%}#mac .ser{bottom:calc(38% - 13px)}#mac .yz{justify-content:flex-start}
+/* sorular */
+#soru{--z:var(--nar)}#soru .f{height:27%;object-position:50% 42%}#soru .ser{top:calc(27% - 13px)}#soru .yz{top:27%;padding:20px 0 58px}#soru .a{display:flex;flex-direction:column;min-height:0;flex:1;pointer-events:auto}#soru h2{padding:0 24px}
+#soru .sss{position:relative;top:0;bottom:auto;flex:1;min-height:0;margin-top:4px;padding:0 24px 4px}.sss button{font:700 17.5px/1.2 "Bai Jamjuree",sans-serif;padding:10px 0;min-height:44px;color:inherit}.sss button::after{background:var(--v);width:14px;height:14px}.sss button[aria-expanded=true]::after{scale:.5}.sss button[aria-expanded=true]{color:var(--v)}
+.sss div p{margin-top:0!important;opacity:0;transition:opacity .25s}.sss div.a p{opacity:1}
+#kay{margin:4px 24px 0;align-self:flex-start;font-size:16px;color:inherit;text-decoration-color:var(--v);pointer-events:auto}
+#kaynak,#liste{background:var(--mav);color:#fff}#liste button[aria-current=true]{color:var(--saf)}.liste :is(#kapat,#menu),.kay-acik #kapat{color:#fff!important;filter:none!important}
+@media(min-height:840px){h2{font-size:33px}.yz p{font-size:18.5px}.b b{font-size:22.5px}#ks{font-size:20px}.sss button{font-size:19.5px;padding:12px 0}#say{font-size:54px}#oyver .f{height:58%}#ayrim .f{height:51%}#ayrim .ser{top:calc(51% - 13px)}#ayrim .yz{top:51%}#neden .f{height:50%}#neden .ser{bottom:calc(50% - 13px)}#mac .f{height:46%}#mac .ser{bottom:calc(46% - 13px)}#yas .yk b{font-size:92px}}
+@media(max-width:360px),(max-height:620px){h2{font-size:21.5px}.yz{padding:54px 20px 54px}.yz p{font-size:14.8px;line-height:1.27;margin-top:4px}.b{margin-top:6px}.b b{font-size:16.5px}.b p{margin-top:1px}.et{left:20px;font-size:12.5px;bottom:18px;max-width:calc(100% - 138px)}#kapak .kp{left:20px;right:16px;bottom:54px}#ks{font-size:15.5px;margin-top:9px}.ser{height:20px}
+ #ayrim .f{height:36%}#ayrim .ser{top:calc(36% - 10px)}#ayrim .yz{top:36%;padding-top:13px}#neden .f{height:33%}#neden .ser{bottom:calc(33% - 10px)}#yas .yk b{font-size:62px}#say{font-size:32px;margin-top:3px}#oyver .f{height:44%}#mac .f{height:29%}#mac .ser{bottom:calc(29% - 10px)}#soru .f{height:21%}#soru .ser{top:calc(21% - 10px)}#soru .yz{top:21%;padding:14px 0 50px}#soru h2,#soru .sss{padding-left:20px;padding-right:20px}.sss button{font-size:15.5px;padding:5px 0;min-height:40px}#kay{margin-left:20px;font-size:15px}}

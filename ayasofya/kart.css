@@ -1,0 +1,70 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#04081c;overflow:hidden;overscroll-behavior:none}
+body{font:500 19px/1.36 "Alegreya Sans",system-ui,sans-serif;color:#eef2ff;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+#k{position:fixed;inset:0;margin:0 auto;max-width:560px;overflow:hidden;container-type:size;background:#04081c;user-select:none;-webkit-user-select:none}
+#sahne,#cv,#yol,canvas{position:absolute;inset:0}
+canvas{width:100%;height:100%;pointer-events:none}
+#sahne{overflow:hidden}
+.z{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;will-change:opacity;background:#04081c}
+.z>img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+.z::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#04081ccc,#04081c00 24%,#04081c00 60%,#04081cd0 80%,#04081cf2)}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#yol{overflow-y:scroll;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:none;outline:0;overscroll-behavior:none}
+#yol::-webkit-scrollbar{display:none}
+section{position:relative;height:100cqh;scroll-snap-align:start;overflow:hidden;touch-action:pan-y}
+#san b,#yil{font-family:"Metamorphous",Georgia,serif;font-weight:400}h2{font-family:"Philosopher",Georgia,serif;font-weight:700}
+h2{position:absolute;left:5.6cqw;right:16cqw;top:max(24px,3.4cqh);font-size:min(11.4cqw,5.9cqh);line-height:1.04;letter-spacing:-.01em;text-shadow:0 0 26px #04081c}
+.alt{position:absolute;left:5.6cqw;right:5.6cqw;bottom:max(28px,4cqh)}
+.alt p{max-width:24em;text-wrap:pretty;text-shadow:0 1px 12px #04081c}
+.orta{text-align:center}
+/* düğme: ışık vuran kemerli pencere */
+.pencere{position:relative;margin-top:18px;padding:23px 30px 14px;border-radius:50% 50% 3px 3px/62% 62% 3px 3px;font-weight:800;font-size:19px;color:#0a1437;text-align:center;
+ background:linear-gradient(90deg,#0000 calc(33.3% - 1px),#7ea0dd66 calc(33.3% - 1px) 33.3%,#0000 33.3% calc(66.6% - 1px),#7ea0dd66 calc(66.6% - 1px) 66.6%,#0000 66.6%),linear-gradient(#cfe0ff,#fff 55%,#e6eeff);
+ box-shadow:0 0 0 3px #04081c80,0 0 0 4.5px #ffdf9a,0 0 34px #a9c6ff90}
+.pencere:active{filter:brightness(.9)}
+.sonuk{color:#dce6ff;background:linear-gradient(90deg,#0000 calc(33.3% - 1px),#0008 calc(33.3% - 1px) 33.3%,#0000 33.3% calc(66.6% - 1px),#0008 calc(66.6% - 1px) 66.6%,#0000 66.6%),linear-gradient(#22366f,#15224f);box-shadow:0 0 0 3px #04081c80,0 0 0 4.5px #a98d55}
+.ikili{display:flex;gap:20px;align-items:flex-end}
+:focus-visible{outline:3px solid #ffdf9a;outline-offset:6px}
+
+#z0::after{background:linear-gradient(#04081c66,#04081c00 20%,#04081c00 80%,#04081ca0)}
+#z1>#kub{height:auto;width:104%;left:-2%;top:47%;transform:translateY(-49.2%);-webkit-mask:linear-gradient(#0000,#000 16%,#000 84%,#0000);mask:linear-gradient(#0000,#000 16%,#000 84%,#0000)}
+#z1::after,#z2::after{background:linear-gradient(#04081ccc,#04081c00 18%,#04081c00 72%,#04081ce6 84%,#04081c)}
+#san{position:absolute;left:5.6cqw;top:max(74px,10.6cqh);line-height:1}
+#san b{font-size:min(21cqw,11cqh);letter-spacing:-.05em;text-shadow:0 0 40px #04081c}#san span{font-weight:800;margin-left:8px}
+#kazi{position:absolute;left:0;right:0;top:13cqh;bottom:21cqh;touch-action:none}#kazi.bitti{touch-action:pan-y}#gecsiva{position:absolute;right:12px;top:calc(max(20px,3.4cqh) + 52px);z-index:3;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 18px;border-radius:99px;background:#000000a6;font-weight:700;font-size:16px;line-height:1}#kazi.bitti+#gecsiva{display:none}#gecsiva svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#mel{position:absolute;left:0;top:0}#mel img{width:100%;display:block}
+#ortu{position:absolute;transform-origin:50% 6%;touch-action:manipulation;filter:drop-shadow(0 7px 8px #0009)}#ortu img{width:100%;display:block}
+#z6 img{will-change:opacity}#z6::after{z-index:5;background:linear-gradient(#04081cb0,#04081c00 24%,#04081c00 56%,#04081ce0 78%,#04081c)}
+#yil{position:absolute;left:5cqw;top:max(20px,2.8cqh);font-size:min(23cqw,12cqh);line-height:1;letter-spacing:-.05em;text-shadow:0 0 34px #04081cb0}
+#yillar{display:flex;justify-content:space-between;margin-top:14px}
+#yillar button{font:400 min(6cqw,26px)/1 "Metamorphous",serif;padding:15px 0 14px;color:#a5b3dd;border-top:2px solid #a5b3dd55;flex:1;transition:color .3s}
+#yillar button[aria-pressed=true]{color:#fff;border-color:#ffdf9a}
+#z7>img{filter:brightness(1.35) contrast(1.12);width:auto;max-width:none;top:13%;height:60%;-webkit-mask:linear-gradient(#0000,#000 14%,#000 84%,#0000);mask:linear-gradient(#0000,#000 14%,#000 84%,#0000);will-change:transform;object-fit:fill}
+#z7::after{background:linear-gradient(#04081cc0,#04081c00 26%,#04081c00 56%,#04081c 76%)}
+#sev{position:absolute;left:8%;right:12%;top:36%;bottom:24%}
+#z8::after{background:linear-gradient(#04081cb0,#04081c00 24%,#04081c00 62%,#04081cd0 82%,#04081cf0)}
+#z9{background:radial-gradient(circle at 50% 45%,#1a2c68,#070d2b 62%,#04081c)}#z9::after{background:none}
+#z9 img{position:absolute;left:50%;top:45cqh;object-fit:contain;border-radius:50%;will-change:transform}
+#cember{position:absolute;left:50%;top:45cqh;border:2.5px dashed #ffe3a4;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px #04081c55}
+#cember::after{content:"Ayasofya, 31 metre";position:absolute;left:50%;top:100%;transform:translate(-50%,-55%);white-space:nowrap;font-weight:800;font-size:17px;padding:2px 10px 3px;background:#04081c;color:#ffe3a4;transition:opacity .3s}
+#cember.ilk::after{opacity:0}
+#s9 .alt b{display:block;font-weight:800}
+#z10>img{transition:filter 1s}
+#z10::after{background:linear-gradient(#04081c99,#04081c66 45%,#04081cb0)}
+#kandiller{position:absolute;left:5.6cqw;right:5.6cqw;bottom:max(18px,2.6cqh);top:17cqh;display:flex;flex-direction:column;justify-content:flex-end}
+#kandiller button{position:relative;display:flex;align-items:center;gap:16px;width:100%;min-height:9cqh;font:700 min(6cqw,25px)/1.14 "Philosopher",serif;color:#c3cef0;transition:color .4s;text-shadow:0 1px 8px #04081c}
+#kandiller button[aria-expanded=true],#kandiller button.yandi{color:#fff}
+#kandiller i{flex:0 0 30px;height:52px;position:relative}
+#kandiller i::before{content:"";position:absolute;left:3px;right:3px;bottom:4px;height:22px;border-radius:3px 3px 12px 12px;background:linear-gradient(90deg,#8ba6e055,#dce8ff99 30%,#6d8bcf44);box-shadow:0 0 0 1px #dce8ff66 inset}
+#kandiller i::after{content:"";position:absolute;left:9px;bottom:20px;width:12px;height:22px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:radial-gradient(circle at 50% 78%,#fff 18%,#ffe08a 46%,#ff9d2e 80%);box-shadow:0 0 16px 5px #ffc65c99,0 0 60px 22px #ffb03c55;transform:scale(0);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+#kandiller .yandi i::after{transform:scale(1);animation:alev 1.7s infinite alternate ease-in-out}
+@keyframes alev{0%{transform:scale(1,.94)}40%{transform:scale(.93,1.07) skewX(-3deg)}70%{transform:scale(1.03,.98) skewX(3deg)}100%{transform:scale(.96,1.04)}}
+#kandiller p{max-height:0;overflow:hidden;transition:max-height .35s;padding-left:46px}#kandiller p.ac{max-height:200px}#kandiller p span{display:block;padding:0 0 14px}
+#z11::after{background:linear-gradient(#0a123888,#0a123800 26%,#0a123800 60%,#04081cd8 82%,#04081cf4)}
+#kunye{position:absolute;inset:0;background:#04081cf7;overflow:auto;padding:max(26px,3.6cqh) 5.6cqw 40px;touch-action:pan-y}
+#kunye h3{font:700 36px/1.1 "Philosopher",serif;padding-right:60px}#kunye p{margin:12px 0 16px}#kunye li{list-style:none;padding:9px 0;border-top:1px solid #ffffff26;font-size:16px}
+#kapat{position:absolute;z-index:30;right:max(8px,2cqw);top:max(8px,1.4cqh);width:50px;height:50px;display:grid;place-items:center}
+#kapat svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 1px 5px #04081c)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

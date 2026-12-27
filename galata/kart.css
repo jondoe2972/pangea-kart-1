@@ -1,0 +1,33 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#191420;overflow:hidden;overscroll-behavior:none}
+body{font:500 18px/1.42 "Instrument Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#k{position:fixed;inset:0;margin:0 auto;max-width:560px;overflow:hidden;container-type:size;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#fff}
+#sahne,#yazi,.z,#kus,#tut{position:absolute;inset:0}#kus{width:100%;height:100%;pointer-events:none}
+.z{overflow:hidden;visibility:hidden}.z>img,.z>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.z::after{content:"";position:absolute;inset:0;background:var(--g,none)}
+#yol{position:absolute;inset:0;overflow:hidden scroll;scroll-snap-type:y mandatory;scrollbar-width:none;outline:0}#yol::-webkit-scrollbar{display:none}
+#yol i{display:block;height:100cqh;scroll-snap-align:start;scroll-snap-stop:always}
+h1,h2{font-family:Rakkas,serif;font-weight:400;line-height:1}
+/* kapak: ad bulutların önünde, kulenin arkasında */
+.kap h1{position:absolute;left:0;right:0;top:9.2cqh;text-align:center;font-size:min(35cqw,20cqh);color:#fff;letter-spacing:.005em;animation:yuk 1.5s cubic-bezier(.2,.8,.2,1) both}@keyframes yuk{from{transform:translateY(34%);opacity:0}}
+.kap .on{height:62.780%;bottom:auto;object-fit:none;object-position:50% 0;object-fit:cover}
+#yazi{pointer-events:none}article{position:absolute;inset:0;visibility:hidden}article.on button{pointer-events:auto}
+article>div{position:absolute;left:7cqw;right:7cqw}article.a>div{bottom:max(30px,4.6cqh)}article.u>div{top:max(28px,4.4cqh)}
+h2{font-size:min(12.4cqw,6.800cqh);line-height:.96;margin-bottom:12px;text-wrap:balance}article.u h2{padding-right:46px}
+p{text-wrap:pretty;max-width:33em}
+#kaydir{display:flex;align-items:center;gap:12px;font-weight:700;padding:10px 0;margin-top:8px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#kaydir svg{animation:in 2.2s ease-in-out infinite}@keyframes in{50%{transform:translateY(-5px)}}
+dl{display:grid;gap:13px}dt{font:400 22px/1.1 Rakkas,serif;color:#ffce7d}dd{margin-top:2px;font-size:17px;line-height:1.36}
+.ikili{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}.ikili button,.uc{padding:13px 21px;border-radius:99px;font-weight:700;background:#fff;color:#2a1c2b}.ikili button+button{background:#ffffff2b;color:#fff}
+/* uçuş */
+#tut{touch-action:none;z-index:3;cursor:pointer}
+article[data-mod]>div{display:none}article[data-mod=bekle] .once,article[data-mod=ucus] .ust,article[data-mod=indi] .sonuc,article[data-mod=dustu] .sonuc{display:block}
+article[data-mod] .ust,article[data-mod] .once,article[data-mod] .sonuc{bottom:auto;top:max(28px,4.4cqh)}.sayac{font:400 min(13cqw,7cqh)/1 Rakkas,serif;font-variant-numeric:tabular-nums;display:block}
+.uc{margin-top:16px}.ust span{font-weight:600}.sonuc h2{padding-right:46px}
+.dar{max-width:62cqw}
+#kapat{position:absolute;right:10px;top:max(12px,2.4cqh);width:48px;height:48px;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 0 5px #0007);z-index:5}
+#kunye{position:absolute;inset:0;z-index:4;background:#191420f7;overflow:auto;padding:max(30px,5cqh) 7cqw 40px}#kunye ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:16px}
+[hidden]{display:none!important}:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){#kaydir svg,.kap h1{animation:none}}

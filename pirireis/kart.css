@@ -1,0 +1,44 @@
+#k{--m:#2c0f0a;background:#2c0f0a;color:#fff;font:500 18px/1.36 "El Messiri",Georgia,serif}
+.s{--p:#43200e;--h:#f4c25c;background:var(--p);color:#fff}
+h1,h2,h3,.b>b{font-family:"El Messiri",Georgia,serif;font-weight:700;line-height:1.06;color:var(--h);letter-spacing:-.012em}
+h2{font-size:min(9vw,5.300vh,58px)}
+#kapat,#menu,#geri,#ileri{filter:drop-shadow(0 0 2px #000a) drop-shadow(0 1px 5px #000a)}
+canvas.zm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.s>*{z-index:1}canvas.zm,.s>.f{z-index:0}
+.nar{--p:#6f121b;--h:#ffd06b}.lac{--p:#12294c;--h:#f4c25c}.yes{--p:#184434;--h:#ffd06b}.der{--p:#3a1a0c;--h:#f4c25c}.bal{--p:#e9ab3c;--h:#7a121c}
+/* bilgi sayfası: tam ekran resim, yazı koyulaşan parşömende */
+.f{object-position:var(--op,50% 50%)}
+.yz{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:58px 22px 64px 28px;pointer-events:none}.yz p{text-wrap:pretty}.yz button{pointer-events:auto}
+.b{margin-top:min(16px,2vh);max-width:560px}.b>b{display:block;font-size:min(11.500vw,6.600vh,72px);line-height:.98;margin-bottom:3px}.b h3{font-size:min(6.200vw,3.500vh,36px);margin-bottom:2px}.b p{text-wrap:pretty}.u p{margin-top:8px}.a>.b:first-child{margin-top:0}
+.et{position:absolute;right:14px;top:62px;font-size:14px;line-height:1.2;padding:5px 9px 3px;background:#2a0c06c0;border-radius:3px}
+/* kapak */
+#kapak h1{font-size:min(23vw,14vh,190px);line-height:.84;letter-spacing:-.04em;margin-left:-3px}#kapak h1 span{display:block}#kapak .yz{padding-bottom:26px;padding-top:62px}#kapak .a{padding-right:74px;font-size:1.060em}#kapak{--op:50% 40%}
+#kim{--op:50% 0}#kim .f{height:60%}#idam .f{height:66%}#idam{--op:50% 0}
+#antarktika .f{top:auto;height:52%;--op:50% 100%}#antarktika .u .b:nth-of-type(1){margin-top:4px}#antarktika .b>b{font-size:min(23vw,12.500vh,170px);line-height:.92;margin-bottom:0}
+#son{--op:50% 50%}#son .f{height:64%}#sss .f{top:60%;height:40%;--op:50% 40%;transition:opacity .3s}#sss:has(button[aria-expanded=true]) .f{opacity:.3}
+/* pusula: yaklaşık yirmi haritadan bir harita */
+canvas.gk{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:2;-webkit-touch-callout:none}
+#nasil .yz{z-index:3}#nasil .b>b{font-size:min(9.800vw,5.600vh,66px)}#nasil small{display:block;font-size:15.500px;line-height:1.25;margin-top:8px;color:#ffd98f}#gs{display:inline-block;min-width:1.120em;text-align:center}
+/* başsız adam: sözcük, başın olması gereken yerde */
+#bas{color:#3b1206}#bas .sh{position:absolute;left:0;right:0;top:0;bottom:var(--bh,240px)}#bas .sh img{position:absolute;left:50%;bottom:0;height:calc(100% - var(--sy));width:auto;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 12px 12px #6a2a0a70)}
+#bas .sz{position:absolute;left:0;right:0;top:calc(var(--sy) - .800em);text-align:center;font-size:var(--sf);line-height:1;letter-spacing:-.045em;z-index:1;transform-origin:52% 90%}
+#bas .a{position:absolute;left:28px;right:20px;bottom:62px;z-index:3}
+/* ilk harita mı */
+#ilk .sr{position:absolute;left:10px;right:0;bottom:0;top:var(--st,230px);display:flex;flex-direction:column;z-index:1}#ilk .sr div{position:relative;flex:1;overflow:hidden;border-top:2px solid #2a0c06}#ilk .sr img,#ilk .sr canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#ilk .sr b{position:absolute;left:18px;bottom:1.500em;font-size:min(13vw,7.400vh,80px);line-height:.8;color:#ffd06b;font-weight:700}#ilk .sr p{position:absolute;left:18px;right:12px;bottom:5px;font-size:.970em;line-height:1.200}#ilk .sr div:last-child{flex:1.350}#ilk .sr div:last-child p{bottom:58px}#ilk .sr div:last-child b{bottom:calc(58px + 1.350em)}
+/* mercek ve rulo */
+#mercek .harita{position:absolute;filter:drop-shadow(0 8px 16px #000a)}
+.ub{position:absolute;left:0;right:0;top:0;padding:56px 22px 0 28px;pointer-events:none;z-index:1}.ub p{margin-top:6px}
+.ab{position:absolute;left:0;right:0;bottom:0;padding:0 22px 14px 28px;z-index:3;pointer-events:none}.ab button{pointer-events:auto}
+#ipu b{color:var(--h);font-weight:700}#ipu{min-height:2.720em;text-wrap:pretty}
+.alts{display:flex;align-items:center;gap:14px;height:46px;margin-top:2px}.say{font-weight:700;color:var(--h);font-size:20px;white-space:nowrap}
+.dg{min-height:44px;padding:2px 18px 0;border-radius:3px;background:#f0b94c;color:#2a0c06;font-weight:700;font-size:18px;box-shadow:inset 0 0 0 2px #2a0c0644}
+#bilgi{position:absolute;left:0;right:0;bottom:0;padding:0 26px 74px;z-index:4;text-align:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;color:#fff}#bilgi.var{opacity:1;visibility:visible}#bilgi h3{font-size:min(9.400vw,5.400vh,46px);color:#ffd06b}#bilgi p{margin:8px auto 14px;max-width:440px;text-wrap:balance}
+.buldu #ab1,.buldu .ub{opacity:0}#ab1,.ub{transition:opacity .25s}
+#rul .ab{padding-bottom:0;bottom:62px;transition:opacity .35s;text-wrap:pretty}#rul #r1,#rul.acildi #r0{opacity:0;visibility:hidden}#rul.acildi #r1{opacity:1;visibility:visible}
+/* sorular */
+#sss{--st:max(108px,min(26vw,126px))}.sss-s h2,.sss{padding-left:28px!important}.sss-s h2{left:0!important}.sss button{font-weight:700;font-size:min(5.200vw,21px);line-height:1.2}.sss button::after{background:none;border:solid var(--h);border-width:0 3px 3px 0;border-radius:0;width:11px;height:11px;rotate:45deg;margin:0 5px 5px}.sss button[aria-expanded=true]::after{rotate:225deg}.sss div p{opacity:0;transition:opacity .25s}.sss div.a p{opacity:1}
+.i{min-height:44px;margin-top:4px;color:#ffd06b}
+#liste{background:#12294c}#liste button{font-weight:600;font-size:min(21px,2.700vh);line-height:1.1}#liste [aria-current=true]{color:#ffd06b}#kaynak{background:#43200e;color:#fff}#kaynak h3{color:#f4c25c;font-size:26px}
+@media(max-width:360px){#k{font-size:16px}.yz{padding:52px 14px 56px 22px}.b{margin-top:7px}.ub,.ab{padding-left:22px;padding-right:14px}.sss button{font-size:17px}.dg{font-size:16px;padding:2px 13px 0}#bilgi{padding:0 18px 66px}#kapak .yz{padding-top:54px;padding-bottom:20px}#kapak .a{padding-right:62px}#bas .a{left:22px;right:12px;bottom:54px}#rul .ab{bottom:54px}#nasil small{font-size:15px;margin-top:4px}.et{top:54px}}
+@media(max-height:620px){#rul .b>b{font-size:24px;margin-bottom:1px}#rul .b{margin-top:5px}#ilk .sr b{font-size:33px;bottom:27px}#ilk .sr div:last-child{flex:1.650}#ilk .sr div:last-child p{bottom:52px}#ilk .sr div:last-child b{bottom:76px}#k{line-height:1.27}.ub{padding-top:57px}#ipu{line-height:1.25;min-height:2.500em}}
+@media(min-height:840px) and (max-aspect-ratio:3/4){#k{font-size:19.500px}}

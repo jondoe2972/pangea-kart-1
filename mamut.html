@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Yünlü mamut</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979..2050&family=Karla:wght@400..800&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mamut/kart.css">
+</head>
+<body>
+<div id="k" tabindex="0" aria-label="Yünlü mamut">
+<img id="yedek" alt="">
+<canvas id="cam" aria-hidden="true"></canvas>
+<canvas id="ust" aria-hidden="true"></canvas>
+
+<main id="sahne">
+<section class="s" id="s0" data-ad="Mamut">
+  <h1 class="gor">Mamut</h1><p class="gor">Fırtınalı gökyüzü altında duran yünlü mamut</p>
+  <p class="el" id="kp-ip">Buzu parmağınla sil</p>
+  <p class="y" id="kp-yaz">Piramitler yükselirken hâlâ yaşıyordu.</p>
+</section>
+
+<section class="s" id="s1" data-ad="MÖ 2500">
+  <h2 class="b">MÖ 2500</h2>
+  <p class="y" id="ms-yaz" aria-live="polite"></p>
+  <p class="el" id="ms-ip">Aynı yıl Mısır’da ne vardı? Sil bak</p>
+  <button class="buz" id="ms-d" hidden>Adaya dön</button>
+</section>
+
+<section class="s" id="s2" data-ad="Ada">
+  <h2 class="b"><span id="dz-yil">17.000</span><small>yıl önce</small></h2>
+  <span class="yer" data-u=".25" data-v=".47">Sibirya</span><span class="yer" data-u=".885" data-v=".515">Alaska</span><span class="yer" id="dz-ada" data-u=".402" data-v=".318">Wrangel Adası</span>
+  <p class="y" id="dz-yaz" aria-live="polite"></p>
+</section>
+
+<section class="s" id="s3" data-ad="Tüyleri">
+  <p class="gor">Gerçek bir mamut derisi ve üstündeki uzun kızıl kıllar</p>
+  <h2 class="b">90 CM</h2>
+  <p class="y">Bir kılı altı telefon boyunda olabiliyordu. Altında sık bir yün, onun da altında 8-10 santim yağ vardı.</p>
+  <p class="kn">Gerçek mamut derisi. Sibirya, 1908.</p>
+</section>
+
+<section class="s" id="s4" data-ad="−40°">
+  <h2 class="b" id="is-say">+30°</h2>
+  <p class="y" id="is-yaz" aria-live="polite"></p>
+  <div id="is-c" role="slider" tabindex="0" aria-label="Sıcaklık" aria-valuemin="-40" aria-valuemax="30" aria-valuenow="30"><i id="is-t"></i><i id="is-k"></i><u style="left:0">−40</u><u style="left:57.1%">0</u><u style="left:100%">+30</u></div>
+  <p class="el" id="is-ip">Çek, soğut</p>
+</section>
+
+<section class="s" id="s5" data-ad="Dişleri">
+  <p class="gor">Alaska’da bulunan mamut iskeleti; dişleri daire çizerek içe kıvrılıyor</p>
+  <h2 class="b">4,2 METRE</h2>
+  <p class="y">Bulunan en uzun mamut dişi bu boyda ve 84 kilo. Uçları içe kıvrılır. Belki kışın karı bunlarla küreyip altındaki otu açıyordu.</p>
+</section>
+
+<section class="s" id="s6" data-ad="28 yıl">
+  <h2 class="b"><span id="yl-say">0</span> YAŞ</h2>
+  <img id="yl-m" src="mamut/yuruyen.webp" alt="">
+  <p class="y" id="yl-yaz" aria-live="polite"></p>
+  <div id="yl-d" aria-hidden="true"><img src="mamut/cetvel.webp" alt=""><img src="mamut/cetvel.webp" alt="" id="yl-dol"></div>
+</section>
+
+<section class="s" id="s7" data-ad="Kim bu?">
+  <div id="oy-ust"><b class="b" id="oy-puan">100</b><span id="oy-top"></span></div>
+  <p class="el" id="oy-ip">Az sil, çok kazan</p>
+  <div id="oy-sec"></div>
+  <div id="oy-son" hidden><h2 class="b"></h2><p class="y"></p><button class="buz"></button></div>
+</section>
+
+<section class="s" id="s8" data-ad="1885">
+  <p class="gor">Paul Jamin’in tablosu: karda mamuttan kaçan avcılar</p>
+  <h2 class="b">1885</h2>
+  <p class="y">Ressam Paul Jamin iki yerde yanıldı. Mamutun dişleri dışa değil içe kıvrılırdı. Avcılar da kışın çıplak kolla gezmez, dikişli kürk giyerdi.</p>
+</section>
+
+<section class="s" id="s9" data-ad="Rengi">
+  <p class="gor">Çerçeve içinde bir tutam gerçek mamut kılı ve el yazısı etiketi</p>
+  <h2 class="b">KIZIL MI?</h2>
+  <p class="y">Bulunan kılların çoğu kızıl. Ama binlerce yıl toprakta renk değişmiş olabilir. Yaşarken büyük ihtimalle alacalıydı, koyu ve açık kıllar karışıktı.</p>
+  <p class="kn">Beryozovka mamutunun kılları. Sibirya, 1901.</p>
+</section>
+
+<section class="s" id="s10" data-ad="Soy ağacı">
+  <h2 class="b">SOYU</h2>
+  <p class="y">En yakını Asya fili. Yıllar, yollarının yaklaşık ne zaman ayrıldığı.</p>
+  <div id="sy"></div>
+</section>
+
+<section class="s" id="s11" data-ad="Türkiye’de?">
+  <p class="gor">Otların arasında yürüyen Asya fili</p>
+  <h2 class="b">BİZDE?</h2>
+  <p class="y">Türkiye’de yünlü mamut bulunmadı. Ama daha eski mamutlar Eskişehir, Konya ve Amasya’da yaşadı. Hatay’da ise 2.700 yıl önce bile Asya filleri vardı.</p>
+</section>
+
+<section class="s" id="s12" data-ad="Hangisi mamut?">
+  <p class="gor">Üstte çizgili mamut dişi, altta sivri tepeli mastodon dişi</p>
+  <p class="et" data-u=".5" data-v=".448"><b>Mamut</b> düz, ot öğütür</p>
+  <p class="et" data-u=".5" data-v=".712"><b>Mastodon</b> sivri, dal ezer</p>
+  <p class="y">İkisi hep karıştırılır. Oysa mastodon uzak bir kuzen: yolları en az 24 milyon yıl önce ayrılmış.</p>
+</section>
+
+<section class="s" id="s13" data-ad="Geri gelecek mi?">
+  <h2 class="b">GERİ<br>GELECEK<br>Mİ?</h2>
+  <p class="el" id="bl-ip">Balona dokun</p>
+  <button id="bl-d" aria-label="Donmuş balonu patlat"></button>
+  <p class="y" id="bl-yaz" aria-live="polite"></p>
+</section>
+
+<section class="s" id="s14" data-ad="Eriyor">
+  <p class="gor">Kutup ışıkları altında karda yürüyen üç mamut</p>
+  <h2 class="b">ERİYOR</h2>
+  <p class="y">Donmuş toprak çözüldükçe yeni mamutlar çıkıyor. 2024’te bulunan yavru Yana, 130.000 yıldan fazla orada yatmıştı.</p>
+  <div id="sn-d"><button class="buz" id="sn-b">Buzu geri getir</button><button class="buz ince" id="sn-k">Fotoğraflar</button></div>
+</section>
+</main>
+
+<div id="sarkit" aria-hidden="true"></div>
+<nav id="liste" aria-label="Bölümler" hidden></nav>
+<button id="menu" aria-label="Bölümler" aria-expanded="false"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M13 15.500c5-1 12-.8 18-.3M13.300 22.200c6 .7 11-.4 17.400.2M13 29c5-.9 9 .4 14.500-.2"/></svg></button>
+<button id="kapat" aria-label="Kapat"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 14.500c4 5 9 10 14.500 15M29.300 14.300C24.500 19 20 24 14.600 29.500"/></svg></button>
+<button id="geri" aria-label="Önceki"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M32 22.300c-6-.8-12-.4-19.500 0M20 14.500c-2.500 3-5 5.600-7.700 7.800 2.900 2 5.300 4.300 8 7.300"/></svg></button>
+<button id="ileri" aria-label="Sonraki"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M12 22.300c6-.8 12-.4 19.500 0M24 14.500c2.500 3 5 5.600 7.700 7.800-2.900 2-5.300 4.300-8 7.300"/></svg></button>
+
+<div id="kunye" role="dialog" aria-label="Fotoğraflar ve kaynaklar" hidden><div>
+<button class="buz" id="kn-k">Kapat</button>
+<h2>Fotoğraflar</h2>
+<p>Kartta gezen mamut, Kanada’daki Royal BC Museum’un birebir maketidir. Fotoğraf: Thomas Quine, CC BY 2.0. Gerçek manzaraların içine biz yerleştirdik; sırtındaki karı da biz ekledik.</p>
+<p>Mamut derisi, kılları, iskeleti ve dişi, mastodon iskeleti ve dişi, dev geyik iskeleti: Smithsonian Ulusal Doğa Tarihi Müzesi, CC0.</p>
+<p>Tablo: Paul Jamin, “Mamuttan kaçış”, 1885. Fotoğraf: Ji-Elle, kamu malı.</p>
+<p>iNaturalist: misk sığırı Wouter Koch (CC0), ren geyiği Mike Duran (CC BY), saiga Лариса Артемьева (CC0), kar baykuşu djcooker (CC BY), kutup tilkisi steve b (CC0), Przewalski atı Andrew Simon (CC BY), Asya fili Emanuel Kern (CC BY), orman fili Lucy Keith-Diagne (CC BY), dugong Horatiu Stefanie (CC BY). Soy ağacındaki Asya ve savan filleri: Beau Giles ve VBzi, Flickr, CC BY 2.0.</p>
+<p>Unsplash: Todd Diemer (kar ovası), Alexey Elfimov (karlı kayalar) ve öbür fotoğrafçılar: Gize, Afrika fili, donmuş balon, bulutlar, kutup ışıkları, camdaki buz.</p>
+<p>Haritalar gerçek yükseklik ve deniz derinliği verisinden çizildi (AWS Terrain Tiles). Deniz seviyesi yılları ve Alaskalı mamutun rotası yaklaşıktır.</p>
+<p>Bazı fotoğrafların göğü ve zemini telefona sığsın diye uzatıldı. Filin kulaklarını küçülten biziz. Buz sesleri burada üretildi.</p>
+<h2>Kaynaklar</h2>
+<p><a href="https://www.su.se/english/news/articles/2024-06-27-new-genetic-study-reveals-the-woolly-mammoths-journey-towards-extinction">Wrangel sürüsü, Stockholm Üniversitesi 2024</a></p>
+<p><a href="https://aeraweb.org/how-old-are-the-pyramids/">Piramitlerin yaşı, AERA</a></p>
+<p><a href="https://www.pubmed.gov/34385399/">Alaskalı mamutun 28 yılı, Science 2021</a></p>
+<p><a href="https://www.guinnessworldrecords.com/world-records/692456-longest-mammoth-tusk">En uzun diş, Guinness</a></p>
+<p><a href="https://www.livescience.com/48384-ancient-redhead-myth.html">Kılın rengi, Live Science</a></p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3006346">Fillerin soyu, Rohland 2010</a></p>
+<p><a href="https://hjbc.hacettepe.edu.tr/site/assets/files/2209/40_4_365-370.pdf">Türkiye’deki mamutlar, Hacettepe</a></p>
+<p><a href="https://journals.openedition.org/syria/5002">Hatay’ın filleri, Pfälzner 2016</a></p>
+<p><a href="https://doi.org/10.1038/nature02890">Dev geyiğin sonu, Nature 2004</a></p>
+<p><a href="https://time.com/article/2026/08/24/woolly-mammoth-de-extinct-colossal-biosciences/">Mamutu geri getirme planı, TIME 2026</a></p>
+</div></div>
+</div>
+<script src="mamut/buz.js"></script>
+<script src="mamut/kart.js"></script>
+</body>
+</html>

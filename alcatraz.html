@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Alcatraz</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&family=Familjen+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="alcatraz/kart.css">
+</head>
+<body>
+<div id="k">
+  <main id="yol" tabindex="0" aria-label="Alcatraz"></main>
+  <div id="sahne"></div>
+  <div id="el" hidden aria-label="Körfez haritası"></div>
+  <div id="kunye" hidden></div>
+  <button id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div>
+<template id="oyunyazi">
+  <div class="once"><h2>DENİZE KAÇTA İNERSİN?</h2><p>11 Haziran 1962 gecesi. Sal hazır, gardiyanlar uyanmadı. Körfezin suyu her saat başka güçle, başka yöne akıyor. Saati sen seç.</p><button class="dug basla">Saati seç</button></div>
+  <div class="ust"><span class="var" id="saat">22.00</span><p id="ipucu"></p></div>
+  <div class="ayar"><input type="range" id="kacta" min="0" max="9" step="1" value="1" aria-label="Denize inme saati"><button class="dug" id="indir">Salı indir</button></div>
+  <div class="sonuc"><h2 id="sb"></h2><p id="sy"></p><p id="sz"></p><div class="ikili"><button class="dug basla">Başka saat dene</button><button class="dug iki" id="paylas">Rotamı al</button></div></div>
+</template>
+<script src="alcatraz/kart.js"></script>
+<script src="paylas.js"></script>
+<script src="gec.js"></script>
+</body>
+</html>

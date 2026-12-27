@@ -1,0 +1,40 @@
+/* Bermuda Üçgeni: gerilim filmi afişi. Gece mavisi deniz, derin turkuaz, tek uyarı rengi: işaret ışığı kırmızısı. */
+#k{--kz:#ff5a45;--tq:#7fe3e0;background:#04121d;color:#fff;font:500 17.500px/1.4 "Public Sans",system-ui,sans-serif}.s{background:#04121d}
+h1,h2,.b>b,#say b,.yl b{font-family:"League Gothic","Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.90;letter-spacing:.004em}
+h2{font-size:min(14.600vw,8.200vh,104px);max-width:9.500em}
+h3{font-weight:700;font-size:1.090em;line-height:1.2;color:var(--tq);margin-bottom:2px}
+#kapat,#menu,#geri,#ileri{filter:drop-shadow(0 0 2px #02101ab0) drop-shadow(0 1px 5px #02101a90)}
+canvas.gk{position:absolute;inset:0;width:100%;height:100%;-webkit-touch-callout:none}canvas.zm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.f{object-position:var(--op,50% 50%)}
+.yz{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:58px 24px 64px;pointer-events:none;text-shadow:0 1px 10px #03101a90}.yz p{text-wrap:pretty}.yz button{pointer-events:auto}
+.b{max-width:560px}.a .b+.b{margin-top:min(14px,1.800vh)}.u p{margin-top:8px}.u .b{margin-top:8px}.b>b{display:block;font-size:min(15vw,8.300vh,110px);color:var(--kz);margin-bottom:4px}.b>b+p{margin-top:0}
+.et{position:absolute;z-index:3;left:24px;bottom:22px;font-size:14px;line-height:1.2;color:#cfe6ea;text-shadow:0 0 6px #03101a,0 0 12px #03101a;pointer-events:none;max-width:calc(100% - 146px)}
+/* kapak */
+#kapak h1{font-size:min(35.400vw,22.500vh,290px);line-height:.80;letter-spacing:-.012em;text-shadow:0 4px 40px #02101a}#kapak h1 span{display:block}#kapak .yz{padding-bottom:24px;padding-left:20px}#kapak .a{padding-right:92px;padding-left:4px;font-size:1.050em}
+/* harita */
+#nerede .b>b{font-size:min(14vw,7.900vh,104px)}
+#ucus h2,#cyclops h2{font-size:min(16.600vw,9.400vh,122px)}
+/* deniz */
+#iz .u p{min-height:5.600em}#da{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;min-height:60px}
+#say{display:flex;gap:18px;transition:opacity .3s}#say b{font-size:min(17vw,9.600vh,120px);line-height:.82;font-variant-numeric:tabular-nums}#say b+b{color:var(--kz)}#say small{display:block;font:600 15px/1.2 "Public Sans",sans-serif;text-transform:none;color:#fff;margin-top:5px}
+.dg{min-height:46px;padding:0 17px;border-radius:4px;background:var(--kz);color:#160403;font-weight:700;font-size:16.500px;text-shadow:none;white-space:nowrap}#iz[data-e="0"] #say{display:none}#iz[data-e="2"] #da{flex-wrap:wrap}
+#dyer{opacity:0;transition:opacity .5s;pointer-events:none}#dyer i{position:absolute;z-index:2;font-style:normal;font-weight:700;font-size:15.500px;line-height:1;transform:translateY(-50%);white-space:nowrap;text-shadow:0 0 6px #02101a,0 0 12px #02101a}#ys{color:#ff8a78}#ym,#yf,#yb{font-weight:500!important;color:#c5dee2}#yf,#yb{transform:translate(-50%,-50%)!important}
+#iz.glsiz #da,#iz.glsiz #dyer,#iz.glsiz .et{display:none}
+/* efsane */
+#efsane .f{height:auto;aspect-ratio:1240/1352;object-fit:cover;--op:50% 0;max-height:56%}#efsane h2{margin-bottom:min(12px,1.600vh);font-size:min(12.600vw,7.200vh,92px)}
+.yl{list-style:none;padding:0;margin:0}.yl li{display:grid;grid-template-columns:min(19vw,92px) 1fr;gap:10px;align-items:start;margin-top:min(9px,1.200vh)}.yl b{font-size:min(11.500vw,6.500vh,64px);line-height:.88;color:var(--kz)}.yl span{line-height:1.33;text-wrap:pretty}
+#tehlike h2{font-size:min(12.200vw,7vh,90px)}#tehlike .b>b{font-size:min(33vw,18.500vh,230px);line-height:.84;color:#fff;margin:2px 0 6px}#tehlike{--op:58% 50%}
+#kayip{--op:62% 50%}#son h2{font-size:min(15vw,8.500vh,110px)}
+/* iddialar */
+#neden{--op:47% 40%}#neden .f{height:66%}.id{margin:0}.id div+div{margin-top:min(9px,1.150vh)}.id dt{font-weight:700;color:var(--tq);line-height:1.25}.id dd{margin:0;line-height:1.33;text-wrap:pretty}.id div:last-child dt{color:var(--kz)}
+/* sorular */
+#sss{--st:max(112px,min(29vw,138px));--op:73% 60%}#sss .f{top:42%;height:58%}#sss::before{content:"";position:absolute;left:0;right:0;top:41%;height:26%;z-index:1;background:linear-gradient(#04121d,#04121d00)}.sss-s h2,.sss-s .kay{z-index:2}.sss button{font-size:18px;padding:10px 0;text-wrap:balance}.sss button::after{background:none;width:0;height:0;border-radius:0;border:solid transparent;border-width:0 8px 13px;border-bottom-color:var(--kz);rotate:180deg}.sss button[aria-expanded=true]::after{rotate:0deg}.sss div p{opacity:0;transition:opacity .25s}.sss div.a p{opacity:1}
+.i{color:#fff;margin-top:2px}
+#liste{background:#04121d}#liste button{font:400 min(27px,3.500vh)/1 "League Gothic",sans-serif;text-transform:uppercase;letter-spacing:.015em}#liste [aria-current=true]{color:var(--kz)}#kaynak{background:#04121d}#kaynak h3{color:var(--tq)}
+@media(max-width:360px){#k{font-size:15.500px;line-height:1.32}.yz{padding:52px 18px 56px}.et{left:18px;bottom:18px;font-size:13px}#kapak .yz{padding-left:16px}.sss button{font-size:16.500px;padding:7px 0;min-height:43px}#sss{--st:96px}.sss-s h2{top:52px!important;left:0!important}.sss-s h2,.sss{padding-left:18px!important}.dg{font-size:15px;padding:0 13px}#iz .u p{min-height:0}#say small{font-size:14px}h2{font-size:min(13.600vw,7.800vh)}}
+@media(min-height:840px) and (max-aspect-ratio:3/4){#k{font-size:18.500px}}
+@media(max-height:620px){#ucus h2,#cyclops h2{font-size:39px;max-width:none;white-space:nowrap}#kayip h2,#neden h2{font-size:34px;max-width:none}#nerede .b>b{font-size:36px}#nerede h2{font-size:38px}.a .b+.b{margin-top:7px}.id div+div{margin-top:4px}#efsane .f{max-height:48%}}
+.nb{white-space:nowrap}
+#uc{z-index:1}
+@media(max-height:620px){#sss .f{top:52%;height:48%}#sss::before{top:51%}}
+@media(max-height:620px){#nerede .b>b{font-size:33px}}

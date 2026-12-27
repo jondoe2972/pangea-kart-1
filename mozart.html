@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Mozart</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&family=Pinyon+Script&family=Hanken+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mozart/kart.css">
+</head>
+<body>
+<div id="k">
+  <main id="yol" tabindex="0" aria-label="Mozart"></main>
+  <div id="sahne"></div>
+  <div id="el" hidden aria-label=""></div>
+  <div id="kunye" hidden></div>
+  <button id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div>
+<template id="oyunyazi">
+<div class="once"><h2>Adın çalınsa nasıl duyulurdu?</h2><p>Mozart her harfe iki ölçülük bir ezgi yazdığı bir oyun bırakmış. Anlaşılan kendisi de bir ad denemiş: Francisca. Sen de adını yaz, sesi aç.</p><input id="adin" maxlength="12" placeholder="Adın" aria-label="Adın" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="dug basla">Çal</button></div><div class="ust"></div><div class="sonuc"><h2></h2><p>Oyunun kuralı Mozart’tan, buradaki harf ezgileri bu kart için yazıldı.</p><div class="ikili"><button class="dug paylas">Notanı paylaş</button><button class="tekrar">Yine çal</button><button class="baska">Başka ad</button></div></div>
+</template>
+<script src="mozart/kart.js"></script>
+<script src="paylas.js"></script>
+<script src="gec.js"></script>
+</body>
+</html>

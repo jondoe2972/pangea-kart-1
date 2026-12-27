@@ -1,0 +1,28 @@
+#k{--s:#121b2c;--g:#eef3fb;--m:#1c418f;--k:#a81c26;--a:#efc456;background:var(--s);color:var(--g);font:500 19px/1.36 Faustina,Georgia,serif}.s{background:var(--s)}
+h1,h2,h3{font-family:"Pirata One",serif;font-weight:400;line-height:1.04;letter-spacing:0}
+h2{font-size:min(10.600vw,6.700vh,66px)}@media(min-aspect-ratio:3/4){h2{font-size:min(6.700vh,60px)}}
+#kapat,#menu,#geri,#ileri{filter:drop-shadow(0 0 2px #000) drop-shadow(0 1px 4px #000b)}
+#kapak h1{position:absolute;z-index:2;left:22px;right:22px;top:max(62px,8vh);font-size:min(22vw,14vh,150px);line-height:.88;color:#fff;text-shadow:0 2px 18px #000a}#kapak::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:52%;background:linear-gradient(#0c1a38f2,#12254ddb 42%,#14254a00);pointer-events:none}#kapak h1{pointer-events:none}
+canvas.gk{position:absolute;inset:0;width:100%;height:100%;-webkit-touch-callout:none}#tz{touch-action:none}
+/* baskı sahnesi */
+.ub{position:absolute;z-index:3;left:0;right:0;top:0;padding:56px 22px 0;pointer-events:none;transition:opacity .35s}.ub h2{white-space:nowrap;text-shadow:0 2px 10px #0009}.ub p{margin-top:4px;min-height:2.72em;max-width:520px;text-shadow:0 1px 6px #000c;text-wrap:pretty}
+#yz{position:absolute;z-index:4;left:22px;width:calc(100% - 44px);max-width:420px;height:46px;padding:0 14px;border:0;border-bottom:3px solid var(--a);border-radius:5px 5px 0 0;background:#0a1120d9;color:#fff;font:400 27px/46px "Pirata One",serif;letter-spacing:.02em;user-select:text;-webkit-user-select:text;transition:opacity .3s,visibility .3s}#yz::placeholder{color:#b8c4da}
+.et{position:absolute;z-index:3;right:20px;bottom:50px;font-style:normal;font-size:15px;color:#c9d5ea;text-shadow:0 1px 4px #000;pointer-events:none}
+.dg{position:absolute;z-index:4;left:20px;bottom:12px;min-height:48px;padding:0 13px;border-radius:6px;background:var(--k);color:#fff;font:400 24px/1 "Pirata One",serif;letter-spacing:.02em;box-shadow:inset 0 0 0 2px #ffffff30,0 3px 12px #0008;transition:opacity .3s,visibility .3s,background .3s}.dg.i2{left:auto;right:112px;background:#22365c}
+#sn{position:absolute;z-index:3;left:12px;right:12px;text-align:center;font-size:min(19px,5vw);line-height:1.3;pointer-events:none;text-shadow:0 1px 5px #000;transition:opacity .4s}#bas :is(.dg,#yz,#sn).yok,.ub.yok,.et.yok{opacity:0;visibility:hidden}
+#say{position:absolute;z-index:2;opacity:0;visibility:hidden;pointer-events:none}#say.a{opacity:1;visibility:visible}
+#okk{position:absolute;z-index:3;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--a);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .3s;filter:drop-shadow(0 1px 3px #000)}#okk.a{opacity:1}#okk path:first-child{stroke-dasharray:1;animation:okk 1.8s ease-in-out infinite}@keyframes okk{from{stroke-dashoffset:1}55%,to{stroke-dashoffset:0}}
+@media(max-height:620px){.ub{padding-top:52px}.ub p{margin-top:0;font-size:16px;line-height:1.28;min-height:2.56em}#yz{height:42px;font-size:24px}.et{bottom:46px;font-size:14px}}
+/* fotoğraf sayfaları: panonun kenarında metal harf dizisi gibi diş */
+.pn{padding:0 24px}.pn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c1)}.pn::after{content:"";position:absolute;left:0;right:0;z-index:-1;background:var(--c1)}
+.alt .pn{padding-top:12px;padding-bottom:70px}.alt .pn::after{top:-13px;height:14px;-webkit-mask:var(--ds) 0 0/96px 14px repeat-x;mask:var(--ds) 0 0/96px 14px repeat-x}
+.ust .pn{padding-top:58px;padding-bottom:10px}.ust .pn::after{bottom:-13px;height:14px;transform:scaleY(-1);-webkit-mask:var(--ds) 0 0/96px 14px repeat-x;mask:var(--ds) 0 0/96px 14px repeat-x}
+.pn{--ds:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='14'%3E%3Cpath d='M0 14V5H11V0H26V5H30V2H41V7H46V0H64V5H68V3H78V7H82V1H93V5H96V14Z'/%3E%3C/svg%3E")}
+.foto.alt .f{height:calc(100% - var(--ph,220px) + 2px)}.foto.ust .f{top:auto;bottom:0;height:calc(100% - var(--ph,220px) + 2px)}
+#kapak{--c1:#14254a}#ilk{--c1:#6d1620}#kil{--c1:#23374f}#ters{--c1:#26344a}#incil{--c1:#1c418f}#hiz{--c1:#14202f}#turk{--c1:#8f1a24}#yasak{--c1:#1f4a3c}#son{--c1:#1c418f}
+#akraba{background:#1b2c4d}#akraba h3{font-size:min(7.8vw,34px);color:var(--a)}#akraba article img{height:min(50vw,250px)}
+#zaman{background:#7a1721}.zam b{font:400 min(7.6vw,33px)/1.05 "Pirata One",serif;color:#ffd97e}.zam li{margin-bottom:min(12px,1.6vh)}
+#sss{background:#17355f;--st:max(116px,min(30vw,146px))}.sss button::after{width:13px;height:17px;border-radius:2px;background:var(--a);box-shadow:inset 0 -5px #a87a1c}.sss button{font-size:20px}.sss div p{opacity:0;transition:opacity .25s}.sss div.a p{opacity:1}
+#liste{background:#121b2c}#liste button{font:400 min(25px,3.200vh)/1.05 "Pirata One",serif;letter-spacing:.01em}#liste [aria-current=true]{color:var(--a)}#kaynak{background:#121b2c}#kaynak h3{font-size:30px;color:var(--a)}
+.i{font-family:inherit}#afis button,#gecd{font-family:Faustina,serif}
+@media(max-width:360px){#k{font-size:16.500px}.dg{left:12px;font-size:20px;padding:0 9px}.dg.i2{right:106px}.sss button{font-size:18px}}

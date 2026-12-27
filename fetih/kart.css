@@ -1,0 +1,33 @@
+#k{background:#050c18;color:#fff;font:500 18.500px/1.4 "Merriweather Sans",system-ui,sans-serif}.s{background:#050c18}
+h1,h2,h3{font-family:Metamorphous,"Merriweather Sans",serif;font-weight:400;line-height:1.1;letter-spacing:-.035em}
+h2{font-size:min(8.1vw,5.2vh,56px);text-wrap:balance}@media(min-aspect-ratio:3/4){h2{font-size:min(5.6vh,52px)}}
+#kapat,#menu,#geri,#ileri{filter:drop-shadow(0 1px 4px #000c)}
+canvas.gk{position:absolute;inset:0;width:100%;height:100%;-webkit-touch-callout:none}#gemi canvas{touch-action:none}
+#kapak img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--kx,50%) 50%}
+#kapak::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#08234ecc 0,#08234e66 24%,#0000 42%,#0000 62%,#1c0508e6 88%,#1c0508)}
+#kapak h1{position:absolute;z-index:2;left:20px;right:10px;top:max(60px,7.6vh);font-size:min(15.200vw,10vh,128px);line-height:.98;letter-spacing:-.055em;text-shadow:0 2px 22px #06142e}
+#kapak h1 span{display:block}#kapak h1 b{font-weight:400;display:block;color:#ffcb4d;font-size:1.36em;line-height:.95;letter-spacing:-.05em}
+#kapak small{display:block;font-size:14px;color:#ffd672;margin-bottom:4px}@media(min-aspect-ratio:3/4){#kapak img{object-position:50% 86%}}
+#kapak p{position:absolute;z-index:2;left:22px;right:74px;bottom:28px;font-size:18.500px;line-height:1.38;text-shadow:0 1px 10px #1c0508}
+.ub{position:absolute;z-index:2;left:0;right:0;top:0;padding:58px 18px 70px;pointer-events:none;text-align:center;text-shadow:0 1px 3px #020814,0 2px 16px #020814;background:linear-gradient(#030a18c4,#030a1880 60%,#030a1800)}
+#gemi h2{font-size:min(6.35vw,5vh,48px);white-space:nowrap}.ub p{margin:6px auto 0;max-width:22em;text-wrap:balance}
+.can{position:absolute;z-index:3;left:18px;bottom:max(20px,env(safe-area-inset-bottom));font-size:13px;letter-spacing:.02em;opacity:.8;pointer-events:none;text-shadow:0 1px 4px #000}
+.glsiz .can,.glsiz .tg,.glsiz #ip{display:none}
+/* çekiş işareti */#ip{position:absolute;z-index:3;left:calc(53% - 17px);bottom:17%;width:34px;height:96px;pointer-events:none;transition:opacity .5s}#ip i{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;border:2.500px solid #ffcb4d;box-shadow:0 0 14px #000a,inset 0 0 10px #ffcb4d66;animation:ip 1.700s cubic-bezier(.5,0,.3,1) infinite}@keyframes ip{0%{transform:translateY(0);opacity:0}18%{opacity:1}70%{transform:translateY(62px);opacity:1}100%{transform:translateY(62px);opacity:0}}#ip.y{opacity:0}
+@media(prefers-reduced-motion:reduce){#ip i{animation:none;opacity:1;transform:translateY(40px)}}
+.tg{position:absolute;z-index:3;left:0;top:0;font-weight:700;font-size:16px;line-height:1.2;color:#fff;pointer-events:none;opacity:0;transition:opacity 1s;text-shadow:0 1px 3px #000,0 0 12px #000;white-space:nowrap}.tg::after{content:"";position:absolute;left:var(--ox,50%);top:100%;width:2px;height:var(--oy,30px);background:linear-gradient(#ffcb4d,#ffcb4d00)}.tg.y{opacity:1}
+#yn{position:absolute;z-index:4;left:50%;bottom:64px;transform:translateX(-50%);font:700 16px/1 "Merriweather Sans",sans-serif;color:#fff;background:#7d0f1f;border:0;padding:15px 22px;min-height:46px;opacity:0;pointer-events:none;transition:opacity .8s}#yn.y{opacity:1;pointer-events:auto}
+/* pano: sur mazgalları */
+.pn{padding:0 22px}.pn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c1)}.pn::after{content:"";position:absolute;left:0;right:0;z-index:-1;height:20px;background:var(--c1);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='20'%3E%3Cpath d='M0 0H33V20H0Z'/%3E%3C/svg%3E") 50% 0/56px 20px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='20'%3E%3Cpath d='M0 0H33V20H0Z'/%3E%3C/svg%3E") 50% 0/56px 20px repeat-x}
+.alt .pn{padding-top:16px;padding-bottom:70px}.alt .pn::after{top:-19px}.ust .pn{padding-top:60px;padding-bottom:16px}.ust .pn::after{bottom:-19px}
+.foto.alt .f{height:calc(100% - var(--ph,220px) + 1px)}.foto.ust .f{top:auto;bottom:0;height:calc(100% - var(--ph,220px) + 1px)}
+.foto h2{color:#ffd672}.foto p{margin-top:8px}
+#zincir{--c1:#101b6e}#hisar{--c1:#0b4a63}#surlar{--c1:#7a2f1c}#top{--c1:#31401a}#fatih{--c1:#4a1420}#gun{--c1:#7d0f1f}#yeniden{--c1:#5a3208}#son{--c1:#0f3a46}
+#soylence{background:#38134a}#soylence article{margin-bottom:14px}#soylence article img{height:min(40vw,210px)}#soylence h3{font-size:min(6vw,27px);color:#ffd672}
+#zaman{background:#0c3b34}.zam li{margin-bottom:min(12px,1.6vh)}.zam b{display:block;font:700 min(6.2vw,27px)/1.1 "Merriweather Sans",sans-serif;color:#ffd672}
+#sss{background:#6d0e1d;--st:max(112px,min(29vw,142px))}.sss button::after{background:#ffcb4d;width:16px;height:16px;border-radius:0;clip-path:polygon(0 0,30% 0,30% 30%,70% 30%,70% 0,100% 0,100% 100%,0 100%)}#sss h2{white-space:nowrap}
+#liste{background:#0a1a3c}#liste button{font:400 min(20px,2.7vh)/1.05 Metamorphous,serif}#liste [aria-current=true]{color:#ffcb4d}#kaynak{background:#0a1a3c}#kaynak h3{font-size:25px;color:#ffcb4d}
+@media(max-width:360px){#k{font-size:16px}#kapak small{display:block;font-size:14px;color:#ffd672;margin-bottom:4px}@media(min-aspect-ratio:3/4){#kapak img{object-position:50% 86%}}
+#kapak p{font-size:16.500px}.ub{padding-top:54px}.tg{font-size:14.500px}}
+@media(min-aspect-ratio:3/4){.pn p{max-width:34em}}
+@media(max-height:620px){.sss button{font-size:16px;padding-top:7px;padding-bottom:7px}#sss h2{font-size:26px}}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Maya takvimi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bakbak+One&family=Hanken+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="maya/kart.css">
+</head>
+<body>
+<div id="k">
+  <main id="yol" tabindex="0" aria-label="Maya takvimi"></main>
+  <div id="sahne"></div>
+  <div id="el" hidden aria-label="Taş takvim"></div>
+  <div id="kunye" hidden></div>
+  <button id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div>
+<template id="oyunyazi">
+  <div class="once"><h2>Doğum günün taşa kazınsın</h2><p>Yaz, takvim çarkları o güne dönsün.</p><form><div class="tarih"><label>Gün<input id="tg" inputmode="numeric" maxlength="2" placeholder="14" autocomplete="off"></label><label>Ay<input id="ta" inputmode="numeric" maxlength="2" placeholder="3" autocomplete="off"></label><label>Yıl<input id="ty" inputmode="numeric" maxlength="4" placeholder="1995" autocomplete="off"></label></div><p class="hata" role="alert"></p><button class="dug basla">Çevir</button></form></div>
+  <div class="ust"><b class="var"></b><span></span></div>
+  <div class="sonuc"><h2></h2><p></p><div class="dibi"><button class="dug paylas">Paylaş</button><button class="dug baska">Başka gün</button><button class="dug" data-git="5">Devam</button></div></div>
+</template>
+<script src="maya/kart.js"></script>
+<script src="paylas.js"></script>
+<script src="gec.js"></script>
+</body>
+</html>

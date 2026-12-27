@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ova Zebrası</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Hanken+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="zebra/kart.css">
+</head>
+<body>
+<div id="k">
+  <main id="yol" tabindex="0" aria-label="Ova Zebrası"></main>
+  <div id="sahne"></div>
+  <div id="el" hidden aria-label="Anneni bul oyunu"></div>
+  <div id="kunye" hidden></div>
+  <button id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div>
+<template id="oyunyazi">
+<div class="once"><h2>Anneni bulabilir misin?</h2><p>Sen yeni doğmuş bir yavrusun. Annenin çizgilerini birkaç saniye göreceksin. Sonra onu dört zebranın arasından bul.</p><div class="sr bk" style="background-image:url(zebra/c1.webp)"></div><button class="dg basla">Başla</button></div>
+<div class="ust"><h2 class="soz">Bu senin annen</h2><div class="tur"></div></div>
+<div class="sonuc"><h2 class="son"></h2><p class="sp"></p><div class="sr bk" style="background-image:url(zebra/c6.webp)"></div><button class="dg basla">Yeniden dene</button></div>
+</template>
+<script src="zebra/kart.js"></script>
+<script src="gec.js"></script>
+</body>
+</html>

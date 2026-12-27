@@ -1,0 +1,26 @@
+#k{background:#1c120b;color:#fbeed3;font:600 18px/1.38 Mulish,system-ui,sans-serif}
+.s{background:#1c120b}
+h1,h2,h3,.zam b,#liste button{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.06}
+h2{font-size:min(9.8vw,6vh,54px);margin-bottom:.2em}@media(min-aspect-ratio:3/4){h2{font-size:min(5.6vh,50px)}}
+#kapat,#menu,#geri,#ileri{color:#fff;filter:drop-shadow(0 1px 3px #000c)}#kapat svg,#menu svg,#geri svg,#ileri svg{stroke-width:2.2;stroke-linejoin:miter}
+/* pano: taş döşeme, kenarında diş diş siyah beyaz sıra */
+.pn{background:var(--doku),var(--c);padding:0 24px;--b:repeating-linear-gradient(90deg,#15110e 0 13px,#8a7a62 13px 14.5px,#f4ecd9 14.5px 27.5px,#8a7a62 27.5px 29px)}.pn::before{content:"";position:absolute;left:0;right:0;height:31px;background:linear-gradient(#8a7a62 0 1.5px,#0000 1.5px 14.5px,#8a7a62 14.5px 16px,#0000 16px 29px,#8a7a62 29px 31px),var(--b) 0 0/100% 15px no-repeat,var(--b) 14.5px 15px/calc(100% + 29px) 16px no-repeat}
+.alt .pn,#havuz .pn{padding-top:46px;padding-bottom:64px}.alt .pn::before,#havuz .pn::before{top:0}.ust .pn{padding-top:64px;padding-bottom:50px}.ust .pn::before{bottom:0}
+.foto.alt .f{height:calc(100% - var(--ph,220px) + 1px)}.foto.ust .f{top:auto;bottom:0;height:calc(100% - var(--ph,220px) + 1px)}
+/* kapak */
+#kapak .f{object-position:66% 50%;height:100%}#kapak::after{content:"";position:absolute;inset:auto 0 0;height:min(30vh,220px);background:var(--doku),#9c3f22}#kapak::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:min(30vh,220px);height:31px;--b:repeating-linear-gradient(90deg,#15110e 0 13px,#8a7a62 13px 14.5px,#f4ecd9 14.5px 27.5px,#8a7a62 27.5px 29px);background:linear-gradient(#8a7a62 0 1.5px,#0000 1.5px 14.5px,#8a7a62 14.5px 16px,#0000 16px 29px,#8a7a62 29px 31px),var(--b) 0 0/100% 15px no-repeat,var(--b) 14.5px 15px/calc(100% + 29px) 16px no-repeat}
+#kapak .f{height:calc(100% - min(30vh,220px) - 20px)}#kapak h1{position:absolute;z-index:2;left:20px;right:12px;bottom:calc(min(30vh,220px) - min(27vw,17vh) - 18px);font-size:min(20.5vw,13.5vh,124px);letter-spacing:-.02em}#kapak p{position:absolute;z-index:2;left:22px;right:80px;bottom:24px;font-weight:700;font-size:min(20px,5.1vw);line-height:1.25}
+/* mozaik */
+#mozaik{background:var(--doku),#5b2413}#mc,#hc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#mozaik h2{position:absolute;left:20px;top:54px;pointer-events:none;font-size:min(8.6vw,5vh,44px)}#mi{position:absolute;left:21px;right:20px;top:calc(58px + min(9.6vw,5.6vh,50px));font-weight:700;font-size:min(16.5px,4.3vw);line-height:1.24;pointer-events:none}
+#mb{position:absolute;left:20px;bottom:15px;display:flex;gap:9px}.d{min-height:48px;padding:0 17px;background:#f4ecd9;color:#2a1208;font:800 16px/1 Mulish,sans-serif;box-shadow:inset 0 0 0 2px #15110e,0 0 0 2px #f4ecd9}.d.iki{background:#20424e;color:#fbeed3;box-shadow:inset 0 0 0 2px #15110e,0 0 0 2px #20424e}
+@media(max-width:350px){#mb{left:14px;gap:7px}.d{padding:0 12px;font-size:15px}}
+/* havuz */
+#hc,#hf{height:calc(100% - var(--ph,220px))!important;bottom:auto}#hf{position:absolute;inset:0;width:100%;object-fit:cover;object-position:45% 50%}#havuz .pn{position:absolute;left:0;right:0;bottom:0;--c:#20424e}
+[data-s=tas] :is(#kapat,#menu),[data-s=akraba] :is(#kapat,#menu,#geri,#ileri){color:#2a1a10;filter:none}
+/* benzerleri, zaman, sorular */
+#akraba{background:linear-gradient(#e8d9b8b8,#e8d9b8b8),var(--doku),#e8d9b8;color:#2a1a10}.akr-s h3{font-size:min(7vw,29px);color:#9c3f22;margin-bottom:4px}
+#zaman{background:linear-gradient(#b5771899,#b5771899),var(--doku),#b57718}.zam li{display:grid;grid-template-columns:min(27vw,120px) 1fr;gap:12px;margin-bottom:min(15px,2vh)}.zam b{font-size:min(6.4vw,27px);line-height:1.1}.zam span{font-weight:700}
+#sss{background:linear-gradient(#20424e99,#20424e99),var(--doku),#20424e;--st:max(106px,min(27vw,130px))}#sss h2{font-size:min(8.8vw,5.6vh,48px)}.sss button::after{width:15px;height:15px;border-radius:0;background:#dba352;box-shadow:0 0 0 2px #15110e}.sss [aria-expanded=true]::after{background:#f4ecd9;rotate:45deg}
+#liste{background:var(--doku),#9c3f22}#liste button{font-size:min(23px,3vh)}#liste [aria-current=true]{color:#f3c86a}#kaynak{background:#1c120b}
+
+/* kapak yazısına yer */#kapak p{line-height:1.2}

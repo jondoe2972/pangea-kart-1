@@ -1,0 +1,34 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#342118;overflow:hidden;overscroll-behavior:none}
+body{font:500 18px/1.42 "Figtree",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#k{position:fixed;inset:0;margin:0 auto;max-width:560px;overflow:hidden;container-type:size;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#fff}
+#sahne,section{position:absolute;inset:0}
+#sahne{z-index:2;pointer-events:none}
+section{overflow:hidden;visibility:hidden;transform-origin:50% 42%;will-change:transform;background:#342118}
+section>img,section>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+section::before{content:"";position:absolute;inset:0;z-index:1;background:var(--g,none)}section::after{content:"";position:absolute;inset:0;z-index:3;background:#000;opacity:var(--k,0)}
+#yol{position:absolute;inset:0;overflow:hidden scroll;scroll-snap-type:y mandatory;scrollbar-width:none;outline:0}#yol::-webkit-scrollbar{display:none}
+#yol i{display:block;height:100cqh;scroll-snap-align:start;scroll-snap-stop:always}
+h2{font-family:"MuseoModerno",sans-serif;font-weight:700}
+.uzak{-webkit-mask:radial-gradient(ellipse 58% 44% at 50% 42%,#000 35%,#0000);mask:radial-gradient(ellipse 58% 44% at 50% 42%,#000 35%,#0000)}
+/* kapak adı çöldeki şekiller gibi yalnız dış çizgi, kendini çizer */
+#sahne .ad{display:block;width:100%;height:auto;margin:0 0 8px;fill:none;stroke:none;overflow:visible}.ad text{font:700 104px "MuseoModerno",sans-serif;letter-spacing:-1px;fill:none;stroke:#f3dfae;stroke-width:2.6;stroke-linejoin:round;stroke-dasharray:420;animation:cizil 3.4s ease-out both}@keyframes cizil{from{stroke-dashoffset:420}}
+article{position:absolute;z-index:2;left:7cqw;right:7cqw}section.a article{bottom:max(30px,4.6cqh)}section.u article{top:max(34px,5cqh)}
+section.on article button{pointer-events:auto}
+h2{font-size:min(9.6cqw,5.4cqh);line-height:1.08;letter-spacing:-.025em;margin-bottom:12px;text-wrap:balance}section.u h2{padding-right:52px}
+p{text-wrap:pretty;max-width:33em}
+#kaydir{display:flex;align-items:center;gap:12px;font-weight:700;padding:10px 0;margin-top:4px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#kaydir svg{animation:in 2.2s ease-in-out infinite}@keyframes in{50%{transform:translateY(-5px)}}
+dl{display:grid;gap:14px}dt{font:700 19px/1.2 "MuseoModerno",sans-serif;color:#f3dfae}dd{margin-top:3px;font-size:17px;line-height:1.36}
+.ikili{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.ikili button,.dug{padding:13px 21px;border-radius:99px;font-weight:700;background:#fff;color:#4a2413}.ikili button+button{background:#ffffff2e;color:#fff}
+/* çizim */
+section article[data-mod]{inset:0}[data-mod]>div{display:none}[data-mod=bekle] .once,[data-mod=ciz] .ust,[data-mod=bitti] .sonuc{display:block}
+.once,.sonuc{position:absolute;left:0;right:0;bottom:0;padding:80px 7cqw max(30px,4.6cqh);background:linear-gradient(#24140d00,#24140df0 40%)}.sonuc{animation:gel .6s both}@keyframes gel{from{opacity:0;transform:translateY(20px)}}.dug{margin-top:16px}
+.ust .ipucu{position:absolute;left:0;right:0;top:max(142px,17.5cqh);text-align:center;font-weight:600;text-shadow:0 1px 8px #1a0d08,0 0 3px #1a0d08}.ust button{position:absolute;bottom:max(26px,4.2cqh);margin:0;z-index:4;pointer-events:auto}.ust .uc{right:7cqw;padding:15px 28px;box-shadow:0 6px 20px #0006}.ust .sil{left:7cqw;padding:15px 20px;border-radius:99px;font-weight:700;background:#24140dcc}
+#cizim{position:absolute;inset:0 0 max(92px,13cqh);z-index:3;touch-action:none;cursor:crosshair}
+#kapat{position:absolute;right:10px;top:max(12px,2.4cqh);width:48px;height:48px;display:grid;place-items:center;filter:drop-shadow(0 0 5px #0008);z-index:5}
+#kunye{position:absolute;inset:0;z-index:4;background:#342118f7;overflow:auto;padding:max(30px,5cqh) 7cqw 40px}#kunye ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:16px}
+[hidden]{display:none!important}:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){#kaydir svg,.ad text,.sonuc{animation:none}}

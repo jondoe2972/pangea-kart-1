@@ -1,0 +1,63 @@
+/* Galileo: gümüş grisi kâğıt, sepya-mor mürekkep, Floransa şarabı */
+#k{--w:1vw;--h:1vh;--kagit:#dcdde1;--murekkep:#2b1a2b;--sarap:#8a1236;--u:var(--murekkep);--d:var(--murekkep);background:var(--kagit) url(kagit.webp) 50% 50%/cover;color:var(--murekkep);font-family:"Ibarra Real Nova",Georgia,serif;font-weight:500}
+.s{background:var(--kagit) url(kagit.webp) 50% 50%/cover}
+/* --w, --h: ekranın yüzde biri; --e: 393x739 ekranda 1px, büyük telefonda büyür */
+@supports(container-type:size){.s{container-type:size}.s>*{--w:1cqw;--h:1cqh}}
+.s>*{--e:min(calc(var(--w)*.25445),calc(var(--h)*.13532))}
+h1,h2{font-weight:700;letter-spacing:-.012em;line-height:1}
+h1{font-size:calc(var(--e)*54);letter-spacing:-.022em;white-space:nowrap}h2{font-size:calc(var(--e)*37);line-height:.98}
+.yz{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:60px 24px 64px;pointer-events:none}
+.yz p{font-size:calc(var(--e)*18.5);line-height:1.32;text-wrap:pretty;margin-top:10px}
+.b{margin-top:13px}.b b{display:block;font-size:calc(var(--e)*27);line-height:1;font-weight:700;font-style:italic;color:var(--sarap)}.b p{margin-top:4px}
+.et{position:absolute;z-index:3;left:24px;bottom:19px;max-width:calc(100% - 150px);font-size:14.5px;line-height:1.15;font-style:italic;pointer-events:none}
+#kapat,#menu{color:var(--u)}#geri,#ileri,.et{color:var(--d)}
+#gecd{color:var(--u);filter:none;font-size:17px}#gecd::before{background:#dcdde1a6;border-width:1.5px}.uc #gecd::before{background:none}
+#liste,#kaynak{background:var(--kagit);color:var(--murekkep)}#liste button{color:var(--murekkep);font-size:21px;font-weight:600}#liste [aria-current=true]{color:var(--sarap);font-style:italic;font-weight:700}
+/* kapak */
+#kapak .f{height:auto;aspect-ratio:1180/1900;top:auto;bottom:max(112px,calc(100% - var(--w)*161 - 44px));object-fit:contain}#kapak .yz{padding-bottom:22px}#kapak p{font-size:calc(var(--e)*17.6);margin-top:6px;padding-right:44px}
+/* 7 Ocak gecesi */
+#harita,#durbun{position:absolute;inset:0;width:100%;height:100%}#durbun{touch-action:none;cursor:grab}#harita{transition:opacity .7s}
+#gece{--mk:var(--murekkep)}
+#gece .yz{padding:0;justify-content:flex-end}
+#gyaz{padding:0 24px 0;position:absolute;left:0;right:0}#gyaz p{margin:0}#gyaz p b{font-weight:700}#gyaz .yon{color:var(--sarap);font-weight:700;font-style:italic;margin-top:7px;font-size:calc(var(--e)*20.5)}
+#gnot{display:block;margin-top:7px;font-size:14px;line-height:1.2;font-style:italic;opacity:.86}#gyaz>*{transition:opacity .35s}#gyaz.sol>*{opacity:0}
+.gd{pointer-events:auto;min-height:46px;padding:0 20px;background:var(--sarap);color:#f4f3f5;font-weight:700;font-size:18px;line-height:1.1;border-radius:3px 9px 4px 8px/8px 3px 9px 4px}
+#gdug{position:absolute;left:24px;bottom:10px;display:flex;gap:10px}#gdug[hidden]{display:none}
+#gsor{position:absolute;left:24px;right:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}#gsor .gd{padding:0 8px;min-height:50px}
+#defter{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible;transition:opacity .5s}#defter path{fill:none;stroke:var(--murekkep);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .28s linear}#defter .v path{stroke-dashoffset:0}#defter text{font-family:"Ibarra Real Nova",serif;font-style:italic;font-weight:600;fill:var(--murekkep);opacity:0;transition:opacity .5s}#defter .v text{opacity:1}
+#gok{position:absolute;left:0;top:0;color:var(--sarap);width:52px;height:30px;pointer-events:none;transition:opacity .3s}#gok svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:gok 1.3s ease-in-out infinite alternate}@keyframes gok{to{transform:translateX(-12px)}}
+#adlar{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s}#adlar b{position:absolute;left:0;top:0;font-size:17px;font-weight:600;font-style:italic;color:#f0eef3;white-space:nowrap;text-shadow:0 0 5px #150b16,0 0 2px #150b16}
+#k[data-s=gece].uc{--u:#eceaf0;--d:#eceaf0}.uc #gyaz{color:#eceaf0}.uc #gyaz .yon{color:#f0b9c8}.uc #adlar{opacity:1}.uc #defter,.uc #harita{opacity:0}.uc .gd{background:#eceaf01f;box-shadow:inset 0 0 0 1.5px #eceaf0b0}
+#gece .et{transition:color .5s}
+/* sayfalar: resmin eni ekranın boyuna da bakar, uzun telefonda büyür */
+.ne{position:absolute;z-index:2;font-size:15px;line-height:1.1;font-style:italic;font-weight:600;pointer-events:none}
+.f{--g:max(100%,calc(var(--h)*53.2))}
+#neden .f{width:var(--g);height:auto;aspect-ratio:1180/1330;top:auto;bottom:calc(100% - var(--h)*59.96 + 32px);object-position:50% 0}#neden .yz{padding-bottom:66px}#neden h2{font-size:calc(var(--e)*34)}#neden .yz p{margin-top:8px}#neden .sat{position:absolute;z-index:2;left:24px;width:min(calc(100% - 48px),345px);top:calc(var(--h)*59.96 - 70px)}.sat img{display:block;width:100%;height:auto;aspect-ratio:820/94}.sat small{display:block;font-size:13.8px;line-height:1.15;font-style:italic;margin-top:1px}
+#teleskop .f,#mahkeme .f,#parmak .f{width:var(--g);left:50%;transform:translateX(-50%);height:auto}
+#teleskop .f{top:calc(100% + 26px - var(--h)*59.9);aspect-ratio:1180/1329}#mahkeme .f{aspect-ratio:1180/1140;top:auto;bottom:calc(100% - var(--h)*51.4)}#parmak .f{aspect-ratio:1180/1370;top:auto;bottom:calc(100% - var(--h)*61.77 + 14px)}
+#k[data-s=teleskop],#k[data-s=ay]{--d:#f4f3f5}#k[data-s=mahkeme]{--u:#f4f3f5}
+#ay{--t:43%}#ay .f{height:auto;aspect-ratio:1;width:max(130%,calc(var(--h)*69));left:50%;transform:translateX(-50%);top:var(--t);object-fit:contain}#ay .so,#ay .sa{top:calc(var(--t) + 6px)}#ay .so{left:24px}#ay .sa{right:22px;text-align:right}
+#gun{position:absolute;left:50%;width:min(calc(var(--w)*104),calc(var(--h)*52));aspect-ratio:1;transform:translateX(-50%);top:calc(var(--h)*4)}#gun img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .28s}#gun::before{content:'';position:absolute;inset:3%;border-radius:50%;background:radial-gradient(circle,#fffefa,#f9f7f2 70%,#ecebe9)}#gun b{position:absolute;left:0;right:0;bottom:17%;text-align:center;font-style:italic;font-size:21px;color:var(--sarap)}
+#soylenti{--sut:53%}#soylenti .f{width:auto;height:calc(100% - 62px);aspect-ratio:579/1500;top:62px;left:calc(var(--sut) - 13px);transform:translateX(-100%);object-fit:contain}#soylenti .yz{padding-left:var(--sut);padding-right:10px;justify-content:flex-start}#soylenti h2{font-size:calc(var(--e)*29)}#soylenti .b b{font-size:calc(var(--e)*20.5);line-height:1.04;text-wrap:balance}#soylenti .yz p{font-size:calc(var(--e)*17.5);line-height:1.28}
+.top{position:absolute;left:0;top:0;z-index:2;border-radius:50%;background:radial-gradient(circle at 34% 30%,#8d8792,#3a2c3b 55%,#1b111c)}.t1{width:15px;height:15px}.t2{width:9px;height:9px}.can{left:var(--sut);bottom:74px}
+#uydular .yz{justify-content:flex-start}#uy{position:absolute;inset:0;z-index:1}.uy{position:absolute;display:flex;align-items:center;gap:10px}.uy img{flex:none;object-fit:cover;aspect-ratio:1;border-radius:50%}.uy b{display:block;font-size:calc(var(--e)*25);line-height:1;font-style:italic;color:var(--sarap)}.uy small{display:block;font-size:max(14px,calc(var(--e)*15.5));line-height:1.16;margin-top:3px}
+.u0,.u2{flex-direction:row-reverse;text-align:right}
+.u0{right:20px;left:110px;top:31.5%}.u0 img{width:min(calc(var(--w)*36),calc(var(--h)*18))}.u1{left:24px;top:46.5%;right:90px}.u1 img{width:min(calc(var(--w)*31),calc(var(--h)*15.6))}.u2{right:-36px;top:56%;left:24px}.u2 img{width:min(calc(var(--w)*52),calc(var(--h)*26))}.u3{left:-34px;top:73.5%;right:60px}.u3 img{width:min(calc(var(--w)*48),calc(var(--h)*24))}
+#soru .i{position:absolute;left:24px;bottom:12px;z-index:3;color:var(--sarap);font-size:17px}
+#soru h2{font-size:calc(var(--e)*34)}#soru .b{margin-top:calc(var(--h)*1.9)}#soru .b b{font-size:calc(var(--e)*22.5)}#soru .yz p{font-size:calc(var(--e)*17.5);line-height:1.24;margin-top:2px}
+@media(max-width:360px),(max-height:620px){h1{font-size:43px}h2,#neden h2,#soru h2{font-size:29px}.yz{padding:54px 20px 60px}.yz p{font-size:16.5px;line-height:1.27;margin-top:6px}.b{margin-top:8px}.b b{font-size:22px}.et{left:20px;font-size:13.5px;bottom:17px;max-width:calc(100% - 138px)}
+#kapak .f{bottom:110px}#kapak p{font-size:16.2px;margin-top:4px;padding-right:40px}#k[data-s=kapak] #kapat{color:#f4f3f5}
+#neden .f{top:-88px;bottom:auto}#neden .sat{top:calc(var(--w)*112.7 - 122px);left:20px}.sat small{font-size:13px}#neden .yz p{margin-top:5px}
+#teleskop .f{top:auto;bottom:-84px}#mahkeme .f{top:-42px;bottom:auto}#parmak .f{top:-30px;bottom:auto}#parmak h2{font-size:26.5px}#ay{--t:51%}.ne{font-size:14px}#ay .so,#ay .sa{top:calc(var(--t) - 3px)}#teleskop .et{display:none}.t1{width:12px;height:12px}.t2{width:7px;height:7px}#gun{width:calc(var(--h)*44);top:14px}#gun b{font-size:18px}
+#soylenti{--sut:45%}#soylenti h2{font-size:24px}#soylenti .b b{font-size:18.5px}#soylenti .yz p{font-size:15.6px;line-height:1.22;margin-top:2px}#soylenti .yz{padding-right:6px}.can{bottom:58px}
+.uy b{font-size:21px}.uy{gap:8px}.uy small{margin-top:1px}#uydular .yz p{font-size:16px}.u0{top:36.5%;left:64px;right:14px}.u0 img{width:calc(var(--h)*16)}.u1{top:51%;left:18px;right:40px}.u1 img{width:calc(var(--h)*13.8)}.u2{top:61%;left:18px}.u2 img{width:calc(var(--h)*22.6)}.u3{top:77.5%;right:20px}.u3 img{width:calc(var(--h)*20.7)}
+#soru .b{margin-top:7px}#soru .b b{font-size:19.5px}#soru .yz p{font-size:15.6px;line-height:1.2;margin-top:0}#soru .i{left:20px;font-size:16px}
+#gyaz{padding:0 20px}#gyaz .yon{font-size:18px;margin-top:4px}#gdug{left:20px}#gsor{left:20px;right:20px;gap:8px}.gd{font-size:16.5px;padding:0 14px;min-height:44px}#gsor .gd{font-size:16px;padding:0 4px;min-height:44px}#adlar b{font-size:15.5px}}
+/* geniş ekran */
+@media(min-aspect-ratio:3/5) and (min-height:621px){#kapak .f{width:auto;height:calc(100% - 106px);bottom:112px;left:50%;transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}}
+#defter path{opacity:0}#defter .v path{opacity:1}
+
+/* o senin yaşındayken */
+#yas{--y-vur:var(--sarap);--y-ya:#2b1a2bb0;--y-baslik:"Ibarra Real Nova",Georgia,serif}#yas .yh{display:block;font-size:30px;line-height:1.05;letter-spacing:-.012em;margin-bottom:5px}#yas .yk b{font-weight:700}#yas .y3{font-style:italic}
+#k[data-s=yas] :is(#kapat,#menu) svg{background:#dcdde1d9;border-radius:50%;box-shadow:0 0 0 6px #dcdde1d9}
+@media(max-width:360px),(max-height:620px){#yas .yh{font-size:25px}}

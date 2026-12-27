@@ -1,0 +1,25 @@
+#k{background:#3a0420;color:#fff;font:600 18.500px/1.4 Urbanist,system-ui,sans-serif}.s{background:#3a0420}
+h1,h2,h3{font-family:"Yatra One",Urbanist,serif;font-weight:400;line-height:1.08}
+h2{font-size:min(9.4vw,5.8vh,60px);text-wrap:balance}@media(min-aspect-ratio:3/4){h2{font-size:min(6vh,56px)}}
+#kapat svg,#menu svg,#geri svg,#ileri svg{stroke-width:2.2}#kapat,#menu,#geri,#ileri{filter:drop-shadow(0 1px 4px #000a)}
+canvas.gk{position:absolute;inset:0;width:100%;height:100%;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#ac canvas,#renk canvas{touch-action:none}
+#kapak h1{position:absolute;z-index:2;left:18px;right:8px;top:max(60px,8.5vh);font-size:min(31vw,17vh,190px);line-height:.92;color:#ffd84a;text-shadow:0 3px 0 #6d0636,0 8px 30px #4a042688;pointer-events:none}#kapak p{position:absolute;z-index:2;left:22px;right:78px;bottom:28px;font-size:19px;line-height:1.35}
+.ub{position:absolute;z-index:2;left:0;right:0;top:0;padding:58px 20px 0;pointer-events:none;text-align:center;text-shadow:0 2px 14px #2a0216}.ub h2{color:#ffd84a}#ac h2{font-size:min(12.400vw,7.4vh,74px);white-space:nowrap}#renk h2{font-size:min(9vw,5.4vh,56px)}.ub p{margin-top:7px;text-wrap:balance}
+.cz{position:absolute;z-index:2;right:22px;bottom:78px;font:600 14px/1 Urbanist,sans-serif;opacity:.75;pointer-events:none}
+#gs{position:absolute;z-index:3;left:22px;bottom:24px;pointer-events:none;line-height:1.1;display:flex;align-items:baseline;gap:9px}#gs b{font:400 min(17vw,10vh,96px)/.9 "Yatra One",serif;color:#5ff0d6;font-variant-numeric:tabular-nums}#gs span{font-weight:700;font-size:20px}
+/* pano: üst kenarı tüy uçları, içinde gözler */
+.pn{padding:0 24px}.pn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c1)}.pn::after{content:"";position:absolute;left:0;right:0;height:24px;z-index:-1;background:var(--c1);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='24'%3E%3Cpath d='M0 24C1 12 10 2 22 0C34 2 43 12 44 24Z'/%3E%3C/svg%3E") 0 0/44px 24px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='24'%3E%3Cpath d='M0 24C1 12 10 2 22 0C34 2 43 12 44 24Z'/%3E%3C/svg%3E") 0 0/44px 24px repeat-x}
+.alt .pn{padding-top:24px;padding-bottom:72px}.alt .pn::after{top:-23px}
+.ust .pn{padding-top:60px;padding-bottom:24px}.ust .pn::after{bottom:-23px;transform:scaleY(-1)}
+.gd{position:absolute;left:0;width:100%;height:30px;object-fit:cover;object-position:0 0}.alt .gd{top:-15px}.ust .gd{bottom:-15px}.pn h2{color:var(--c2,#ffd84a)}
+.foto.alt .f{height:calc(100% - var(--ph,220px) + 4px)}.foto.ust .f{top:auto;bottom:0;height:calc(100% - var(--ph,220px) + 4px)}
+#nm{position:absolute;z-index:3;left:24px;bottom:160px;line-height:1;pointer-events:none;display:flex;align-items:baseline;gap:8px}#nm b{font:400 min(13vw,58px)/.9 "Yatra One",serif;min-width:1.72em}#nm span{font-weight:700;font-size:17px}
+#isk{position:absolute;z-index:3;right:22px;bottom:162px;height:46px;padding:0 17px;border-radius:23px;background:#ffd84a;color:#4a0426;font:700 17px/1 Urbanist,sans-serif}
+#ns{position:absolute;z-index:3;left:24px;right:120px;bottom:22px;font-size:17px;line-height:1.25;pointer-events:none}#renk .cz{bottom:70px;right:24px}
+#kuyruk{--c1:#0a4a3c}#sorguc{--c1:#123a86}#ses{--c1:#7a4a06}#ucus{--c1:#8e0d47}#beyaz{--c1:#0d3d49}#yavru{--c1:#5a2a12}#son{--c1:#2b1780}
+#akraba{background:#0b5a4a}#akraba article{margin-bottom:18px}#akraba article img{height:min(46vw,22vh,240px)}#akraba h3{font-size:min(7.6vw,34px);color:#ffd84a}
+#zaman{background:#17246e}.zam li{margin-bottom:min(12px,1.6vh)}.zam b{display:block;font:400 min(7.4vw,32px)/1.05 "Yatra One",serif;color:#5ff0d6}
+#sss{background:#8a0d48;--st:max(112px,min(29vw,142px))}.sss button::after{background:#5ff0d6;width:15px;height:20px;border-radius:50% 50% 46% 46%/62% 62% 38% 38%}#sss h2{white-space:nowrap}#zaman h2,#sss h2,#akraba h2{color:#ffd84a}
+#liste{background:#3a0420}#liste button{font:400 min(21px,2.8vh)/1.05 "Yatra One",serif}#liste [aria-current=true]{color:#ffd84a}#kaynak{background:#3a0420}#kaynak h3{font-size:28px;color:#ffd84a}
+@media(max-width:360px){#k{font-size:16px}#kapak p{font-size:16.500px}.ub{padding-top:56px}#ns{font-size:16px}#isk{font-size:16px;height:42px;padding:0 13px;bottom:148px}#nm{bottom:148px;display:block}#nm b{display:block;font-size:44px}#nm span{font-size:16px}}
+.yok .ub{background:linear-gradient(#2a0216e6 70%,#2a021600);padding-bottom:40px}.yok #gs,.yok #nm,.yok #isk,.yok #ns,.yok .cz{display:none}

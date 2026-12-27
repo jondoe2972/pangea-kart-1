@@ -1,0 +1,63 @@
+'use strict';
+const $=(s,e=document)=>e.querySelector(s),FOT=[["Kapaktaki gergedan Baraka, Ol Pejeta, Kenya", "Ray in Manila, CC BY 2.0, Wikimedia Commons"], ["Dal yiyen siyah gergedan", "Bernard DUPONT from FRANCE, CC BY-SA 2.0, Wikimedia Commons"], ["Uzun boynuzlu dişi", "David Clode, Unsplash"], ["Kırmızı gagalı kene kuşu, Kruger", "Derek Keats from Johannesburg, South Africa, CC BY 2.0, Wikimedia Commons"], ["Kızıl toprağa bulanmış siyah gergedan", "Andy Morffew from Itchen Abbas, Hampshire, UK, CC BY 2.0, Wikimedia Commons"], ["Yavru siyah gergedan", "David Clode, Unsplash"], ["Gece su içen siyah gergedan, Etosha", "Frank Vassen from Brussels, Belgium, CC BY 2.0, Wikimedia Commons"], ["Siyah gergedan ve yavrusu", "David Clode, Unsplash"], ["Geçişteki kuru çamur", "José Ignacio Pompé, Unsplash"]],OY=4,NOT='Karttaki gergedanların hepsi siyah gergedan. Kapaktaki Baraka’nın gözleri görmüyordu, Kenya’daki bir koruma alanında yaşıyordu. Kuşun gergedan sırtındaki duruşu temsilîdir, iki ayrı fotoğraf birleştirildi. Oyundaki uzaklıklar da temsilî. Bazı fotoğraflar biraz aydınlatıldı, üst ve alt kısımları kendi renkleriyle uzatıldı.';
+const OK0='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>',AL='linear-gradient(#24121f00 36%,#24121fe0 51%,#24121f 61%)';
+const S=[
+['mercan','<h1><span>Siyah</span><span>Gergedan</span></h1><img class="bas" src="gergedan/k-bas.webp" alt="Karşıdan bakan siyah gergedan"><div class="alt"><b>Bu gergedan aslında gri ve yok olmanın eşiğinden geri dönüyor.</b><button id="kaydir" data-git="1">'+OK0+'Yukarı kaydır</button></div>','x','none'],
+['yiyen','<h2>Dudağı kanca gibi</h2><p>Sivri üst dudağıyla dalları parmak gibi kavrar, koparıp yer.</p><p>Beyaz gergedanın dudağı ise geniş ve düzdür, o çimen yer. İkisini ayırmak için dudağa bakmak yeter.</p><p>Renkleri işe yaramaz, çünkü ikisi de gridir.</p>','a',AL],
+['acik','<h2>Boynuzunda kemik yok</h2><p>Boynuzu tırnağımızla aynı maddeden yapılmış. Ömür boyu uzar.</p><p>Öndeki ortalama yarım metredir. Dişilerinki çoğu zaman daha ince ve daha uzun olur, bu fotoğraftaki gibi.</p><img class="yan" src="gergedan/k-yan.webp" alt="Çok uzun boynuzlu dişi siyah gergedan">','x','none'],
+['mercan','<h2>Nöbetçisi bir kuş</h2><p>Gözleri zayıftır, 30 metreden ötedeki insanı zor seçer. Sırtında keneleri yiyen kuş ise tehlikeyi görünce öter.</p><p>Araştırmacılar gergedanlara yürüyerek yaklaştı. Kuş yokken <b>denemelerin yüzde 23’ünde</b> fark edildiler. Kuş varken <b>her seferinde</b> yakalandılar.</p><div class="sirt"></div><img class="kusb" src="gergedan/k-kus.webp" alt="Kırmızı gagalı kene kuşu">','x','none'],
+['','','o','none'],
+['dudak','<h2>Rengini çamurdan alır</h2><p>Sıcakta çamura yatıp yuvarlanır. Kuruyan çamur onu güneşten ve böceklerden korur.</p><p>Hangi toprağa yatarsa o renge bürünür. Bu gergedan kızıl toprakta yuvarlanmış, altındaki derisi gri.</p>','a',AL],
+['yavru','<h2>Yavrusu 40 kilo doğar</h2><p>Annesi onu 15 ay karnında taşır. Doğduktan birkaç saat sonra ayağa kalkar.</p><p>Burnundaki küçük çıkıntı zamanla boynuza dönüşecek.</p><p>İki ile dört yıl annesinin yanından ayrılmaz.</p>','a',AL],
+['gece','<h2>65 binden 2.400’e düştü</h2><p>1970’te 65 bin kadardı. Boynuzu için öyle çok avlandı ki yirmi yılda 2.400 kaldı.</p><p>Bazı parklar avcıya sebep kalmasın diye boynuzları uyutarak kesiyor. Canı yanmıyor, boynuz yeniden uzuyor.</p><p>Güney Afrika’da bunu yapan yerlerde kaçak av yüzde 78 azaldı.</p>','a',AL],
+['anne','<h2>Şimdi geri dönüyorlar</h2><p>Bugün 6.788 siyah gergedan var. En kötü günlerin neredeyse üç katı.</p><p>Tehlike geçmedi, hâlâ dünyanın en çok korunan hayvanlarından. Ama her yıl yeni yavrular doğuyor.</p><div class="ikili"><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a',AL]];
+/* ortak iskelet: sayfalar, kaydırma, künye. Her kart kendi kes() ve ust() geçişini verir */
+const sah=$('#sahne'),yol=$('#yol'),L=[],KLS=document.currentScript.src.replace(/^.*\/([^/]+)\/kart\.js.*$/,'$1');
+S.forEach(([f,h,yer,g],i)=>{const z=document.createElement('section'),m=i===OY?document.createElement('canvas'):new Image;if(i===OY)m.id='oyun';else m.alt='';z.className=yer;z.style.zIndex=20-i;if(g)z.style.setProperty('--g',g);z.append(m);
+  const t=document.createElement('article');t.innerHTML=i===OY?$('#oyunyazi').innerHTML:h;z.append(t);sah.append(z);L.push({z,m,f,t});yol.append(document.createElement('i'))});
+/* yazı katmanındaki resimler kart açılırken yüklenip çözülür; sayfaya yaklaşınca yeniden çözülür ki hızlı geçişte boş kalmasın */
+const ONC=[];sah.querySelectorAll('article img').forEach(x=>{x.decoding='sync';x.fetchPriority='high';const q=new Image;q.fetchPriority='high';q.src=x.src;ONC.push(q);q.decode().catch(()=>{})});
+const coz=s=>{for(const i of[s,s+1,s+2,s-1])if(L[i])L[i].t.querySelectorAll('img').forEach(x=>x.decode&&x.decode().catch(()=>{}))};
+const gec=document.createElement('canvas'),kx=gec.getContext('2d');gec.id='gec';sah.append(gec);
+const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,behavior:yumusak?'smooth':'instant'})}};
+const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
+function ciz(){
+  const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
+  const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s);coz(s)}
+}
+addEventListener('resize',()=>{KB.p=-1});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-git]');if(b)KB.git(+b.dataset.git,Math.abs(+b.dataset.git-KB.p)<1.5)});
+$('#kac').onclick=()=>{const k=$('#kunye');k.hidden=false;k.innerHTML=`<h2>Fotoğraflar</h2><p>${NOT}</p><ul></ul>`;FOT.forEach(f=>{const l=document.createElement('li');l.textContent=f[0]+': '+f[1];$('ul',k).append(l)})};
+$('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}if(parent!==window)parent.postMessage('kart-kapat','*');else if(history.length>1)history.back();else location.href='index.html'};
+const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
+/* geçiş: ekran kuruyan çamur plakalarıyla kaplanır, çatlar; plakalar düşünce altından yeni sayfa çıkar */
+const CM=new Image;CM.src='gergedan/camur.webp';let PL=[],pw=0,ph=0;CM.decode().then(()=>pw=0).catch(()=>{});
+function plaka(W,H){if(pw===W&&ph===H||!CM.naturalWidth)return;pw=W;ph=H;const N=[],sx=5,sy=9;for(let j=-1;j<=sy;j++)for(let i=-1;i<=sx;i++){const a=(i+9)*17+(j+9)*131;N.push([(i+.5+(j&1?.25:-.25)+(rast(a)-.5)*.62)*W/sx,(j+.5+(rast(a+7)-.5)*.62)*H/sy])}
+ PL=N.map(([x,y],i)=>{let P=[[x-W*.4,y-W*.4],[x+W*.4,y-W*.4],[x+W*.4,y+W*.4],[x-W*.4,y+W*.4]];N.forEach(([a,b],j)=>{if(i===j)return;const mx=(x+a)/2,my=(y+b)/2,nx=a-x,ny=b-y,d=p=>(p[0]-mx)*nx+(p[1]-my)*ny,Q=[];P.forEach((p,k)=>{const q=P[(k+1)%P.length],u=d(p),v=d(q);if(u<=0)Q.push(p);if(u<0&&v>0||u>0&&v<0){const t=u/(u-v);Q.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}});P=Q});if(P.length<3)return null;
+  /* kenarları pürüzle, hafif içeri çek */const R=[];P.forEach((p,k)=>{const q=P[(k+1)%P.length],l=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.max(1,Math.round(l/13));for(let m=0;m<n;m++){const t=m/n,z=(rast(i*31+k*7+m)-.5)*5,X=p[0]+(q[0]-p[0])*t-(q[1]-p[1])/l*z,Y=p[1]+(q[1]-p[1])*t+(q[0]-p[0])/l*z,c=Math.hypot(X-x,Y-y)||1,f=1-2.6/c;R.push([x+(X-x)*f,y+(Y-y)*f])}});
+  const x0=Math.min(...R.map(p=>p[0]))-6,y0=Math.min(...R.map(p=>p[1]))-6,x1=Math.max(...R.map(p=>p[0]))+6,y1=Math.max(...R.map(p=>p[1]))+10;if(x1<0||y1<0||x0>W||y0>H)return null;const c=document.createElement('canvas'),g=c.getContext('2d'),b=x1-x0,h=y1-y0;c.width=b*1.5;c.height=h*1.5;g.scale(1.5,1.5);g.translate(-x0,-y0);const iz=dy=>{g.beginPath();R.forEach((p,k)=>g[k?'lineTo':'moveTo'](p[0],p[1]+dy));g.closePath()};
+  iz(4);g.fillStyle='#3a211c';g.fill();iz(0);g.save();g.clip();const o=Math.max(W/CM.naturalWidth,H/CM.naturalHeight)*1.15;g.drawImage(CM,-W*.07,-H*.07,CM.naturalWidth*o,CM.naturalHeight*o);const v=rast(i+3);g.fillStyle=v>.5?`rgba(255,225,205,${(v-.5)*.36})`:`rgba(60,25,20,${(.5-v)*.42})`;g.fillRect(x0,y0,b,h);iz(2.2);g.strokeStyle='#ffe9da88';g.lineWidth=3;g.stroke();g.restore();return{c,x:(x0+x1)/2,y:(y0+y1)/2,b,h,r:rast(i+50),d:rast(i+90)}}).filter(Boolean)}
+const YR=.5;
+function kes(z,yeni,e){z.style.setProperty('--k',0);if(yeni)z.style.clipPath=e<YR?'inset(100% 0 0 0)':'none'}
+function ust(c,e,n,W,H){plaka(W,H);if(!PL.length)return;const q=e<YR?sin(0,1,(e-.36)/.1):1-sin(0,1,(e-.52)/.07);if(q>0){c.globalAlpha=q;c.fillStyle='#24121f';c.fillRect(0,0,W,H);c.globalAlpha=1}
+ if(e<YR){for(const p of PL){const g=(1-p.y/H)*.24+p.r*.07,t=sin(0,1,(e-g)/.15);if(t<=0)continue;const s=.35+.65*yum(t)+Math.sin(t*3.14)*.06;c.save();c.globalAlpha=Math.min(1,t*3);c.translate(p.x,p.y);c.rotate((1-yum(t))*(p.d-.5)*.9);c.scale(s,s);c.drawImage(p.c,-p.b/2,-p.h/2,p.b,p.h);c.restore()}return}
+ for(const p of PL){const g=.54+(1-sin(0,1,p.y/H))*.16+p.r*.08,t=sin(0,1,(e-g)/.22);if(t>=1)continue;const f=t*t;c.save();c.translate(p.x+(p.d-.5)*W*.22*f,p.y+f*H*1.25);c.rotate((p.d-.5)*2.6*f);const s=1+.10*Math.min(1,t*5);c.scale(s,s);if(t>0){c.shadowColor='#0007';c.shadowBlur=12;c.shadowOffsetY=8}c.drawImage(p.c,-p.b/2,-p.h/2,p.b,p.h);c.restore()}}
+/* oyun: basılı tutunca yürünür; kuş başını kaldırınca durulur */
+const K=L[OY].t,Zo=L[OY].z,U=KB.u={mod:'bekle',m:60,t:0,kus:0,ks:0,bas:false,ok:false},GR=$('.grup',K),KUS=$('.kk',K),MT=$('.mt',K),DS=$('.ds',K);let gs=0,yaz_='';
+function mod(m){U.mod=K.dataset.mod=m;const o=m==='oyna';yol.style.overflowY=o?'hidden':'';yol.style.touchAction=o?'none':'';if(!o)U.bas=false;K.classList.toggle('bs',false)}
+const duz_=s=>{if(s!==yaz_)DS.textContent=yaz_=s};
+KB.gec=()=>{if(U.mod==='oyna'){mod('bekle');U.m=60;KB.git(OY+1,1);return true}};
+K.addEventListener('click',e=>{if(!e.target.closest('.basla,.tekrar'))return;e.stopPropagation();Object.assign(U,{m:60,t:0,kus:0,ks:1.6,bas:false,ok:false});K.classList.remove('uy');KB.git(OY);mod('oyna')});
+const kk=$('#k');kk.addEventListener('pointerdown',e=>{if(U.mod==='oyna'&&!e.target.closest('button')){U.bas=true;K.classList.add('bs')}});for(const a of['pointerup','pointercancel','blur'])addEventListener(a,()=>{U.bas=false;K.classList.remove('bs')});kk.addEventListener('contextmenu',e=>{if(U.mod==='oyna')e.preventDefault()});
+function bit(ok,neden){U.ok=ok;const m=Math.round(U.m);$('.sb',K).textContent=ok?'Seni fark etmedi':'Yakalandın';$('.sy',K).textContent=ok?'10 metreye kadar sokuldun. Gerçek denemelerde kuş varken bunu hiç kimse başaramadı.':neden?'Çok bekledin, gergedan kalkıp gitti.':`Kuş seni ${m} metrede gördü ve öttü. Gergedan da başını sana çevirdi.`;if(!ok&&!neden)K.classList.add('uy');mod('son')}
+/* kus: 0 yiyor, 1 başını kaldırıyor, 2 bakıyor */
+function oyunCiz(s){const d=Math.min(.05,(s-gs)/1000);gs=s;if(U.mod==='oyna'){U.t+=d;U.ks-=d;if(U.ks<=0){U.kus=(U.kus+1)%3;U.ks=U.kus===0?1.3+Math.random()*1.9:U.kus===1?.55:1+Math.random()*.9;U.gz=0}
+  if(U.bas){if(U.kus===2){U.gz+=d;if(U.gz>.22)return bit(false)}else U.m-=d*4.6}
+  duz_(U.kus===0?'Kuş kene arıyor':U.kus===1?'Kuş duraksadı':'Kuş bakıyor, dur!');MT.textContent=Math.max(10,Math.round(U.m))+' m';if(U.m<=10)return bit(true);if(U.t>30)return bit(false,1)}
+ const k=U.mod==='oyna'?U.kus:U.mod==='son'&&!U.ok?2:0,a=k===0?40+Math.sin(s/85)*6*(Math.sin(s/600)>-.3):k===1?16:-7;KUS.style.transform=`rotate(${a.toFixed(1)}deg)`;
+ const p=(60-U.m)/50,z=.62+.42*p*p+.0,w=U.bas&&U.mod==='oyna'?Math.sin(s/110)*3:0;GR.style.transform=`translate(0,${w.toFixed(1)}px) scale(${z.toFixed(4)})`}
+mod('bekle');
+hazir=s=>{if(U.mod==='oyna'&&s!==OY){mod('bekle');U.m=60}const a=s===0||s>1&&s<5;$('#kapat').style.color=a?'#24121f':'';$('#kapat').style.filter=a?'none':''};
+(function don(t){ciz();if(!document.hidden&&Math.abs(KB.p-OY)<1)oyunCiz(t);requestAnimationFrame(don)})(performance.now());yol.focus({preventScroll:true});

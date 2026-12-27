@@ -1,0 +1,32 @@
+/* Burj Khalifa: gün batımının moru, gümüş ve bakır. Harfler kule gibi: çok dar, çok uzun. */
+#k{--bk:#ffb68c;--gm:#ece8f6;background:#170f2a;color:var(--gm);font:500 17.500px/1.42 "Albert Sans",system-ui,sans-serif}.s{background:#170f2a}
+h2,.b>b,.say b,#yil b{font-family:"Six Caps","Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#fff}
+h2{font-size:min(18.600vw,10.200vh,134px);white-space:nowrap;line-height:1.03;letter-spacing:.022em;max-width:7em;padding-bottom:.09em}
+h3{font-weight:700;font-size:1.060em;line-height:1.22;color:var(--bk);margin-bottom:2px}
+#kapat,#menu,#geri,#ileri{filter:drop-shadow(0 0 2px #170f2ab0) drop-shadow(0 1px 5px #170f2a90)}
+canvas.gk{position:absolute;inset:0;width:100%;height:100%;-webkit-touch-callout:none}canvas.zm,#harf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.yz{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:58px 24px 64px;pointer-events:none;text-shadow:0 1px 10px #170f2a90}.yz p{text-wrap:pretty}.yz :is(button,input){pointer-events:auto}
+.b{max-width:560px}.b+.b{margin-top:min(13px,1.700vh)}.u p,.u .b{margin-top:8px}.b>b{display:block;font-size:min(23vw,12.400vh,150px);line-height:.95;letter-spacing:.022em;padding-bottom:.15em}.b>b+p{margin-top:0}
+.et{position:absolute;z-index:3;left:24px;bottom:22px;font-size:14px;line-height:1.2;color:#dcd3ea;text-shadow:0 0 6px #170f2a,0 0 12px #170f2a;pointer-events:none;max-width:calc(100% - 146px)}
+#kapak .f{position:absolute;object-fit:fill}#ruzgar .f{position:absolute;object-fit:fill}
+#kapak h1{opacity:0;position:absolute;font-size:20px}#kapak .yz{padding-bottom:22px}#kapak .a{padding-right:86px}
+.dg{min-height:48px;padding:0 20px;border-radius:2px;background:linear-gradient(#ffd0ae,#f59f6e);color:#2a1210;font-weight:700;font-size:17px;text-shadow:none;white-space:nowrap}
+.say b{display:block;font-size:min(34vw,18.500vh,220px);line-height:.92;letter-spacing:.02em;font-variant-numeric:tabular-nums}.say small{display:block;font-size:1em;line-height:1.35}
+/* boy */
+#boy label{display:block;font-size:1.060em}#boy label b{font-weight:700;color:var(--bk)}
+#boyu{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:420px;height:46px;margin:0 0 8px;background:none}#boyu::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#b9a9cf,#ffb68c)}#boyu::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:36px;margin-top:-17px;border-radius:2px;background:#fff;box-shadow:0 0 16px #ffb68c}#boyu::-moz-range-track{height:3px;background:#ffb68c}#boyu::-moz-range-thumb{width:16px;height:36px;border:0;border-radius:2px;background:#fff}
+#boy h2{font-size:min(23vw,12.400vh,160px);max-width:7.500em;white-space:normal}
+#boy:not([data-e="0"]) :is(h2,#bp),#boy[data-e="0"] #bsay,#boy[data-e="1"] .a>*,#boy[data-e="2"] :is(label,input){display:none}#boy .a{min-height:48px}#bsay small{max-width:15em}
+/* güneş */
+#gs{position:absolute;right:16px;top:36%;width:42px;height:34%;z-index:2;pointer-events:none}#gunes .a{max-width:calc(100% - 60px)}#gsay b{font-size:min(26vw,14.200vh,180px)}#gsay small{min-height:2.700em;margin-bottom:10px;max-width:15em}#gunes[data-e="0"] #gs{opacity:.35}#gunes .u p{min-height:5.680em}
+.yd{opacity:0}.glsiz .yd{opacity:1}.glsiz #gsay,.glsiz .dg,.glsiz .et,#boy.glsiz:not([data-e="2"]) #bsay{display:none}#boy.glsiz .dg{display:inline-block}
+/* yapım */
+#yapim .f{position:absolute;object-fit:cover;object-position:50% 60%}#yil{position:absolute;left:0;right:0;display:flex;z-index:2;pointer-events:none}#yil b{flex:1;text-align:center;font-size:min(16vw,9vh,110px);line-height:1;letter-spacing:.03em;text-shadow:0 0 12px #170f2a,0 0 3px #170f2a}
+.b>b{color:#fff}#isci h2,#cam h2,#taht h2,#son h2{color:var(--bk)}#taht .b>b{font-size:min(29vw,15.600vh,200px)}
+/* sorular */
+#sss{--st:max(132px,min(36vw,164px));--op:50% 100%}#sss .f{top:auto;bottom:0;height:auto;aspect-ratio:1100/995;object-fit:cover}#sss{background:#5e5268}.sss-s h2,.sss-s .kay{z-index:2}.sss button{font-size:18px;padding:10px 0;text-wrap:balance}.sss button::after{background:none;width:2px;height:0;border-radius:0;border:solid transparent;border-width:0 5px 18px;border-bottom-color:var(--bk);rotate:180deg}.sss button[aria-expanded=true]::after{rotate:0deg}.sss div p{opacity:0;transition:opacity .25s}.sss div.a p{opacity:1}.sss-s .kay{text-shadow:0 1px 8px #2a1c3a}
+.i{color:#fff;margin-top:2px}
+#liste{background:#170f2a}#liste button{font:400 min(34px,4.300vh)/1 "Six Caps",sans-serif;text-transform:uppercase;letter-spacing:.05em}#liste [aria-current=true]{color:var(--bk)}#kaynak{background:#170f2a}#kaynak h3{color:var(--bk)}
+@media(max-width:360px){#k{font-size:15.500px;line-height:1.34}.yz{padding:50px 18px 54px}.et{left:18px;bottom:18px;font-size:13px}.sss button{font-size:16.500px;padding:7px 0;min-height:43px}#sss{--st:106px}.sss-s h2{top:46px!important;left:18px!important}.sss{padding-left:18px!important}.dg{font-size:16px;padding:0 15px;min-height:46px}.u p,.u .b{margin-top:5px}}
+@media(min-height:840px) and (max-aspect-ratio:3/4){#k{font-size:18.500px}}
+@media(max-height:620px){#neden .yz{padding-top:46px}#neden h2{font-size:48px}#neden .b+.b{margin-top:6px}#neden h3{margin-bottom:0}}

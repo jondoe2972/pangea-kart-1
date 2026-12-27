@@ -1,0 +1,76 @@
+'use strict';
+const $=(s,e=document)=>e.querySelector(s),FOT=[["Kapak, Te Papa Müzesi", "Scotted400, CC BY-SA 4.0, Wikimedia Commons"], ["Akrabası olan küçük cam kalamar", "Edie Widder, Kamu malı, Wikimedia Commons"], ["Kolosal kalamarın gagası, Londra", "Mgiganteus1, CC BY-SA 4.0, Wikimedia Commons"], ["Üstte kolosal, altta dev kalamarın kolu", "Laika ac from UK, CC BY-SA 2.0, Wikimedia Commons"], ["İspermeçet balinası ve yavrusu, oyundaki balina", "Gabriel Barathieu, CC BY-SA 2.0, Wikimedia Commons"], ["Antarktika diş balığı", "Valerie Loeb, Kamu malı, Wikimedia Commons"], ["Müzedeki kolosal kalamar", "Oren Rozen, CC BY-SA 3.0, Wikimedia Commons"]],OY=3,NOT='Fotoğraflar ekrana göre kırpıldı, bazılarının üst ve alt kenarı uzatıldı. Büyük göz ve geçişteki kollar çizimdir. Oyundaki balina kendi fotoğrafından kesildi.';
+const Z=(a,b,c)=>`linear-gradient(#07050a00 ${a}%,#07050ad9 ${b}%,#07050af7 ${c}%)`;
+const S=[
+['kapak','<h1><span style="--i:0">Kolosal</span><span style="--i:1">Kalamar</span></h1><div class="alt"><b>Dünyanın en ağır omurgasız hayvanı Güney Kutbu çevresindeki karanlık sularda yaşıyor.</b><button id="kaydir" data-git="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>Yukarı kaydır</button></div>','x','linear-gradient(#07050a,#07050acc 14%,#07050a00 40%)'],
+['yavru','<h2>Yaşadığı yerde ilk kez 2025’te görüldü</h2><p>Bilim onu 1925’te, bir balinanın midesinden çıkan iki koldan tanıdı. Sonraki yüz yılda insanlar yalnız balina midesinden çıkanları, oltaya ve ağa takılanları gördü.</p><p>9 Mart 2025’te bir deniz robotu, 600 metre derinde saydam bir yavruya rastladı. Boyu 30 santimdi. Ekip onu aramıyordu, ne gördüğünü de sonradan anladı.</p><p>Fotoğraftaki o yavru değil, aynı aileden küçük bir cam kalamar. İkisi de böyle saydam.</p>','a',Z(32,48,62)],
+['goz','<h2>Bu siyah yuvarlak onun gözbebeği</h2><p>Telefonunda aşağı yukarı gerçek boyunda. Eni 8-9 santim, yani ekranına sığmıyor.</p><p>Gözün tamamı 27 santimi buluyor, futbol topundan büyük. Şimdiye kadar ölçülen en büyük hayvan gözü bu.</p><p>Alttaki mavi ışık da gerçek. Gözünde ışık organı var, avına bakınca önünü far gibi aydınlatıyor.</p>','x','none'],
+['','','a',''],
+['gaga','<h2>Lokması beyninin ortasından geçiyor</h2><p>Beyni simit gibi, ortası delik. Yemek borusu o delikten geçip mideye iniyor. Borunun eni yalnız bir santim.</p><p>Bu yüzden büyük lokma yutamıyor. Avını önce papağanınkine benzeyen gagasıyla küçük küçük kesiyor.</p><p>Kavanozdaki siyah parçalar gerçek bir kolosal kalamarın gagası.</p>','a',Z(40,58,70)],
+['kanca','<h2>Kollarında dönen kancalar var</h2><dl><div><dt>Üstteki kol kolosal kalamarın</dt><dd>Uzun iki kolunun ucunda 20’den fazla kanca var. Her kanca kendi çevresinde tam tur dönebiliyor.</dd></div><div><dt>Alttaki kol dev kalamarın</dt><dd>İkisi hep karıştırılıyor. Dev kalamarda kanca yok, kenarı dişli vantuzlar var.</dd></div><div><dt>Hangisi daha büyük?</dt><dd>Dev kalamar daha uzun, kolosal kalamar daha ağır. Tartılan en ağırı 495 kilo geldi.</dd></div></dl>','a',Z(36,50,62)],
+['balina','<h2>En büyük düşmanı ispermeçet balinası</h2><p>Balina onu yutuyor ama gagasını sindiremiyor. Bu canlıyı uzun süre yalnız balina midelerindeki gagalardan tanıdık.</p><p>O gagalar sayıldı, tartıldı. Güney sularında ispermeçet balinasının yediğinin dörtte üçü kolosal kalamar olabilir.</p><p>Kolay av da değil. Bazı balinaların derisinde kanca izi sanılan yaralar var.</p>','a',Z(38,53,66)],
+['balik','<h2>Beş kiloluk bir balık 200 gün yetebilir</h2><p>2010’da bilim insanları, yarım tonluk bir kolosal kalamarın ne kadar yemesi gerektiğini akrabalarına bakarak hesapladı. Günde 30 gram kadar çıktı.</p><p>Yani filmlerdeki gibi kovalayan bir canavar olmayabilir. Buz gibi suda asılı durup avının gelmesini beklediği düşünülüyor.</p><p>Balık yediğini biliyoruz. Fotoğraftaki Antarktika balığını oltanın ucundan kaptığı görüldü.</p>','a',Z(38,53,66)],
+['muze','<h2>Oltaya yarım tonluk kalamar takıldı</h2><p>Şubat 2007’de Ross Denizi’nde bir gemi oltasını çekti. Ucundaki balığı yiyen kolosal kalamar da birlikte geldi. Bugün Yeni Zelanda’daki Te Papa Müzesi’nde duruyor.</p><dl><div><dt>Daha büyüğü var mı?</dt><dd>Büyük ihtimalle var. Balina midelerinden daha iri gagalar çıktı.</dd></div><div><dt>Hâlâ neyi bilmiyoruz?</dt><dd>Kaç yıl yaşadığını, nasıl çiftleştiğini, yumurtasını nereye bıraktığını kimse görmedi.</dd></div></dl><div class="ikili"><button data-git="3">Balinayı bul</button><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a',Z(38,53,66)]];
+/* geçiş: iki kol aşağıdan uzanır, sayfanın üst kenarını kavrar ve karanlığa çeker; altından yeni sayfa çıkar */
+const CEK=.44,ara=(a,b,x)=>yum(sin(0,1,(x-a)/(b-a)));
+function kes(z,yeni,e,n,W,H){const q=ara(CEK,1,e);if(yeni){z.style.zIndex=1;z.style.setProperty('--k',.75*(1-q));return}
+if(q<=0){z.style.setProperty('--k',e*.4);return}const D=q*H*1.32,s=Math.min(1,q*4)*H*.075,o=[];for(let i=0;i<=30;i++){const x=i/30,a=Math.exp(-(((x-.27)/.10)**2))+Math.exp(-(((x-.73)/.10)**2));o.push(`${(x*W).toFixed(1)}px ${(s*a+3*Math.sin(x*21+e*9)*Math.min(1,q*4)).toFixed(1)}px`)}
+z.style.transform=`translateY(${D}px)`;z.style.clipPath=`polygon(${o.join(',')},${W}px ${H}px,0 ${H}px)`;z.style.setProperty('--k',.18+.5*q)}
+/* kol: açıyla ilerleyen omurga, ucuna doğru incelir ve kıvrılır; dokusu dilim dilim giydirilir */
+const KD=new Image;KD.src='kolosal/kol.webp';
+function kol(c,x,y,u,W,H,yon,t){if(u<=0||!KD.naturalWidth)return;const N=110,LN=H*1.18*(.12+.88*u),ds=LN/N,P=[];let a=-Math.PI/2-yon*.02,px=x,py=y,s=0;for(let i=0;i<=N;i++){const v=i/N,g=(W*.30*Math.pow(1-v,.8)*(.6+.4*u)+W*.02);P.push([px,py,a,g,s]);a+=yon*(.34*Math.sin(v*5.6+t*1.5+.9)+(v>.62?(v-.62)*26*(.35+.65*u):0))/N*1.7;px+=Math.cos(a)*ds;py+=Math.sin(a)*ds;s+=ds*300/g}
+c.lineCap=c.lineJoin='round';c.strokeStyle='#0000001f';for(const k of[1.25,1.05,.9]){c.beginPath();for(let i=0;i<N*.8;i+=8)i?c.lineTo(P[i][0]-yon*7,P[i][1]+9):c.moveTo(P[i][0]-yon*7,P[i][1]+9);c.lineWidth=P[Math.round(N*.3)][3]*k;c.stroke()}
+const T=KD.naturalWidth-120;for(let i=0;i<N;i++){const p=P[i],w=p[3],du=ds*300/w,u0=p[4]%T,m=(P[i+1][2]+p[2])/2;c.save();c.translate(p[0],p[1]);c.rotate(m);c.scale(1,-yon);c.drawImage(KD,u0,0,Math.min(du*1.12,T+118-u0),300,-.4,-w*.58,ds*1.12+.8,w);c.restore()}}
+function ust(c,e,n,W,H){const q=ara(CEK,1,e),u=yum(sin(0,1,e/CEK)),D=q*H*1.45;const g=c.createLinearGradient(0,H,0,H*.4);g.addColorStop(0,`rgba(7,5,10,${.75*Math.sin(Math.min(1,e/CEK)*Math.PI/2)*(1-q)})`);g.addColorStop(1,'#07050a00');c.fillStyle=g;c.fillRect(0,0,W,H);kol(c,W*.17,H*1.06+D,u,W,H,1,e*2);kol(c,W*.83,H*1.10+D,u*.97,W,H,-1,e*2+.5)}
+/* ortak iskelet: sayfalar, kaydırma, künye. Her kart kendi kes() ve ust() geçişini verir */
+const sah=$('#sahne'),yol=$('#yol'),L=[],KLS=document.currentScript.src.replace(/^.*\/([^/]+)\/kart\.js.*$/,'$1');
+S.forEach(([f,h,yer,g],i)=>{const z=document.createElement('section'),m=i===OY?document.createElement('canvas'):new Image;if(i===OY)m.id='oyun';else m.alt='';z.className=yer;z.style.zIndex=20-i;if(g)z.style.setProperty('--g',g);z.append(m);
+  const t=document.createElement('article');t.innerHTML=i===OY?$('#oyunyazi').innerHTML:h;z.append(t);sah.append(z);L.push({z,m,f,t});yol.append(document.createElement('i'))});
+const gec=document.createElement('canvas'),kx=gec.getContext('2d');gec.id='gec';sah.append(gec);
+const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,behavior:yumusak?'smooth':'instant'})}};
+const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
+function ciz(){
+  const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
+  const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
+}
+addEventListener('resize',()=>{KB.p=-1});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-git]');if(b)KB.git(+b.dataset.git,Math.abs(+b.dataset.git-KB.p)<1.5)});
+$('#kac').onclick=()=>{const k=$('#kunye');k.hidden=false;k.innerHTML=`<h2>Fotoğraflar</h2><p>${NOT}</p><ul></ul>`;FOT.forEach(f=>{const l=document.createElement('li');l.textContent=f[0]+': '+f[1];$('ul',k).append(l)})};
+$('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}if(parent!==window)parent.postMessage('kart-kapat','*');else if(history.length>1)history.back();else location.href='index.html'};
+const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
+/* ---- karanlıkta balinayı seç: değdiği canlılar parlar, yaklaştıkça çoğalır ---- */
+const O=L[OY].m,ox=O.getContext('2d'),K=L[OY].t,U=KB.u={mod:'bekle',P:[],Y:[],t:0,m:130,x:0,y:0,yon:1,son:0,zz:0,gor:0};let W=0,H=0,gd=1;
+const BA=new Image;BA.src=KLS+'/bkes.webp';
+const CV=/*CEVRE*/[[0.006,0.756],[0.009,0.669],[0.03,0.591],[0.094,0.52],[0.183,0.425],[0.272,0.339],[0.437,0.26],[0.551,0.205],[0.589,0.154],[0.604,0.142],[0.624,0.165],[0.646,0.201],[0.83,0.232],[0.862,0.236],[0.906,0.248],[0.915,0.165],[0.938,0.126],[0.957,0.098],[0.992,0.02],[0.989,0.063],[0.97,0.15],[0.942,0.307],[0.904,0.433],[0.843,0.535],[0.792,0.571],[0.728,0.622],[0.665,0.728],[0.487,0.807],[0.272,0.874],[0.195,0.89],[0.145,0.929],[0.075,0.976],[0.038,0.937],[0.015,0.846]];
+const EN=900,BO=290,MES=120,SURE=17;
+/* çevre üstünde ya da içinde rastgele nokta */
+function nokta(){if(Math.random()<.62){const i=Math.floor(Math.random()*CV.length),a=CV[i],b=CV[(i+1)%CV.length],t=Math.random();return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}for(let d=0;d<20;d++){const p=[Math.random(),Math.random()];let ic=false;for(let i=0,j=CV.length-1;i<CV.length;j=i++){const a=CV[i],b=CV[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])ic=!ic}if(ic)return p}return[.4,.55]}
+const boy=()=>W*.16+W*1.25*Math.pow(1-sin(0,1,U.m/MES),1.7);
+function mod(m){U.mod=K.dataset.mod=m;const o=m==='oyna';yol.style.overflowY=o?'hidden':'';yol.style.touchAction=o?'none':''}
+const yaz=s=>{$('#tyz').textContent=s};
+function basla(){const y=Math.random()<.5?1:-1;Object.assign(U,{P:[],Y:[],t:0,m:MES+18,yon:y,x:W*(.5+y*(.16+Math.random()*.10)),y:H*(.30+Math.random()*.26),gor:0,son:0,x0:0});U.x0=U.x;U.y0=U.y;yaz('Gelen var mı?');KB.git(OY);mod('oyna')}
+function bitir(d){if(U.mod==='bitti')return;U.gor=d;mod('bitti');const m=Math.round(U.m),h=$('.sonuc h2',K),p=$('.sonuc p',K);if(d==='yakala'){h.textContent=`${m} metrede fark ettin`;p.textContent=(m>70?'Gözün çok iyi. ':m>30?'Fena değil. ':'Bu kadar yakında kaçmak zor. ')+'Kolosal kalamarın balinayı 120 metreden seçebildiği hesaplandı. O kocaman gözler büyük ihtimalle bunun için var.'}else{h.textContent=d==='gec'?'Balina hâlâ yolda':'Balina seni buldu';p.textContent='Kolosal kalamarın balinayı 120 metreden seçebildiği hesaplandı. O kocaman gözler büyük ihtimalle bunun için var.'}}
+KB.gec=()=>{if(U.mod==='oyna'){bitir('gec');return true}};
+K.addEventListener('click',e=>{if(e.target.closest('.basla')){e.stopPropagation();basla();U.kor=performance.now()+300}});
+document.addEventListener('pointerdown',e=>{if(U.mod!=='oyna'||e.target.closest('button')||performance.now()<U.kor)return;const r=O.getBoundingClientRect(),x=e.clientX-r.x,y=e.clientY-r.y,b=boy(),h=b*BO/EN;const ic=Math.abs(x-U.x)<Math.max(48,b*.55)&&Math.abs(y-U.y)<Math.max(44,h*.75);if(ic&&U.m<MES){U.kiv=1;if(navigator.vibrate)navigator.vibrate(18);bitir('yakala')}else{U.Y.push([x,y,1]);yaz('Orada bir şey yok')}});
+const DAM=document.createElement('canvas');DAM.width=DAM.height=32;{const q=DAM.getContext('2d'),g=q.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#eaffff');g.addColorStop(.18,'#8ff0ff');g.addColorStop(.45,'#2aa6e066');g.addColorStop(1,'#0a3a8000');q.fillStyle=g;q.fillRect(0,0,32,32)}
+function oyunCiz(d){const c=ox;c.setTransform(gd,0,0,gd,0,0);U.zz+=d;c.globalCompositeOperation='source-over';const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#050a18');g.addColorStop(.5,'#03050d');g.addColorStop(1,'#020206');c.fillStyle=g;c.fillRect(0,0,W,H);
+const oy=U.mod==='oyna';if(oy){U.t+=d;U.m=Math.max(0,(MES+18)*(1-U.t/SURE));const v=1-U.m/(MES+18);U.x=U.x0+(W*.5-U.x0)*v+Math.sin(U.t*.7)*W*.03;U.y=U.y0+(H*.42-U.y0)*v+Math.sin(U.t*1.1)*H*.012;if(U.m<=0)return bitir('kac')}
+else if(U.mod==='bekle'){U.m=46;U.yon=1;U.x=W*.5+Math.sin(U.zz*.35)*W*.05;U.y=H*.36+Math.sin(U.zz*.6)*H*.01}
+const b=boy(),h=b*BO/EN,yk=1-sin(0,1,U.m/MES),bul=U.mod==='bitti';
+/* sonuçta balina karanlıktan çıkar */
+if(bul&&BA.naturalWidth){U.son=Math.min(1,U.son+d*1.3);c.save();c.globalAlpha=.85*yum(U.son);const bb=Math.max(b,W*.9)*yum(U.son)+b*(1-yum(U.son)),y=U.y+(H*.33-U.y)*yum(U.son),x=U.x+(W*.5-U.x)*yum(U.son);c.translate(x,y);c.scale(U.yon,1);c.filter='brightness(.62)';c.drawImage(BA,-bb/2,-bb*BO/EN/2,bb,bb*BO/EN);c.restore();U.bb=[x,y,bb]}
+/* yeni parıltılar */
+const cok=(oy||bul?(U.m<MES?5+150*Math.pow(yk,1.35):0):90)*(bul?1.1:1);let nn=cok*d+(U.art||0);U.art=nn%1;const[X,Y,B2]=bul&&U.bb?U.bb:[U.x,U.y,b];for(let i=0;i<Math.floor(nn);i++){const[p,q]=nokta(),r=(p-.5)*B2*U.yon,s=(q-.5)*B2*BO/EN;U.P.push([X+r,Y+s,(20+30*Math.random())*U.yon*(.3+yk),(Math.random()-.5)*10,1,(.8+Math.random()*1.6)*(.6+1.0*yk),.7+Math.random()*.7])}
+/* boş parıltılar: her yerde tek tük canlı vardır */
+if(Math.random()<d*13)U.P.push([Math.random()*W,Math.random()*H,(Math.random()-.5)*8,(Math.random()-.5)*8,1,.6+Math.random()*1.7,.5+Math.random()*.9]);
+if(oy&&Math.random()<d*.33){const x=Math.random()*W,y=H*(.12+Math.random()*.8);for(let i=0;i<9;i++)U.P.push([x+(Math.random()-.5)*46,y+(Math.random()-.5)*22,(Math.random()-.5)*26,(Math.random()-.5)*14,1,.7+Math.random()*1.3,.5+Math.random()*.8])}
+c.globalCompositeOperation='lighter';for(const p of U.P){p[4]-=d/p[6];p[0]+=p[2]*d;p[1]+=p[3]*d;const a=Math.max(0,p[4]),r=p[5]*7*(.6+.4*a);c.globalAlpha=Math.sin(a*Math.PI)*.95;c.drawImage(DAM,p[0]-r,p[1]-r,r*2,r*2)}c.globalAlpha=1;c.globalCompositeOperation='source-over';U.P=U.P.filter(p=>p[4]>0);
+for(const q of U.Y){q[2]-=d*1.6;c.strokeStyle=`rgba(255,157,138,${Math.max(0,q[2])})`;c.lineWidth=2;c.beginPath();c.arc(q[0],q[1],18+26*(1-q[2]),0,7);c.stroke()}U.Y=U.Y.filter(q=>q[2]>0)}
+hazir=i=>{if(U.mod==='oyna'&&i!==OY)mod('bekle')};
+function olc(){gd=Math.min(2,devicePixelRatio||1);W=yol.clientWidth;H=yol.clientHeight;O.width=W*gd;O.height=H*gd}
+mod('bekle');olc();addEventListener('resize',olc);let once=0;
+(function don(z){const d=Math.min(.05,(z-once)/1000||0);once=z;ciz();if(!document.hidden&&Math.abs(KB.p-OY)<1)oyunCiz(d);requestAnimationFrame(don)})(0);
+yol.focus({preventScroll:true});

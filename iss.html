@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Uluslararası Uzay İstasyonu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Goldman:wght@700&family=Saira:wght@450;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="iss/kart.css">
+</head>
+<body>
+<div id="k">
+  <main id="yol" tabindex="0" aria-label="Uluslararası Uzay İstasyonu"></main>
+  <div id="sahne"></div>
+  <div id="el" hidden aria-label="Kapsül yanaştırma oyunu"></div>
+  <div id="kunye" hidden></div>
+  <button id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div>
+<template id="oyunyazi">
+<div class="once"><h2>Kapsülü yanaştır</h2><p>Bu kapsül istasyona astronot taşıyor. Kapısını yuvaya tam oturtmazsan kenetlenmez. Ekranda parmağınla iterek ortada tut.</p><button class="dg basla">Dene</button></div>
+<div class="ust"><p class="soz">Parmağınla it, halkanın içinde tut.</p></div>
+<div class="sonuc"><h2 class="sb">Kenetlendi</h2><p class="sy"></p><button class="dg ik tekrar">Bir daha</button></div>
+</template>
+<script src="iss/kart.js"></script>
+<script src="gec.js"></script>
+</body>
+</html>

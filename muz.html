@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Muz</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Nunito+Sans:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="muz/kart.css">
+</head>
+<body>
+<div id="k">
+  <main id="yol" tabindex="0" aria-label="Muz"></main>
+  <div id="sahne"></div>
+  <div id="el" hidden aria-label="Morötesi ışık denemesi"></div>
+  <div id="kunye" hidden></div>
+  <button id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div>
+<template id="oyunyazi">
+<div class="once"><h2>Muz ışıldar mı?</h2><p>Bu, beneklenmiş olgun bir muzun yakından görünüşü. Ona bir de morötesi ışıkla bak.</p><button class="dg basla">Morötesi ışığı yak</button></div>
+<div class="ust"><p>Işığı parmağınla muzun üstünde gezdir.</p></div>
+<div class="sonuc"><h2>Olgun muz mavi parlar</h2><p>Avusturya’da araştırmacılar bunu 2008’de fark etti. Yeşil muz böyle parlamıyor. Araştırmacılar ışıltıyı, kabuktaki yeşil renk parçalanırken çıkan maddelere bağladı.</p><p>İki görüntü de gerçek. Aynı muz, iki ayrı ışıkta çekildi.</p><button class="dg tekrar">Yeniden dene</button></div>
+</template>
+<script src="muz/kart.js"></script>
+<script src="gec.js"></script>
+</body>
+</html>

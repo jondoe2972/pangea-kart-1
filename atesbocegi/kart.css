@@ -1,0 +1,29 @@
+#k{background:#020705;color:#f4ffd6;font:500 18.5px/1.36 Outfit,system-ui,sans-serif}
+.s{background:#020705}
+h1,h2,h3,.zam b,#liste button{font-family:"Tilt Neon",Outfit,sans-serif;font-weight:400;line-height:1.04}
+h2{font-size:min(11.4vw,6.6vh,60px);margin-bottom:.14em}@media(min-aspect-ratio:3/4){h2{font-size:min(6vh,54px)}}
+#kapat,#menu,#geri,#ileri{color:#fff;filter:drop-shadow(0 1px 3px #000c)}#kapat svg,#menu svg,#geri svg,#ileri svg{stroke-width:2.3;stroke-linecap:round}
+:is(#kapak,#orman,#yaz,#zaman,#sss,#akraba) :is(h1,h2,h3){color:#f3ffc4;text-shadow:0 0 .05em #d9ff6b,0 0 .22em #9bea1c,0 0 .7em #5fae0f}
+/* pano: ateşböceğinin feneri, kocaman bir ışık dairesi */
+.pn{isolation:isolate;padding:0 26px}.pn::before{content:"";position:absolute;z-index:-1;left:50%;width:max(168vw,150vh*.62);aspect-ratio:1;border-radius:50%;margin-left:calc(max(168vw,150vh*.62)*-.56);background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c) 70%,#fff) 0,var(--c) 46%,var(--c) 100%);box-shadow:0 0 34px 4px var(--c),0 0 120px 20px color-mix(in srgb,var(--c) 45%,#0000)}
+.alt .pn{padding-top:58px;padding-bottom:64px}.alt .pn::before{top:0}.ust .pn{padding-top:64px;padding-bottom:62px}.ust .pn::before{bottom:0}
+.foto.alt .f{height:calc(100% - var(--ph,220px) + 92px)}.foto.ust .f{top:auto;bottom:0;height:calc(100% - var(--ph,220px) + 92px)}
+.acik .pn::before{animation:yan .9s ease-out both}@keyframes yan{0%{opacity:0;filter:brightness(2)}30%{opacity:1;filter:brightness(1.5)}48%{opacity:.35}70%{opacity:1}}
+/* kapak */
+#kpc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#kapak .f{object-position:52% 0;height:100%}#kapak::before{content:"";position:absolute;z-index:1;inset:45% 0 0;background:linear-gradient(#0000,#020705cc 60%)}
+#kapak h1{position:absolute;z-index:2;left:22px;right:10px;bottom:max(92px,12vh);font-size:min(25.5vw,16vh,150px);line-height:.92;letter-spacing:-.01em}#kapak h1 span{display:block}#kapak h1 span+span{animation:tit 5s linear infinite}@keyframes tit{0%,46%,49%,53%,56%,100%{opacity:1}47.5%,54.5%{opacity:.45}}#kapak p{position:absolute;z-index:2;left:24px;right:76px;bottom:26px;font-weight:600;font-size:min(20px,5.1vw);line-height:1.25}
+/* orman, yaz */
+#oc,#yc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}:is(#orman,#yaz) h2{position:absolute;left:22px;top:58px;pointer-events:none}#oi,#yi{position:absolute;left:23px;right:24px;top:calc(64px + min(12.4vw,7.2vh,66px));max-width:420px;font-weight:600;line-height:1.26;pointer-events:none;text-shadow:0 0 10px #000,0 0 4px #000}
+#op{position:absolute;left:24px;right:24px;bottom:74px;height:8px;border-radius:9px;background:#d7ff3e2e;pointer-events:none}#op i{display:block;height:100%;border-radius:9px;background:#d7ff3e;box-shadow:0 0 14px #a8ff1f;transform-origin:0 0;transform:scaleX(0);transition:transform .15s linear}
+#ob,#yb{position:absolute;left:22px;bottom:14px;display:flex;gap:10px}#ob[hidden],#yb[hidden]{display:none}.d{min-height:48px;padding:0 20px;border-radius:30px;background:#d7ff3e;color:#0d1a02;font:600 17px/1 Outfit,sans-serif;box-shadow:0 0 22px #a8ff1f88}.d.iki{background:#0d1a02;color:#e9ffa6;box-shadow:inset 0 0 0 2px #d7ff3e}
+/* fener: ışık organı gerçekten yanar */
+#fener{background:#000}#fener::after{content:"";position:absolute;right:0;left:0;bottom:0;pointer-events:none;height:calc(100% - var(--ph,220px) + 92px);background:radial-gradient(ellipse 34% 24% at var(--fx,63%) var(--fy,66%),#eaff8c 0,#b8ff2ecc 26%,#7ddb1055 58%,#0000 100%);mix-blend-mode:screen;opacity:var(--i,0)}#fener .pn{z-index:2}
+[data-s=akraba] #menu,[data-s=x]{color:#fff}.ust :is(x){}
+[data-s=fener] :is(#kapat,#menu),[data-s=sinek] :is(#kapat,#menu),[data-s=isik] :is(#kapat,#menu),[data-s=sef] :is(#geri,#ileri),[data-s=disi] :is(#geri,#ileri),[data-s=tuzak] :is(#geri,#ileri),[data-s=son] :is(#geri,#ileri){color:#0d1a02;filter:none}
+/* akraba, zaman, sorular */
+#akraba,#zaman,#sss{background:radial-gradient(120% 60% at 80% 0,#12300f,#020705)}.akr-s h3{font-size:min(8vw,33px);margin-bottom:4px}
+.zam li{position:relative;padding-left:26px;margin-bottom:min(18px,2.4vh)}.zam li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:50%;background:#efffb0;box-shadow:0 0 12px 4px #a8ff1f,0 0 30px 8px #7ddb1088;animation:cak 3.2s ease-in-out infinite;animation-delay:calc(var(--n,0)*-.5s)}.zam li:nth-child(2n){--n:2}.zam li:nth-child(3n){--n:4}@keyframes cak{0%,70%,100%{opacity:.35}80%{opacity:1}}.zam b{display:block;font-size:min(7.4vw,31px);color:#e6ff8a}
+#sss{--st:max(106px,min(29vw,142px))}#sss h2{font-size:min(10vw,6.2vh,54px)}.sss button::after{width:14px;height:14px;border-radius:50%;background:#5c7a1d}.sss [aria-expanded=true]::after{background:#efffb0;box-shadow:0 0 12px 4px #a8ff1f}
+#liste{background:#04110a}#liste button{font-size:min(26px,3.3vh)}#liste [aria-current=true]{color:#d7ff3e;text-shadow:0 0 14px #a8ff1f}#kaynak{background:#04110a}
+
+/* kapak yazısına yer */#kapak h1{translate:0 -10px}

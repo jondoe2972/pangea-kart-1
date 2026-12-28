@@ -27,7 +27,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -38,7 +38,7 @@ $('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}
 const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
 /* ---- siste dümen: gemi sabit, iğne döner; önce doğu, sonra güney ---- */
 const O=L[OY].m,ox=O.getContext('2d'),K=L[OY].t,U=KB.u={mod:'bekle',yon:0,ny:0,as:0,il:0,t:0,bos:0,ac:0},ETAP=[['Doğuya dön','Kıyı doğuda. Parmağını sağa ya da sola çekip gemiyi çevir.',90,3.6],['Güneye dön','Önünde kayalık var! Liman güneyde kaldı.',180,4.6]];let W=0,H=0,gd=1;
-const LM=new Image;LM.src=KLS+'/liman.webp';const fark=(a,b)=>((a-b+540)%360+360)%360-180;
+const LM=new Image;LM.src=KLS+'/liman.avif';const fark=(a,b)=>((a-b+540)%360+360)%360-180;
 /* sis bulutu lekesi */const BL=document.createElement('canvas');BL.width=BL.height=256;{const c=BL.getContext('2d');for(let i=0;i<26;i++){const x=128+(rast(i)-.5)*130,y=128+(rast(i+50)-.5)*90,r=34+rast(i+90)*46,g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(236,243,246,.2)');g.addColorStop(1,'rgba(236,243,246,0)');c.fillStyle=g;c.fillRect(0,0,256,256)}}
 function mod(m){U.mod=K.dataset.mod=m;const o=m==='oyna';yol.style.overflowY=o?'hidden':'';yol.style.touchAction=o?'none':''}
 function etap(i){U.as=i;U.il=0;U.bos=0;$('.yon',K).textContent=ETAP[i][0];$('.not',K).textContent=ETAP[i][1]}

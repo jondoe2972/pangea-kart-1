@@ -14,7 +14,7 @@ class Yelpaze{
     for(let j=SIRA.length-1;j>=0;j--){const n=SIRA[j],ro=.30+.68*Math.pow(j/8,.93);const L=[];for(let i=0;i<n;i++){const u=(i+.5+(j%2?.24:-.24))/n*2-1;L.push({a:ESIT(kis(u,-.985,.985))+(R1(i*7+j*31)-.5)*.04,r:ro*(1+(R1(i*3+j*17)-.5)*.07),w:.088+.080*ro,k:0,h:R1(i*13+j*5),g:j/8})}L.sort((a,b)=>Math.abs(b.a)-Math.abs(a.a)||0);this.F.push(...L)}
     this.F.forEach(f=>{f.t=-9;f.o=0});this.D=new Float32Array(this.F.length*8)}
   async kur(){if(this.g||this.yok)return;const g=this.g=GL.ac(this.c,{preserveDrawingBuffer:true,alpha:false});if(!g){this.yok=1;return}
-    const[T,U,G]=await Promise.all([tavRes('tuy.webp'),tavRes('uc.webp'),tavRes('govde.webp')]);
+    const[T,U,G]=await Promise.all([tavRes('tuy.avif'),tavRes('uc.avif'),tavRes('govde.avif')]);
     this.T=GL.doku(g,T,{mip:1,alfa:1});this.U=GL.doku(g,U,{mip:1,alfa:1});this.G=GL.doku(g,G,{mip:1,alfa:1});this.gw=G.width;this.gh=G.height;
     this.Z=GL.prog(g,TAM_V,RENK+`in vec2 v;out vec4 o;uniform vec2 en,pv,isik,R;uniform float aci,boy,zem,t,ka;void main(){vec2 p=v*en;float W=en.x;
  float bw=min(W,en.y*.62)/12.;float X=(p.x-W*.5)/bw+.35;float id=floor(X),f=fract(X);float g=.86+.14*h1(vec2(id,2.));g*=.96+.08*gu(vec2(p.x*.35,p.y*.012+id*9.));g*=1.-.55*exp(-pow((f-.5)*2.,2.)*0.)*smoothstep(.055,.0,min(f,1.-f));g*=1.+.12*smoothstep(.09,.055,f)*smoothstep(.03,.055,f);
@@ -62,7 +62,7 @@ RENK+`in vec2 u,px;out vec4 o;uniform sampler2D T;uniform vec2 isik,R;uniform fl
 }
 /* kapak: fotoğraftaki gözler gezen ışıkta parlar, renk kaydırır; tüyler hafif titrer */
 class TavKapak{constructor(c){this.c=c;this.p=[.5,.6]}
-  async kur(){if(this.g||this.yok)return;const g=this.g=GL.ac(this.c,{preserveDrawingBuffer:true,alpha:false});if(!g){this.yok=1;return}const I=await tavRes('kapak.webp');this.iw=I.width;this.ih=I.height;this.T=GL.doku(g,I,{mip:1});this.va=g.createVertexArray();
+  async kur(){if(this.g||this.yok)return;const g=this.g=GL.ac(this.c,{preserveDrawingBuffer:true,alpha:false});if(!g){this.yok=1;return}const I=await tavRes('kapak.avif');this.iw=I.width;this.ih=I.height;this.T=GL.doku(g,I,{mip:1});this.va=g.createVertexArray();
     this.P=GL.prog(g,TAM_V,RENK+`in vec2 v;out vec4 o;uniform sampler2D T;uniform vec2 en,im,ko,isik;uniform float ol,t,ti;void main(){vec2 p=v*en;vec2 q=(p*ol+ko);/* fotoğraf pikseli */
  vec2 e=q-vec2(617.,2010.);float r=length(e),th=atan(e.x,-e.y);float fan=smoothstep(700.,560.,length(e*vec2(1.,1.)))*step(q.y,2032.)*smoothstep(90.,200.,r);
  vec2 yan=vec2(cos(th),sin(th));q+=yan*fan*ti*2.6*sin(r*.045+t*157.)*sin(r*.011);q+=yan*fan*2.2*sin(t*.8+r*.004+th*2.);
@@ -77,7 +77,7 @@ class TavKapak{constructor(c){this.c=c;this.p=[.5,.6]}
 }
 /* tek tüy: önden ışıkta kafesin rengi, arkadan ışıkta kahverengi boya */
 class TavTuy{constructor(c){this.c=c;this.L=[.5,.45];this.l=[.5,.45];this.d=140;this.D=140;this.b=0;this.B=0}
-  async kur(){if(this.g||this.yok)return;const g=this.g=GL.ac(this.c,{preserveDrawingBuffer:true,alpha:false});if(!g){this.yok=1;return}const I=await tavRes('goz.webp');this.T=GL.doku(g,I,{mip:1});this.va=g.createVertexArray();
+  async kur(){if(this.g||this.yok)return;const g=this.g=GL.ac(this.c,{preserveDrawingBuffer:true,alpha:false});if(!g){this.yok=1;return}const I=await tavRes('goz.avif');this.T=GL.doku(g,I,{mip:1});this.va=g.createVertexArray();
     this.P=GL.prog(g,TAM_V,RENK+`in vec2 v;out vec4 o;uniform sampler2D T;uniform vec2 en,isik,mr,se;uniform float ol,d,b,t,kr;
 vec3 yap(float d){vec3 m=vec3(.02,.33,1.),y=vec3(.08,.86,.30),s=vec3(1.,.76,.06);return d<150.?mix(m,y,smoothstep(0.,1.,(d-140.)/10.)):mix(y,s,smoothstep(0.,1.,(d-150.)/15.));}
 void main(){vec2 p=v*en;vec2 q=(p-mr)*ol+vec2(415.,600.);vec2 uv=q/vec2(843.,1024.);vec4 x=texture(T,uv,-.5);vec3 c=x.rgb;float A=x.a;float lu=dot(c,vec3(.3,.5,.2));

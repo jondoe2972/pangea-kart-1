@@ -1,6 +1,6 @@
 'use strict';
 Kur('sinekkapan','M3 9c4 3.4 14 3.4 18 0M3 15c4-3.4 14-3.4 18 0M6 10.6V14M10 11.6v3M14 11.6v3M18 10.6V14',[
-['kapak','Sinekkapan',{html:`<img class="f" src="sinekkapan/kapak.webp" alt="Turuncu zeminde, dişleri açılmış yeşil bir sinekkapan"><h1><span>Sinek</span><span>kapan</span></h1><p>Bu bitki böcek yer. Kapanmadan parmağını çekebilir misin?</p>`}],
+['kapak','Sinekkapan',{html:`<img class="f" src="sinekkapan/kapak.avif" alt="Turuncu zeminde, dişleri açılmış yeşil bir sinekkapan"><h1><span>Sinek</span><span>kapan</span></h1><p>Bu bitki böcek yer. Kapanmadan parmağını çekebilir misin?</p>`}],
 ['refleks','Parmağını kurtar',{html:`<canvas id="kc" class="d3" aria-hidden="true"></canvas><canvas id="ku" data-tut role="img" aria-label="Açık bir sinekkapan. Parmağını ortasına koy, kapanınca çek."></canvas><h2>Parmağını kurtar</h2><p id="ri" role="status"></p><div id="rp" hidden><b id="rs"></b><span id="ry"></span></div><button class="d" id="raf" hidden>Refleksini paylaş</button><p id="rr"></p>`}],
 ['iki','İki dokunuş',{f:'tuy',alt:'Yosun içinde kızıl kapanlar, içlerinde ince tüyler',p:'İçindeki tüye bir kez dokunursan bekler. Otuz saniye içinde ikinci dokunuş gelirse kapanır. Böylece yağmur damlasına kanmaz.',c:'#ff8fb3',y:'#3a0716'}],
 ['lens','Ters dönen lens',{f:'yan',alt:'Yandan görülen açık bir kapan',yer:'ust',p:'Açıkken yaprakları dışa büküktür. Kapanırken kontak lens gibi bir anda içe döner. Saniyenin onda biri yeter.',c:'#c8ec3d',y:'#163a12',op:'60% 50%'}],

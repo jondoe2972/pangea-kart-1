@@ -41,7 +41,7 @@ void main(){vec2 s=vec2(v.x,1.-v.y)*en;vec2 r=(s-k.yz)/k.x;/* resim pikseli */
  vec2 yo=normalize(r-A-e*z+.001);vec2 dl=(1.-exp(-p*4.))*vec2(sin(r.y*.018+t*1.5)+.6*sin(r.y*.041-t*2.1+r.x*.013),cos(r.x*.015+t*1.2))*1.9;
  float ha=sin((d-f)*62.)*exp(-max(f-d,0.)*5.)*step(d,f)*(1.-smoothstep(.75,1.,p));
  vec2 u=(r+dl+yo*ha*15.+yo*ke*-34.)/vec2(1200.,2700.);vec3 G=texture(a,(r+yo*ke*-22.)/vec2(1200.,2700.)).rgb,F=texture(b,u).rgb;
- vec3 q=mix(G,F*(1.+ha*.16),m);q+=vec3(.42,.95,.78)*ke*.36+vec3(1.)*pow(ke,5.)*.22;c=vec4(q,1.);}`);this.va=g.createVertexArray();const[a,b]=await Promise.all(['gravur','canli'].map(n=>GL.yuk('ornitorenk/'+n+'.webp')));this.d=[GL.doku(g,a),GL.doku(g,b)];return 1}
+ vec3 q=mix(G,F*(1.+ha*.16),m);q+=vec3(.42,.95,.78)*ke*.36+vec3(1.)*pow(ke,5.)*.22;c=vec4(q,1.);}`);this.va=g.createVertexArray();const[a,b]=await Promise.all(['gravur','canli'].map(n=>GL.yuk('ornitorenk/'+n+'.avif')));this.d=[GL.doku(g,a),GL.doku(g,b)];return 1}
   ciz(p,t,k,M){const g=this.g;if(!this.d||g.isContextLost())return;const{P,c}=this,u=P.u;g.viewport(0,0,c.width,c.height);g.useProgram(P.p);g.bindVertexArray(this.va);this.d.forEach((d,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,d)});g.uniform1i(u.a,0);g.uniform1i(u.b,1);g.uniform1f(u.p,p);g.uniform1f(u.t,t);g.uniform2f(u.en,M.W,M.H);g.uniform3f(u.k,...k);g.drawArrays(g.TRIANGLES,0,3)}
 }
 /* sayfa geçişi: ortadan kalın bir dikiş geçer, ip çekilir, ilmekler sırayla açılır, sayfa kumaş gibi iki yana ayrılır */

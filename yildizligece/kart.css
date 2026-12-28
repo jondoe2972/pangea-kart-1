@@ -4,7 +4,7 @@ h1,h2,h3,.zam b,#liste button{font-family:"Caveat Brush",Karla,cursive;font-weig
 h2{font-size:min(13.6vw,8.2vh,78px)}@media(min-aspect-ratio:3/4){h2{font-size:min(7.6vh,70px)}}
 #kapat,#menu,#geri,#ileri{color:#fff;filter:drop-shadow(0 1px 3px #000c)}#kapat svg,#menu svg,#geri svg,#ileri svg{stroke-width:2.6}
 /* pano: kalın boyayla sürülmüş renk */
-.pn{padding:0 24px}.pn::before{content:"";position:absolute;left:0;right:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--c) 46%,#0000) 0 0),url(firca.webp) 0 0/100% auto,var(--c);background-blend-mode:normal,soft-light,normal;-webkit-mask:url(firca.webp) 0 0/100% auto;mask:url(firca.webp) 0 0/100% auto}
+.pn{padding:0 24px}.pn::before{content:"";position:absolute;left:0;right:0;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--c) 46%,#0000) 0 0),url(firca.avif) 0 0/100% auto,var(--c);background-blend-mode:normal,soft-light,normal;-webkit-mask:url(firca.avif) 0 0/100% auto;mask:url(firca.avif) 0 0/100% auto}
 .alt .pn{padding-top:6px;padding-bottom:64px}.alt .pn::before{top:-62px;bottom:-900px}.ust .pn{padding-top:62px;padding-bottom:4px}.ust .pn::before{bottom:-62px;top:-900px;transform:scaleY(-1)}
 .pn h2{text-shadow:0 2px 0 #0003}.foto{overflow:hidden}
 .foto.alt .f{height:calc(100% - var(--ph,220px) + 40px)}.foto.ust .f{top:auto;bottom:0;height:calc(100% - var(--ph,220px) + 40px)}
@@ -19,7 +19,7 @@ canvas.ak{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-we
 #zaman{background:#1d3a94}.zam li{display:grid;grid-template-columns:min(25vw,112px) 1fr;gap:12px;margin-bottom:min(15px,2vh)}.zam b{font-size:min(7.4vw,32px);color:#ffd93b}.zam-s h2,.sss-s h2,.akr-s h2{color:#fff6d2}
 #sss{background:#8f4a12;--st:max(112px,min(29vw,142px))}.sss button::after{background:#ffd93b;width:18px;height:18px;border-radius:9px 11px 8px 12px/11px 8px 12px 9px}.sss [aria-expanded=true]::after{scale:.5}
 #liste{background:#101f4f}#liste button{font-size:min(29px,3.6vh)}#liste [aria-current=true]{color:#ffd93b}#kaynak{background:#101f4f}#kaynak h3{font-size:28px}
-#kapak,#karistir{background:#16255c url(tablo.webp) 38% 50%/cover}
+#kapak,#karistir{background:#16255c url(tablo.avif) 38% 50%/cover}
 
 /* kapak yazısına yer */#kapak h1{translate:0 -6px}
 @media(max-width:350px){#kapak p{font-size:14px;right:50px}}

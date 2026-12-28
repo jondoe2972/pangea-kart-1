@@ -102,7 +102,7 @@ void main(){vec2 u=vec2(v.x*en.x/en.y,v.y);float wb=dk*.0022;vec2 w=v+vec2(sin(v
     this.ta=GL.doku(g,this.im[0],{tekrar:1,mip:1});this.tb=GL.doku(g,this.im[1],{tekrar:1,mip:1});for(const x of[this.ta,this.tb]){g.bindTexture(g.TEXTURE_2D,x);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.MIRRORED_REPEAT);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.MIRRORED_REPEAT)}
     this.bw=72;this.bh=144;this.bf=new Float32Array(this.bw*this.bh);this.b8=new Uint8Array(this.bw*this.bh);this.tu=GL.doku(g,null);g.pixelStorei(g.UNPACK_ALIGNMENT,1);g.texImage2D(g.TEXTURE_2D,0,g.R8,this.bw,this.bh,0,g.RED,g.UNSIGNED_BYTE,this.b8);
     this.yc=document.createElement('canvas');this.yc.width=this.yc.height=2;this.ty=GL.doku(g,this.yc);this.c.addEventListener('webglcontextlost',e=>{e.preventDefault();this.yok=1})}
-  async yukle(y){if(this.im)return;this.im=await Promise.all([GL.yuk(y+'doku.webp'),GL.yuk(y+'kaya.webp')])}
+  async yukle(y){if(this.im)return;this.im=await Promise.all([GL.yuk(y+'doku.avif'),GL.yuk(y+'kaya.avif')])}
   hedef(w,h,f=this.F){const g=this.g,t=GL.doku(g,null);g.texImage2D(g.TEXTURE_2D,0,f[0],w,h,0,f[1],f[2],null);const b=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,b);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);return{t,b,w,h}}
   boyut(M){if(!this.g)return;this.M=M;const g=this.g,o=Math.min(devicePixelRatio||1,1.6)*this.kal,w=Math.round(M.W*o),h=Math.round(M.H*o);if(this.w===w&&this.h===h)return;this.w=this.c.width=w;this.h=this.c.height=h;
     for(const x of this.tut||[]){x.t&&g.deleteTexture(x.t);g.deleteFramebuffer(x.b);(x.r||[]).forEach(r=>g.deleteRenderbuffer(r))}

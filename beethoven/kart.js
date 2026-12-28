@@ -24,7 +24,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -35,7 +35,7 @@ $('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}
 const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
 /* ---- her dokunuş Für Elise'nin sıradaki notası; düğmeler onun kulağıyla duyurur ---- */
 const O=L[OY].m,ox=O.getContext('2d'),K=L[OY].t,U=KB.u={mod:'bekle',t:0,i:0,n:[],h:[],tel:0,k:0,bul:0,kay:0};let W=0,H=0,gd=1,ZK=null;
-const FO=new Image;FO.onload=()=>{ZK=null};FO.src=KLS+'/oyun.webp';
+const FO=new Image;FO.onload=()=>{ZK=null};FO.src=KLS+'/oyun.avif';
 const E_='E5 D#5 E5 D#5 E5 B4 D5 C5',A1='A4+A2 E3 A3 C4 E4 A4 B4+E2 E3 G#3',B1=' E4 G#4 B4 C5+A2 E3 A3 E4 ',B2=' E4 C5 B4 A4+A2 E3 A3 ',C1='B4 C5 D5 E5+C3 G3 C4 G4 F5 E5 D5+G2 G3 B3 F4 E5 D5 C5+A2 E3 A3 E4 D5 C5 B4+E2 E3 E4 E5 E4 E5 D#5 ',NT=(E_+' '+A1+B1+E_+' '+A1+B2+C1+E_+' '+A1+B1+E_+' '+A1+' E4 C5 B4 A4+A2').trim().split(/\s+/);
 const HR={C:0,D:2,E:4,F:5,G:7,A:9,B:11},SR={C:0,D:1,E:2,F:3,G:4,A:5,B:6},frk=n=>{const o=+n.at(-1);return 440*2**((HR[n[0]]+(n[1]==='#'?1:0)+(o-4)*12-9)/12)},bas=n=>SR[n[0]]+(+n.at(-1)-4)*7;
 let AC=null,ANA,SZ,CN;

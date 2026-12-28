@@ -10,7 +10,7 @@ const S=()=>SN[ku];
 /* ---------- WebGL yoksa düz fotoğraf ---------- */
 if(!B.iyi){K.classList.add('yok');setTimeout(()=>ku===0&&SN[0].coz(),2000);C.hidden=true;B.boyut();const y=$('#yedek');let s=0;
   B.foto=ad=>Promise.resolve({ad,w:1180,h:2214});B.resim=()=>Promise.resolve(null);B.oynat=(ms,f)=>{f(1);return Promise.resolve()};B.yaziDoku=()=>{};B.temel=()=>Promise.resolve();B.doku=()=>null;B.uyan=()=>{};
-  const d=t=>{const dt=Math.min(.05,(t-s)/1000||0);s=t;B.t=t/1000;B.her?.(t,dt);B.adim(dt);const a=(B.iki&&B.acikM()>.5||B.gec>.5||B.deniz>.5?B.B:B.A)?.ad;if(a&&y.dataset.a!==a){y.dataset.a=a;y.src='mamut/'+a+'.webp'}y.style.filter=B.kal&&!S().bitti?`blur(${(26*(1-Math.min(1,B.acik()*4))).toFixed(1)}px)`:'';requestAnimationFrame(d)};requestAnimationFrame(d)}
+  const d=t=>{const dt=Math.min(.05,(t-s)/1000||0);s=t;B.t=t/1000;B.her?.(t,dt);B.adim(dt);const a=(B.iki&&B.acikM()>.5||B.gec>.5||B.deniz>.5?B.B:B.A)?.ad;if(a&&y.dataset.a!==a){y.dataset.a=a;y.src='mamut/'+a+'.avif'}y.style.filter=B.kal&&!S().bitti?`blur(${(26*(1-Math.min(1,B.acik()*4))).toFixed(1)}px)`:'';requestAnimationFrame(d)};requestAnimationFrame(d)}
 else $('#yedek').hidden=true;
 
 /* ---------- ses: buz kazıma ve kırılma, dokununca ---------- */
@@ -133,7 +133,7 @@ foto1('asya',.05,.45,.45,{bug:[.60,.76,.48,.20]}),
 foto1('dis',.0,.5,.4,{ky:.045,bug:[.72,.84,.30]}),
 { // 13 balon
   foto:'kopuk',foto2:'kopukbos',
-  gir(){B.A=this.f[0];B.B=this.f[1];kose();this.pt=0;this.pr=null;uBoy();$('#bl-ip').classList.remove('git');dal($('#bl-yaz'),'');$('#bl-d').hidden=false;B.bug=[0,0,0,0];if(!this.im){this.im=new Image();this.im.src='mamut/kopuk.webp'}},
+  gir(){B.A=this.f[0];B.B=this.f[1];kose();this.pt=0;this.pr=null;uBoy();$('#bl-ip').classList.remove('git');dal($('#bl-yaz'),'');$('#bl-d').hidden=false;B.bug=[0,0,0,0];if(!this.im){this.im=new Image();this.im.src='mamut/kopuk.avif'}},
   patlat(e){if(this.pt)return;this.pt=1;$('#bl-ip').classList.add('git');$('#bl-d').hidden=true;kir(26);
     const c=ek(.5,.501),r=.421*B.W/B.oran(B.A)[0],q=K.getBoundingClientRect();let x=e?.clientX?e.clientX-q.left:c[0]-r*.2,y=e?.clientY?e.clientY-q.top:c[1]-r*.3;if(Math.hypot(x-c[0],y-c[1])>r*.8){x=c[0];y=c[1]}
     // kırık çizgileri dokunulan yerden kenara: halka halka parçalar
@@ -151,8 +151,8 @@ foto1('dis',.0,.5,.4,{ky:.045,bug:[.72,.84,.30]}),
 
 /* ---------- yükleme ve geçiş ---------- */
 async function yukle(i){const s=SN[i];if(!s)return;const a=[B.foto(s.L?s.L[0]:s.foto)];if(s.foto2)a.push(B.foto(s.foto2));s.f=await Promise.all(a);
-  if(s.can)s.c=await B.foto(s.can,{});if(i==4){s.kc=await B.foto('kar-c',{});if(!B.tKul&&B.iyi)B.tKul=B.doku(await B.resim('kulak.webp'),{on:1,mip:1})}
-  if(s.yuk&&!B.tYuk&&B.iyi)B.tYuk=B.doku(await B.resim('deniz-y.webp'),{tek:1});if(s.dal&&!B.tDal&&B.iyi)B.tDal=B.doku(await B.resim('dal.webp'),{mip:1})}
+  if(s.can)s.c=await B.foto(s.can,{});if(i==4){s.kc=await B.foto('kar-c',{});if(!B.tKul&&B.iyi)B.tKul=B.doku(await B.resim('kulak.avif'),{on:1,mip:1})}
+  if(s.yuk&&!B.tYuk&&B.iyi)B.tYuk=B.doku(await B.resim('deniz-y.avif'),{tek:1});if(s.dal&&!B.tDal&&B.iyi)B.tDal=B.doku(await B.resim('dal.avif'),{mip:1})}
 const SR=$('#sarkit');SR.innerHTML='<i></i>'.repeat(N);
 function gosterge(){[...SR.children].forEach((e,i)=>e.className=i==ku?'su':i<ku?'eski':'');$('#geri').disabled=!ku;$('#ileri').setAttribute('aria-label',ku<N-1?'Sonraki: '+SE[ku+1].dataset.ad:'Başa dön')}
 function kur(i){ku=i;SG++;zmn=0;KY=0;B.akA=B.akB=null;B.w.fill(0);B.m.fill(0);B.dm=[];B.gec=0;B.oyA=B.oyB=.5;B.bug=[0,0,0,0];B.sabit=0;const s=SN[i];SE.forEach((e,j)=>e.classList.toggle('acik',j==i));s.gir(SG);gosterge();try{history.replaceState(null,'','#s'+i)}catch(e){}}

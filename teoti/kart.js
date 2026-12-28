@@ -17,7 +17,7 @@ const S=[
 ['son','<h2>Bugün üstünde balonlar uçuyor</h2><p>Sabah erkenden kalkan balonlar <b>piramitlerin üstünden</b> geçiyor.</p><p>Toprağın altında hâlâ kazılmamış mahalleler var.</p><div class="ikili"><button data-git="5">Bıçağı yont</button><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a','']];
 const kos=(a,b,x)=>Math.min(b,Math.max(a,x)),yu=x=>x*x*(3-2*x),kad=(a,b,x)=>yu(kos(0,1,(x-a)/(b-a)));
 /* geçiş: taş maske yaklaşır, sol gözünün içinden geçilir */
-const TAU=Math.PI*2,MA=new Image();MA.src='teoti/maske.webp';
+const TAU=Math.PI*2,MA=new Image();MA.src='teoti/maske.avif';
 /* maske karesi 695x810; göz ve ağız delikleri */
 const DL=[[[101,276],[118,257],[150,249],[190,250],[228,256],[252,266],[268,282],[262,298],[240,307],[205,309],[160,306],[120,300],[103,291]],[[405,280],[416,264],[448,251],[485,249],[530,251],[562,264],[583,288],[570,300],[530,309],[480,310],[440,305],[412,296]],[[186,618],[200,606],[240,599],[300,598],[360,598],[420,596],[465,595],[492,604],[478,622],[440,638],[380,648],[310,650],[250,646],[208,634]]];
 const mk=(e,W,H)=>{const g=kos(0,1,e),s=(W*.94/695)*(g<.36?.12+.88*yu(g/.36):Math.exp(Math.pow((g-.36)/.64,1.35)*4.9)),t=yu(kos(0,1,(g-.12)/.5)),fx=347+(185-347)*t,fy=405+(279-405)*t;return{s,x:W/2-fx*s,y:H*.47-fy*s+(1-kad(0,.34,g))*H*.5}};
@@ -39,7 +39,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -51,7 +51,7 @@ const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-
 /* ---- ortak ---- */
 S.forEach((s,i)=>{if(s[3])L[i].z.classList.add(s[3])});
 /* ---- obsidyen yontma ---- */
-const C=L[OY].m,c2=C.getContext('2d'),TS=new Image(),BC=new Image();TS.src='teoti/g_tas.webp';BC.src='teoti/g_bicak.webp';
+const C=L[OY].m,c2=C.getContext('2d'),TS=new Image(),BC=new Image();TS.src='teoti/g_tas.avif';BC.src='teoti/g_bicak.avif';
 const BT=$('#tas'),YN=$('#yn'),yaz=t=>{$('#ps').textContent=t},ILK=$('#ps').textContent;
 let on='',T=null,tx=null,hal=0,PR=[],R=null,kal=[],top_=1,ac=null,zb=0;
 const ses=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume?.();const t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);for(const f of[2900,4300,6100]){const o=ac.createOscillator();o.frequency.value=f*(.9+Math.random()*.2);o.connect(g);o.start(t);o.stop(t+.22)}}catch(_){}};

@@ -12,7 +12,7 @@ float hw(float s,float l){return yr.z*bic(l)*mix(.80,1.42,s);}
 float uyar(float u,float l){vec2 p=vec2(u*bic(l),l*1.9);float r=distance(p,O),k=0.;for(int i=0;i<4;i++){float x=yas[i]-r/2.7;if(x>0.)k+=guc[i]*exp(-x*3.1)*(1.-exp(-x*26.))*exp(-r*mix(1.18,.30,L));}return k;}`;
 class Gaga{
   constructor(c){this.c=c}
-  async kur(){const g=this.g=GL.ac(this.c,{alpha:false});const[a,b]=await Promise.all([GL.yuk('ornitorenk/gaga.webp'),GL.yuk('ornitorenk/karides.webp')]);this.gi=a;this.ki=b;if(!g){this.x=this.c.getContext('2d');this.n=Gaga.nokta(26,46,120);this.sp=this.isik();return 0}
+  async kur(){const g=this.g=GL.ac(this.c,{alpha:false});const[a,b]=await Promise.all([GL.yuk('ornitorenk/gaga.avif'),GL.yuk('ornitorenk/karides.avif')]);this.gi=a;this.ki=b;if(!g){this.x=this.c.getContext('2d');this.n=Gaga.nokta(26,46,120);this.sp=this.isik();return 0}
     this.A=GL.prog(g,GL.tam,GORT+`in vec2 v;uniform sampler2D dk,kr;uniform vec4 kar;uniform vec3 krs;uniform float ac,ilk,yz;out vec4 o;
 float h1(vec2 q){return fract(sin(dot(q,vec2(41.3,289.1)))*43758.5);}vec2 h2(vec2 q){return vec2(h1(q),h1(q+17.3));}
 float gu(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}

@@ -1,10 +1,10 @@
 'use strict';
 /* Ani */
-const Y=(id,ad,f,alt,u,a,et='',ic='')=>[id,ad,{ek:'bel',html:`<img class="f" data-src="ani/${f}.webp" alt="${alt}">${ic}<div class="yz"><div class="u">${u}</div><div class="a">${a}</div></div>${et?`<small class="et">${et}</small>`:''}`}];
+const Y=(id,ad,f,alt,u,a,et='',ic='')=>[id,ad,{ek:'bel',html:`<img class="f" data-src="ani/${f}.avif" alt="${alt}">${ic}<div class="yz"><div class="u">${u}</div><div class="a">${a}</div></div>${et?`<small class="et">${et}</small>`:''}`}];
 const B=t=>`<b class="by">${t}</b>`;
 Kur('ani','M4 20V9l4-3 4 3v11M12 20V5l4-2 4 2v15M3 20h18M7 20v-5M16 20v-6',[
-['kapak','Ani',{ek:'bel',html:`<img class="f" src="ani/kapak.webp" alt="Boş bozkırda duran bir kule ve taş katedral, arkada puslu dağlar"><div class="yz"><div class="u"><h1>Ani</h1><p>Bir zamanlar on binlerce kişinin yaşadığı bu İpek Yolu kenti, bugün Kars’ın doğusundaki bozkırda bomboş duruyor.</p></div><div class="a"></div></div>`}],
-['uyandir','Kenti uyandır',{ek:'bel',html:`<img id="yedek" class="f" data-src="ani/yedek.webp" alt="Bin yıl önceki akşam: nehrin üstündeki yamaçta ışıkları yanan taş evler" hidden><canvas id="sahne" data-tut="yan" role="slider" tabindex="0" aria-label="Kaç yıl önce" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0"></canvas><div id="golge"></div>
+['kapak','Ani',{ek:'bel',html:`<img class="f" src="ani/kapak.avif" alt="Boş bozkırda duran bir kule ve taş katedral, arkada puslu dağlar"><div class="yz"><div class="u"><h1>Ani</h1><p>Bir zamanlar on binlerce kişinin yaşadığı bu İpek Yolu kenti, bugün Kars’ın doğusundaki bozkırda bomboş duruyor.</p></div><div class="a"></div></div>`}],
+['uyandir','Kenti uyandır',{ek:'bel',html:`<img id="yedek" class="f" data-src="ani/yedek.avif" alt="Bin yıl önceki akşam: nehrin üstündeki yamaçta ışıkları yanan taş evler" hidden><canvas id="sahne" data-tut="yan" role="slider" tabindex="0" aria-label="Kaç yıl önce" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0"></canvas><div id="golge"></div>
 <div id="ilk"><h2>Kenti uyandır</h2><p>Burası Ani’nin bugünkü hâli. Parmağını yana çek, bin yıl önceki bir akşama git.</p></div>
 <div id="cek" aria-hidden="true"><svg viewBox="0 0 96 28"><path d="M4 14h88M14 4L4 14l10 10M82 4l10 10-10 10"/></svg><b>Yana çek</b></div>
 <div id="alt"><b id="yil">Bugün</b><p id="sz" aria-live="polite"></p><button id="bas" inert>Yeniden uyandır</button></div><small class="et">Canlandırma.<br>Evler temsilî, manzara gerçek.</small>`}],

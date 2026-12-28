@@ -1,6 +1,6 @@
 'use strict';
 Kur('atesbocegi','M12 3v3M4.6 6.2l2.2 2.2M19.4 6.2l-2.2 2.2M9 11a3 3 0 0 1 6 0v4a3 3 0 0 1-6 0zM8 20h8',[
-['kapak','Ateşböceği',{html:`<img class="f" src="atesbocegi/orman.webp" alt="Karanlık ormanda uçuşan yeşil ateşböcekleri"><canvas id="kpc" class="d3" aria-hidden="true"></canvas><h1><span>Ateş</span><span>böceği</span></h1><p>Karnında ışık yakan böcektir. Ormanı ritmine uydur.</p>`}],
+['kapak','Ateşböceği',{html:`<img class="f" src="atesbocegi/orman.avif" alt="Karanlık ormanda uçuşan yeşil ateşböcekleri"><canvas id="kpc" class="d3" aria-hidden="true"></canvas><h1><span>Ateş</span><span>böceği</span></h1><p>Karnında ışık yakan böcektir. Ormanı ritmine uydur.</p>`}],
 ['orman','Ritmi sen tut',{html:`<canvas id="oc" data-tut="yan" role="img" aria-label="Karanlık orman. Düzenli dokunursan ateşböcekleri seninle birlikte yanıp söner."></canvas><h2>Ritmi sen tut</h2><p id="oi" role="status"></p><div id="op"><i></i></div><div id="ob" hidden><button class="d" id="opay">Işığını paylaş</button><button class="d iki" id="oye">Yeniden</button></div>`}],
 ['sef','Şef yok',{f:'suru',alt:'Uzun pozlama fotoğrafta mor çiçekli çayırın üstünde ateşböceği izleri',p:'Bazı türler hep birlikte yanıp söner. Başlatan bir şef yok. Komşun yanınca sen de yanarsın, dalga bütün ormana yayılır.',c:'#d7ff3e',y:'#0d1a02',s:1}],
 ['fener','Karnındaki fener',{f:'fener',alt:'Dala tutunmuş ateşböceği, karnının ucunda açık renkli ışık organı',yer:'ust',p:'Işık karnının ucundan çıkar. Lusiferin denen madde oksijenle buluşunca parlar.',c:'#ffb224',y:'#241300',op:'50% 40%'}],
@@ -20,7 +20,7 @@ f:['Orman: Brett Jordan, Flickr, CC BY','Şef yok: Mike Lewinski, Wikimedia Comm
 const oc=$('#oc'),ox=oc.getContext('2d'),yc=$('#yc'),yx=yc.getContext('2d'),kpc=$('#kpc'),px=kpc.getContext('2d'),gc=$('#gecis'),gx=gc.getContext('2d');let M;
 const SP=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);for(const[a,r]of[[0,'rgba(255,255,235,1)'],[.05,'rgba(236,255,150,1)'],[.12,'rgba(200,255,60,.62)'],[.3,'rgba(150,235,30,.16)'],[.6,'rgba(110,210,30,.045)'],[1,'rgba(90,200,30,0)']])g.addColorStop(a,r);x.fillStyle=g;x.fillRect(0,0,128,128);return c})();
 const isik=(x,X,Y,r,a)=>{if(a<=.01)return;x.globalAlpha=Math.min(1,a);x.drawImage(SP,X-r,Y-r,r*2,r*2)};
-const RS={};const res=async n=>RS[n]||(RS[n]=await GL.yuk('atesbocegi/'+n+'.webp').catch(()=>null));
+const RS={};const res=async n=>RS[n]||(RS[n]=await GL.yuk('atesbocegi/'+n+'.avif').catch(()=>null));
 const kapla=(x,i,W,H,py=.3)=>{if(!i)return;const k=Math.max(W/i.width,H/i.height);x.drawImage(i,(W-i.width*k)*.52,(H-i.height*k)*py,i.width*k,i.height*k)};
 /* ---- orman: dokunuşa kenetlenen ateşböcekleri ---- */
 const O={o:1,b:[],dk:[],T:1,mn:.35,hal:'oyun',t:0,I:0,r:0,say:0,rek:Rekor.al('atesbocegi'),par:[]};

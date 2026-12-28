@@ -57,7 +57,7 @@ void main(){vec2 p=cam.xy+vec2(v.x,1.-v.y)*ek*cam.z+gz.zw;float u=zu.x;
  for(int i=0;i<2;i++){float b=i==0?210.:330.;vec2 q=p/b+vec2(T*.012,-T*.02)*float(i+1);vec2 id=floor(q);float x=length(fract(q)-.2-.6*vec2(h1(id+2.),h1(id+5.)))*b;c+=vec3(.30,.33,.30)*S(3.5+3.*h1(id),0.,x)*step(h1(id+9.),.45);}
  float y=1.-v.y;c=mix(c,c*vec3(.36,.22,.23)+vec3(.035,.004,.01),ot.w*S(.36,.0,y)*.92);c*=1.-.40*S(.80,1.,y);
  c+=(h1(p+fract(T)*91.)-.5)*.018;o=vec4(clamp(c,0.,1.),1.);}`);this.va=g.createVertexArray()}
- async yukle(){const g=this.g,I=await Promise.all(['sahne','sopa','kabuk','kirik'].map(a=>GL.yuk('mantis/'+a+'.webp')));this.D=I.map((i,n)=>GL.doku(g,i,{mip:n===1||n===2}));g.bindTexture(g.TEXTURE_2D,this.D[3]);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR)}
+ async yukle(){const g=this.g,I=await Promise.all(['sahne','sopa','kabuk','kirik'].map(a=>GL.yuk('mantis/'+a+'.avif')));this.D=I.map((i,n)=>GL.doku(g,i,{mip:n===1||n===2}));g.bindTexture(g.TEXTURE_2D,this.D[3]);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR)}
  ciz(k){const g=this.g,u=this.P.u;if(!g||g.isContextLost()||!this.D)return;g.viewport(0,0,this.c.width,this.c.height);g.disable(g.BLEND);g.useProgram(this.P.p);g.bindVertexArray(this.va);
   this.D.forEach((t,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t)});g.uniform1i(u.sh,0);g.uniform1i(u.so,1);g.uniform1i(u.ka,2);g.uniform1i(u.ki,3);
   g.uniform2f(u.ek,k.W,k.H);g.uniform3f(u.cam,...k.cam);for(const n of['po','ot','zu','gz','ka2'])g.uniform4f(u[n],...k[n]);g.drawArrays(g.TRIANGLES,0,3)}

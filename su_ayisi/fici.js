@@ -60,7 +60,7 @@ void main(){vec2 p=vec2(v.x,1.-v.y)*ek,q=yerel(p);float d=du.x,yil=du.z;
   vec3 c=z*r;
   float mv=sin(yil*6.283)*.5+.5;c*=1.-.05*mv*S(.2,1.,yil)*S(30.,28.,yil);
   c+=(h1(p*1.7+fract(zm.x)*91.)-.5)*.022;o=vec4(clamp(c,0.,1.),1.);}`);this.va=g.createVertexArray()}
- async yukle(){const g=this.g,I=await Promise.all(['yuru','fici','cam'].map(a=>GL.yuk('su_ayisi/'+a+'.webp')));this.D=[GL.doku(g,I[0]),GL.doku(g,I[1]),GL.doku(g,I[2],{tekrar:true})]}
+ async yukle(){const g=this.g,I=await Promise.all(['yuru','fici','cam'].map(a=>GL.yuk('su_ayisi/'+a+'.avif')));this.D=[GL.doku(g,I[0]),GL.doku(g,I[1]),GL.doku(g,I[2],{tekrar:true})]}
  ciz(k){const g=this.g,u=this.P.u;if(!g||g.isContextLost()||!this.D)return;g.viewport(0,0,this.c.width,this.c.height);g.disable(g.BLEND);g.useProgram(this.P.p);g.bindVertexArray(this.va);
   this.D.forEach((t,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t)});g.uniform1i(u.yr,0);g.uniform1i(u.fc,1);g.uniform1i(u.cm,2);
   g.uniform2f(u.ek,k.W,k.H);g.uniform4f(u.hy,...k.hy);g.uniform4f(u.kr,...k.kr);g.uniform4f(u.du,...k.du);g.uniform4f(u.dm,...k.dm);g.uniform2f(u.zm,k.T,0);g.drawArrays(g.TRIANGLES,0,3)}

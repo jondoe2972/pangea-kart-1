@@ -22,7 +22,7 @@ const HAM=Array.from({length:9},(_,k)=>Array.from({length:61},(_,i)=>(rast(i*3.1
 function kivrim(e,k,n,W,H,ek=0){const g=Math.pow(e,1.5)*W*.86-W*.03+k*(3+9*Math.sin(Math.PI*Math.min(1,e*1.15))),so=[],sa=[];for(let i=0;i<=60;i++){const y=H*i/60,m=W*(.5+(.17*Math.sin(i/60*5.4+n*1.9)+.05*Math.sin(i/60*13+n))*(1-e*.5)),r=g+HAM[k][i]*(5+k*1.5)+ek;if(r<=0){so.push([m,y]);sa.push([m,y]);continue}so.push([m-r,y]);sa.push([m+r+HAM[8-k][i]*4,y])}return so.concat(sa.reverse())}
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`kanyon/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`kanyon/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;
     l.z.style.clipPath=y?`polygon(${kivrim(e,0,n,W,H).map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join()})`:'none';l.z.style.setProperty('--k',y?(1-e)*.35:e*.5)});
   kiyi.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(kiyi.width!==Math.round(W*d)||kiyi.height!==Math.round(H*d)){kiyi.width=Math.round(W*d);kiyi.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);
     for(let k=8;k>0;k--)for(const w of k===8?[13,7,3,0]:[3,0]){const q=kivrim(e,k,n,W,H,w);kx.beginPath();for(const a of q)kx.lineTo(a[0],a[1]);kx.closePath();kx.fillStyle=w?'#1a0c082e':KAT[8-k];kx.fill()}}

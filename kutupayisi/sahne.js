@@ -52,7 +52,7 @@ void main(){float as=en.y/en.x;
  /* sıçrayan kar taneleri */float tn=0.;float pt=clamp((p-.23)/.30,0.,1.);for(int i=0;i<26;i++){float f=float(i),an=f*2.4+h1(vec2(f,3.))*1.2,hz=.30+.42*h1(vec2(f,7.));vec2 pp=vec2(cos(an),sin(an)*.9)*(.30+hz*pt)+vec2(0.,-.35*pt*pt+.12*pt);float rr=.004+.012*h1(vec2(f,1.));tn=max(tn,smoothstep(rr,rr*.35,length(q-pp)));}tn*=step(.23,p)*(1.-smoothstep(.55,1.,pt));c=mix(c,vec3(1.),tn*.95);
  /* izin içi yeni sayfaya açılır */float acl=smoothstep(.34,.56,p),es=mix(-.09,-.006,smoothstep(.34,.60,p)),al=1.-acl*smoothstep(es+.012,es-.012,ic);
  al*=1.-smoothstep(.93,1.,p);o=vec4(min(c,1.)*al,al);}`,1050,()=>{Ses.vur?.(150,.8,.16,0,'lowpass',.02,60);Ses.vur?.(1500,.7,.075,.24,'bandpass',.02,420);Ses.vur?.(95,.9,.20,.235,'lowpass',.01,45)});
-/* ---- ısı kamerası: sıcaklık haritası (isim.webp) renge çevrilir, tarama çizgisi indikçe görünür ---- */
+/* ---- ısı kamerası: sıcaklık haritası (isim.avif) renge çevrilir, tarama çizgisi indikçe görünür ---- */
 class Isi{constructor(c){this.c=c;this.p=0;this.ac=0}
  async kur(src){const im=new Image;im.src=src;await im.decode();const w=this.w=600,h=this.h=1314,c=this.tv=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h),D=d.data,R=[[70,66,206],[98,82,228],[152,88,238],[222,84,206],[255,92,140],[255,150,86],[255,216,84],[255,255,238]],T=[];
   for(let i=0;i<256;i++){const q=Math.min(1,i/255*1.12)*(R.length-1),j=Math.min(R.length-2,q|0),f=q-j;T.push(R[j].map((v,k)=>v+(R[j+1][k]-v)*f))}

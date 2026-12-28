@@ -11,7 +11,7 @@ const S=[
 ['kal','<h2>Kamyonlarla arı taşınıyor</h2><p>Dünyadaki bademin yaklaşık yüzde 80’i Amerika’nın Kaliforniya eyaletinde yetişiyor.</p><p>Her şubat ülkenin dört bir yanından kamyonlarla kovan geliyor. Birkaç hafta içinde 2 milyondan fazla kovan bahçelere diziliyor.</p>','u','none'],
 ['vg','<h2>Yeni doğan bebeğe bir badem dalı</h2><p>Van Gogh bu tabloyu 1890’da kardeşinin yeni doğan oğlu için yaptı. Erken açan badem çiçeği yeni bir hayatı anlatıyordu.</p><p>Bebeğe onun adı verilmişti. O çocuk büyüyünce Amsterdam’daki Van Gogh Müzesi’ni kurdu.</p><div class="ikili"><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a','linear-gradient(#0d333600 38%,#0d3336e8 60%)']];
 /* geçiş: gerçek badem çiçekleri tek tek açılıp ekranı kaplar, sonra çiçek biçimli pencerelerden yeni sayfa açılır */
-const CK=new Image;CK.src='badem/p.webp';
+const CK=new Image;CK.src='badem/p.avif';
 const rs=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},CD=[];
 for(let y=0;y<6;y++)for(let x=0;x<3+(y%2);x++){const i=CD.length;CD.push([(x+(y%2?0:.5))/3+(rs(i)-.5)*.1,(y+.5)/6+(rs(i+30)-.5)*.05,rs(i+60),rs(i+90)*6.28,.62+rs(i+120)*.16])}
 const PN=[[.24,.20,.0],[.80,.34,.10],[.30,.56,.05],[.82,.74,.14],[.22,.90,.18],[.62,.05,.2],[.5,.46,.22]];
@@ -29,7 +29,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }

@@ -56,7 +56,7 @@ void main(){
  c=pow(clamp(c,0.,1.),vec3(1./2.2));c+=(h1(gl_FragCoord.xy+fract(t)*61.)-.5)*(.012+.018*a2);o=vec4(c,1.);}`;
 class S{
  constructor(c){this.c=c;const g=this.g=GL.ac(c,{alpha:false,preserveDrawingBuffer:true});if(!g)return;this.P=GL.prog(g,'out vec2 v;void main(){vec2 q=vec2((gl_VertexID<<1)&2,gl_VertexID&2);v=vec2(q.x,1.-q.y);gl_Position=vec4(q*2.-1.,0.,1.);}',FS);this.va=g.createVertexArray();this.T=[]}
- async yukle(){const g=this.g,A=['bozkir','kent','kat','isik','faz'],I=await Promise.all(A.map(n=>GL.yuk('ani/'+n+'.webp')));for(const[i,m]of I.entries()){this.T.push(GL.doku(g,m,{mip:A[i]==='isik'}));await bekle(0)}this.hazir=1}
+ async yukle(){const g=this.g,A=['bozkir','kent','kat','isik','faz'],I=await Promise.all(A.map(n=>GL.yuk('ani/'+n+'.avif')));for(const[i,m]of I.entries()){this.T.push(GL.doku(g,m,{mip:A[i]==='isik'}));await bekle(0)}this.hazir=1}
  /* K: {x,y,z kamera, g akşam, ev kent, is ışık} */
  ciz(K,t){const g=this.g,c=this.c,u=this.P?.u;if(!g||!this.hazir||g.isContextLost())return;g.viewport(0,0,c.width,c.height);g.disable(g.BLEND);g.useProgram(this.P.p);g.bindVertexArray(this.va);['tF','tK','tM','tI','tZ'].forEach((a,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,this.T[i]);g.uniform1i(u[a],i)});
   g.uniform1f(u.asp,c.height/c.width);g.uniform1f(u.t,t);g.uniform1f(u.g,K.g);g.uniform1f(u.ev,K.ev);g.uniform1f(u.is,K.is);g.uniform4f(u.kam,K.x,K.y,K.z,0);g.uniform3fv(u.du,DU.flat());g.drawArrays(g.TRIANGLES,0,3)}

@@ -9,7 +9,7 @@ const BSF='in vec2 v;in float g;out vec4 o;uniform sampler2D a;void main(){vec4 
 const BZF=`in vec2 v;out vec4 o;uniform sampler2D a;uniform float f,y,t;uniform vec2 en;${SG}
 void main(){float x=y>0.?1.-v.x:v.x;float w=(fb(vec2(v.y*5.,t*1.3))-.5)*.30+sin(v.y*8.+t*5.)*.035;float d=x-f-w;if(d<-.10){o=vec4(0.);return;}
  float b=smoothstep(.34,0.,d);vec2 u=v+vec2(sin(v.y*40.+t*14.),cos(v.x*30.+t*12.))*.010*b;vec3 c=texture(a,u).rgb;float kp=isik(vec2(v.x*7.,v.y*14.),t*3.);c=mix(c,vec3(.02,.42,.74)+kp*.45,b*.72);float A=smoothstep(-.10,.02,d);o=vec4(c*A,A);}`;
-const BalikGec=()=>{let g,P,Z,va,vb,bf,tk,dk,im;const N=130,D=new Float32Array(N*8);GL.yuk('setresifi/balik.webp').then(i=>im=i).catch(()=>0);
+const BalikGec=()=>{let g,P,Z,va,vb,bf,tk,dk,im;const N=130,D=new Float32Array(N*8);GL.yuk('setresifi/balik.avif').then(i=>im=i).catch(()=>0);
  return async function(e,n,yon,degis){const c=$('#gecis');if(sakin||!im){degis();return}
   const o=Math.min(devicePixelRatio||1,1.6),{W,H}=this;const w=Math.round(W*o),h=Math.round(H*o);
   if(!g||g.isContextLost()){g=GL.ac(c,{preserveDrawingBuffer:false});if(!g){degis();return}P=GL.prog(g,BSV,BSF);Z=GL.prog(g,SV,BZF);va=g.createVertexArray();vb=g.createVertexArray();g.bindVertexArray(vb);const s=[],K=12;for(let i=0;i<K;i++){const a=i/K,b=(i+1)/K;s.push(a,0,b,0,a,1,a,1,b,0,b,1)}const qb=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,qb);g.bufferData(g.ARRAY_BUFFER,new Float32Array(s),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);bf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,bf);for(let i=1;i<3;i++){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,4,g.FLOAT,false,32,(i-1)*16);g.vertexAttribDivisor(i,1)}tk=GL.doku(g,im,{mip:1})}

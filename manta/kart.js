@@ -1,7 +1,7 @@
 'use strict';
 const $=(s,e=document)=>e.querySelector(s),FOT=[["Ağzı açık dev manta (kapak)", "Arturo de Frias Marques, Wikimedia Commons, CC BY-SA 4.0"], ["Üstten manta (kapaktaki T)", "Bernard DUPONT from FRANCE, Wikimedia Commons, CC BY-SA 2.0"], ["Dalgıç ve manta", "Daniel Sasse, Wikimedia Commons, CC BY-SA 4.0"], ["Huni gibi açılan ağız", "Lakshmi Sawitri, Wikimedia Commons, CC BY 2.0"], ["Eski çizim", "see captions, Wikimedia Commons, kamu malı"], ["Süzülen manta (gece dalışı)", "Lakshmi Sawitri, Wikimedia Commons, CC BY 2.0"], ["Karşıdan manta", "NOAA Photo Library, Wikimedia Commons, CC BY 2.0"], ["Yakından manta", "Lakshmi Sawitri, Wikimedia Commons, CC BY 2.0"], ["Karnındaki lekeler", "asands from London, UK, Wikimedia Commons, CC BY-SA 2.0"], ["Temizlik durağı", "National Marine Sanctuaries, Wikimedia Commons, kamu malı"], ["Vantuz balıkları", "No machine-readable author provided. Mbz1 assumed (based on copyright claims)., Wikimedia Commons, CC BY-SA 3.0"], ["Sırtı siyah beyaz manta", "Lakshmi Sawitri, Wikimedia Commons, CC BY 2.0"], ["Maldivler’de manta", "Tchami, Wikimedia Commons, CC BY-SA 2.0"], ["Palau’da manta", "amanderson2, Wikimedia Commons, CC BY 2.0"]],OY=4,NOT='';
 const S=[
-['kapak','<h1 aria-label="Dev Manta Vatozu"><span class="tam"><img src="manta/g_harf.webp" alt=""><img src="manta/g_t.webp" alt=""></span></h1><div class="alt"><p>Kanat açıklığı yedi metreyi bulan bu dev, minicik canlılarla beslenir.</p><button id="kaydir" data-git="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>Yukarı kaydır</button></div>','x',''],
+['kapak','<h1 aria-label="Dev Manta Vatozu"><span class="tam"><img src="manta/g_harf.avif" alt=""><img src="manta/g_t.avif" alt=""></span></h1><div class="alt"><p>Kanat açıklığı yedi metreyi bulan bu dev, minicik canlılarla beslenir.</p><button id="kaydir" data-git="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>Yukarı kaydır</button></div>','x',''],
 ['boy','<h2>Yanında insan küçücük kalıyor</h2><p>Kanatlarının açıklığı genellikle 4-5 metre. En büyükleri <b>7 metreyi</b> ve <b>2 tonu</b> geçiyor.</p><p>Buna rağmen bir köpekbalığı gibi avlanmaz. Suyu süzerek karnını doyurur.</p>','a',''],
 ['agiz','<h2>Yüzünde bir huni var</h2><p>Ağzının iki yanındaki uzantıları açınca <b>suyu ağzına yönlendirir</b>. Yüzerken o uzantıları kıvırıp kapatır.</p><p>Su solungaçlarından çıkar, içindeki minik canlılar <b>süzgeçte kalır</b>.</p>','a',''],
 ['korku','<h2>Denizciler ondan korkardı</h2><p>Ağzının yanındaki uzantıları <b>boynuza</b> benzettiler, tekneleri dibe çektiğini anlattılar.</p><p>Oysa insana saldırmaz. Akrabası olan vatozların tersine <b>zehirli iğnesi de yoktur</b>.</p>','a',''],
@@ -31,7 +31,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -43,7 +43,7 @@ const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-
 /* ---- ortak ---- */
 S.forEach((s,i)=>{if(s[3])L[i].z.classList.add(s[3])});
 /* ---- gece dalışı: ışığı yak, minikler toplansın, manta takla atarak gelsin ---- */
-const C=L[OY].m,c2=C.getContext('2d'),R_=ad=>{const i=new Image();i.src='manta/'+ad+'.webp';return i},BG=R_('oyun'),MN=R_('g_man');
+const C=L[OY].m,c2=C.getContext('2d'),R_=ad=>{const i=new Image();i.src='manta/'+ad+'.avif';return i},BG=R_('oyun'),MN=R_('g_man');
 const YN=$('#yn'),yaz=t=>{$('#ps').innerHTML=t},ILK=$('#ps').textContent;
 const PL=Array.from({length:230},(_,i)=>{const x=Math.random()*1080,y=700+Math.random()*1500;return{x,y,ex:x,ey:y,f:Math.random()*TAU,r:1.6+Math.random()*3.6,o:40+Math.random()*190,h:.4+Math.random(),y_:0,t:i%5}});
 let lam=null,ts=0,tur=0,mt=0,yon=1,bit=0,yem=0;

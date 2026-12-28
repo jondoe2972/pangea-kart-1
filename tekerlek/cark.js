@@ -108,7 +108,7 @@ profil(){const n=this.N,NP=this.NP,D=this.D,X=[],H=this.H;let y=0;const Y=[0];fo
  for(let i=0;i<NP;i++){const p=X[Math.min(X.length-1,i)];D.set(p,i*4)}
  for(let i=0;i<64;i++){const u=i/63;D[(NP+i)*4]=this.iz[Math.round(u*(n-1))];let k=0;const yy=u*H;while(k<n-1&&Y[k+1]<yy)k++;D[(NP*2+i)*4]=this.r[k]}
  this.ac=Math.max(.05,rr-tl);this.Hh=H;const g=this.g;g.bindTexture(g.TEXTURE_2D,this.dp);g.texSubImage2D(g.TEXTURE_2D,0,0,0,NP,3,g.RGBA,g.FLOAT,D)}
-async yukle(){const[a,b,c,d]=await Promise.all(['isik','gunes','bozkir','tahta'].map(x=>GL.yuk('tekerlek/'+x+'.webp')));const g=this.g;const ek=i=>{const t=GL.doku(g,i,{});g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.REPEAT);return t};this.d=[ek(a),ek(b),GL.doku(g,c),GL.doku(g,d,{tekrar:1,mip:1})];this.hazir=1}
+async yukle(){const[a,b,c,d]=await Promise.all(['isik','gunes','bozkir','tahta'].map(x=>GL.yuk('tekerlek/'+x+'.avif')));const g=this.g;const ek=i=>{const t=GL.doku(g,i,{});g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.REPEAT);return t};this.d=[ek(a),ek(b),GL.doku(g,c),GL.doku(g,d,{tekrar:1,mip:1})];this.hazir=1}
 kamera(W,H,k){const en=W/H,el=.235+k*.02,uz=8.2,by=k?0:0,gen=Math.max(1.2,1.2*en/.56)+.10*k,f=uz/gen/1;/* yatayda gen birim */const hy=.60+.05*k;/* bakış yüksekliği */
  const kay=(this.kay??.20)-.02*k;/* ekranda aşağı kaydırma */const cx=0,G=[0,hy+uz*Math.sin(el),uz*Math.cos(el)],F=[0,-Math.sin(el),-Math.cos(el)],U=[0,Math.cos(el),-Math.sin(el)];
  const dar=Math.max(1,.50/en*0+1),sx=f/dar,sy=f*en/dar,n=2,z=20;const vw=[1,0,0,U[0],U[1],U[2],-F[0],-F[1],-F[2]];const nk=(a)=>-(a[0]*G[0]+a[1]*G[1]+a[2]*G[2]);const R=[1,0,0];

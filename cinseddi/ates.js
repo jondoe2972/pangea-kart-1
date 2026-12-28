@@ -1,5 +1,5 @@
 /* ates.js: gerçek Jinshanling fotoğrafı geceye çevrilir; kuleden kuleye ateş (gece) ya da duman (gündüz) yürür.
-   sahne.webp: fotoğraf, harita.webp: R derinlik katmanı, G katmanın sırtından aşağı uzaklık. Birim: 1800x1196 fotoğraf noktası */
+   sahne.avif: fotoğraf, harita.avif: R derinlik katmanı, G katmanın sırtından aşağı uzaklık. Birim: 1800x1196 fotoğraf noktası */
 'use strict';
 const KULE=[/* x, y, boy, derinlik */[1398,716,58,.08],[1517,325,21,.08],[697,466,18,.08],[536,584,13,.24],[206,590,18,.24],[319,436,14,.24],[241,416,12,.35],[184,428,12,.35],[266,350,10,.35],[428,376,8.5,.35],[508,368,8,.47],[597,334,8,.47],[776,323,7.5,.47],[934,320,7.5,.47],[1037,330,6,.47],[1102,322,6,.47],[1234,294,5.5,.61],[1283,282,5.5,.61]];
 const NK=KULE.length;
@@ -39,7 +39,7 @@ void main(){float ol=kam.z/en.x;/* bir ekran noktası kaç birim */vec2 P=kam.xy
 class Ates{constructor(c){this.c=c;this.k=[1398,700,520];this.h=[...this.k];this.I=new Float32Array(NK);this.S=new Float32Array(NK);this.hI=new Float32Array(NK);this.hS=new Float32Array(NK);this.gun=0;this.hg=0;this.kor=1;this.acil=1;this.yv=1.5}
   kur(){if(this.g)return this.hazir;const g=this.g=GL.ac(this.c,{alpha:false,preserveDrawingBuffer:true});if(!g){this.yok=1;return Promise.resolve()}
     this.P=GL.prog(g,'out vec2 v;void main(){vec2 q=vec2((gl_VertexID<<1)&2,gl_VertexID&2);v=vec2(q.x,1.-q.y);gl_Position=vec4(q*2.-1.,0.,1.);}',ATES_FS);this.va=g.createVertexArray();this.T=[];
-    const al=async(ad,i)=>{const m=await GL.yuk('cinseddi/'+ad+'.webp'),t=g.createTexture();g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGB8,g.RGB,g.UNSIGNED_BYTE,m);[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(w=>g.texParameteri(g.TEXTURE_2D,w,g.CLAMP_TO_EDGE));g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,i?g.LINEAR:g.LINEAR_MIPMAP_LINEAR);if(!i)g.generateMipmap(g.TEXTURE_2D);this.T[i]=t};
+    const al=async(ad,i)=>{const m=await GL.yuk('cinseddi/'+ad+'.avif'),t=g.createTexture();g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGB8,g.RGB,g.UNSIGNED_BYTE,m);[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(w=>g.texParameteri(g.TEXTURE_2D,w,g.CLAMP_TO_EDGE));g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,i?g.LINEAR:g.LINEAR_MIPMAP_LINEAR);if(!i)g.generateMipmap(g.TEXTURE_2D);this.T[i]=t};
     this.c.addEventListener('webglcontextlost',e=>{e.preventDefault();this.iyi=0;this.kayip&&this.kayip()});
     return this.hazir=Promise.all([al('sahne',0),al('harita',1)]).then(()=>{this.iyi=1}).catch(e=>{console.error(e);this.yok=1})}
   boyut(M){if(!this.g||!M)return;this.e??=M.W>700?1.25:1.7;tuval(this.c,M,this.e);this.o=M.W/M.H}

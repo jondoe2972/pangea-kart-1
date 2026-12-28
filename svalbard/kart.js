@@ -16,7 +16,7 @@ const S=[
 ['ay','<h2>Umarız hiç gerekmez</h2><p>Bu depo, başka hiçbir yedek kalmadığında açılacak <b>son çare</b> olarak yapıldı.</p><p>En güzel haber, kutuların çoğunun hiç açılmaması olur.</p><div class="ikili"><button data-git="3">Tünelde yürü</button><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a','']];
 const kos=(a,b,x)=>Math.min(b,Math.max(a,x)),yu=x=>x*x*(3-2*x),kad=(a,b,x)=>yu(kos(0,1,(x-a)/(b-a)));
 /* geçiş: pirinç taneleri yağıp ekranı doldurur, sonra alttan boşalır */
-const TAU=Math.PI*2,DOKU=new Image();DOKU.src='svalbard/tane.webp';
+const TAU=Math.PI*2,DOKU=new Image();DOKU.src='svalbard/tane.avif';
 let SP=null,rr=11;const rs=()=>(rr=(rr*16807)%2147483647)/2147483647;
 const KEN=Array.from({length:120},(_,i)=>[i/119,rs(),rs()*Math.PI,.8+rs()*.6,rs()]),YAG=Array.from({length:110},()=>[rs(),rs(),rs()*Math.PI,.75+rs()*.6,rs()*2-1]);
 function kes(z,yeni,e,n,W,H){const s=z.style;s.setProperty('--k','0');if(yeni)s.clipPath=e>=.5?'none':'inset(0 0 100% 0)'}
@@ -43,7 +43,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -55,7 +55,7 @@ const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-
 /* ---- ortak ---- */
 S.forEach((s,i)=>{if(s[3])L[i].z.classList.add(s[3])});
 /* ---- dağın içine yürü ---- */
-const C=L[OY].m,c2=C.getContext('2d'),G={};for(const a of['g_tunel','g_kapi','g_raf']){G[a]=new Image;G[a].src='svalbard/'+a+'.webp'}
+const C=L[OY].m,c2=C.getContext('2d'),G={};for(const a of['g_tunel','g_kapi','g_raf']){G[a]=new Image;G[a].src='svalbard/'+a+'.avif'}
 const YR=$('#yr'),yaz=t=>{$('#ps').textContent=t},ILK=$('#ps').textContent,SON=8;
 let on='',ad=0,m=0,ta=-9999,m0=0;
 const MET=[0,15,30,45,60,75,90,105,130],DE={2:'Dağın kendisi eksi 3-4 derece. Burası hiç ısıtılmıyor.',4:'Üstünde metrelerce kaya var.',6:'Hava kuru ve çok soğuk. Az kaldı.',7:'Buz tutmuş kapıya geldin. Arkası eksi 18 derece.',8:'İşte tohumlar. Bu siyah kutular dünyanın dört bir yanından geldi.'};

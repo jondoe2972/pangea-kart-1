@@ -42,6 +42,6 @@ h2{font:700 min(14vw,8.2vh,62px)/.86 "Cormorant Unicase","Cormorant SC",serif;le
 #kaynak{position:absolute;inset:0;z-index:38;padding:66px 20px 40px;visibility:hidden;opacity:0;transition:.3s;font-size:16px;user-select:text;-webkit-user-select:text}.kay-acik #kaynak{visibility:visible;opacity:1}#kaynak h3{font:700 32px/1 "Cormorant Unicase",serif;margin:22px 0 8px}#kaynak h3:first-child{margin-top:0}#kaynak li{margin:0 0 7px;list-style:none;overflow-wrap:anywhere}#kaynak ul{padding:0}
 .kay-acik :is(#geri,#ileri,#menu){visibility:hidden}
 .kisa .alt{font-size:17px;line-height:1.32}.kisa #kapak .alt{font-size:18px}
-#pano.gun{background:linear-gradient(#0000 40%,#0a0705d9 78%),url(deniz.webp) 50% 40%/cover;animation:gun 1.6s}@keyframes gun{from{filter:brightness(5) saturate(0)}}
+#pano.gun{background:linear-gradient(#0000 40%,#0a0705d9 78%),url(deniz.avif) 50% 40%/cover;animation:gun 1.6s}@keyframes gun{from{filter:brightness(5) saturate(0)}}
 #liste,#kaynak{background:#0b0305}
 .ki{font-size:.80em;letter-spacing:0;line-height:0;font-weight:700}

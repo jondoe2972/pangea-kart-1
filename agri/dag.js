@@ -29,7 +29,7 @@ float fM(float c){const float g=.78;return .1193662*((1.-g*g)*(1.+c*c))/((2.+g*g
  dol(P,f,w,h,o){const g=this.g;g.bindFramebuffer(g.FRAMEBUFFER,f);g.viewport(0,0,w,h);this.bag(P,o);g.drawArrays(g.TRIANGLES,0,3)}
  static async oku(u,piksel){const m=new Image();m.src=u;await new Promise((k,h)=>{m.onload=k;m.onerror=()=>h(Error(u))});const b=await createImageBitmap(m,{colorSpaceConversion:'none',premultiplyAlpha:'none'});if(!piksel)return b;const c=document.createElement('canvas');c.width=b.width;c.height=b.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);const d=x.getImageData(0,0,b.width,b.height).data;d.w=b.width;d.h=b.height;b.close();return d}
  async yukle(A='agri/',bek){const g=this.g;if(!g||this.hazir)return;
-  const[h1,h2,h3,r1,r2,r3,is]=await Promise.all([Dag.oku(A+'h1.webp',1),Dag.oku(A+'h2.webp',1),Dag.oku(A+'h3.webp',1),Dag.oku(A+'r1.webp'),Dag.oku(A+'r2.webp'),Dag.oku(A+'r3.webp'),Dag.oku(A+'isik.webp',1)]);if(bek)await bek();
+  const[h1,h2,h3,r1,r2,r3,is]=await Promise.all([Dag.oku(A+'h1.webp',1),Dag.oku(A+'h2.webp',1),Dag.oku(A+'h3.webp',1),Dag.oku(A+'r1.avif'),Dag.oku(A+'r2.avif'),Dag.oku(A+'r3.avif'),Dag.oku(A+'isik.webp',1)]);if(bek)await bek();
   const V=g.createVertexArray();g.bindVertexArray(V);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);
   const N=this.lin?g.LINEAR:g.NEAREST,yk=(d,a)=>{const n=d.w*d.h,f=new Float32Array(n),b=new Uint8Array(n);for(let i=0;i<n;i++){f[i]=(d[i*4]*256+d[i*4+1])*a-.4;b[i]=d[i*4+2]}g.pixelStorei(g.UNPACK_ALIGNMENT,1);return[this.tex(d.w,d.h,g.R32F,g.RED,g.FLOAT,f,N,N),this.tex(d.w,d.h,g.R8,g.RED,g.UNSIGNED_BYTE,b)]};
   const[H1]=yk(h1,.00025);await 0;const[H2,SU]=yk(h2,.001),[H3,GE]=yk(h3,.002);

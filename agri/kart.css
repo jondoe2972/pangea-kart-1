@@ -16,8 +16,8 @@ h2{font-size:30px;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
 /* kapak */
 #kapak .f{top:30%;height:70%;object-position:50% 100%}#kapak .yz{padding-top:66px}#kapak p{font-size:19.5px;font-weight:600;line-height:1.3;margin-top:14px}
 /* gölge */
-#golge{background:#8d93ad}#sahne,#yedek{position:absolute;inset:0;width:100%;height:100%}#sahne{opacity:0;transition:opacity .35s}#sahne.v{opacity:1}#sahne[hidden]{display:none}#yedek{overflow:hidden}#yedek i{position:absolute;inset:0 auto 0 50%;height:100%;aspect-ratio:.68;translate:-50% 0;background:url(yedek.webp) 0 0/300% 100%}#yedek i:nth-child(2){background-position:50% 0;opacity:0}#yedek i:nth-child(3){background-position:100% 0;opacity:0}
-#yedek i{background:url(yedek.webp) 0 50%/300% auto no-repeat;background-size:300% 100%}#yedek i:nth-child(2){background-position:50% 50%;opacity:0}#yedek i:nth-child(3){background-position:100% 50%;opacity:0}
+#golge{background:#8d93ad}#sahne,#yedek{position:absolute;inset:0;width:100%;height:100%}#sahne{opacity:0;transition:opacity .35s}#sahne.v{opacity:1}#sahne[hidden]{display:none}#yedek{overflow:hidden}#yedek i{position:absolute;inset:0 auto 0 50%;height:100%;aspect-ratio:.68;translate:-50% 0;background:url(yedek.avif) 0 0/300% 100%}#yedek i:nth-child(2){background-position:50% 0;opacity:0}#yedek i:nth-child(3){background-position:100% 0;opacity:0}
+#yedek i{background:url(yedek.avif) 0 50%/300% auto no-repeat;background-size:300% 100%}#yedek i:nth-child(2){background-position:50% 50%;opacity:0}#yedek i:nth-child(3){background-position:100% 50%;opacity:0}
 #golge .yz{color:#fff;padding-top:56px;padding-bottom:60px;text-shadow:0 0 14px #1d1730b0,0 1px 3px #1d173099}#golge h2{font-size:31px}
 #golge .yz::before,#golge .yz::after{content:"";position:absolute;left:0;right:0;z-index:-1}#golge .yz::before{top:0;height:210px;background:linear-gradient(#221a3580,#221a3500)}#golge .yz::after{bottom:0;height:230px;background:linear-gradient(#221a3500,#221a3599)}
 #soz{font-weight:600;margin-top:6px!important;min-height:2.7em;transition:opacity .2s}#soz.git{opacity:0}

@@ -45,7 +45,7 @@ dl{gap:min(15px,1.8cqh)}dt{font:700 min(20px,2.45cqh)/1.18 "Newsreader",serif;co
 section.x article{inset:0}
 .alt{position:absolute;left:7cqw;right:7cqw;bottom:max(30px,4.6cqh)}
 h1{position:absolute;left:7cqw;right:4cqw;top:9.5cqh;margin:0;line-height:1;color:#bfe37a}h1 span{display:block;font-size:min(17.6cqw,8.8cqh)}h1 span+span{font-size:min(12.4cqw,6.2cqh);margin-top:.12em}
-.esk{position:absolute;left:0;opacity:0;background:50% 50%/contain no-repeat}.esk.a{top:-2cqh;width:52cqw;height:10cqh;background-image:url(esk1.webp);background-position:0 50%}.esk.b{top:8.4cqh;width:80cqw;height:7.6cqh;background-image:url(esk2.webp);background-position:0 50%}
+.esk{position:absolute;left:0;opacity:0;background:50% 50%/contain no-repeat}.esk.a{top:-2cqh;width:52cqw;height:10cqh;background-image:url(esk1.avif);background-position:0 50%}.esk.b{top:8.4cqh;width:80cqw;height:7.6cqh;background-image:url(esk2.avif);background-position:0 50%}
 .gor .esk{animation:sil 2.6s ease both}.gor .esk.b{animation-delay:.25s}.gor h1 span{animation:oku 2.6s ease both}.gor h1 span+span{animation-delay:.25s}
 @keyframes sil{0%,46%{opacity:1;filter:none}72%,100%{opacity:0;filter:blur(7px)}}@keyframes oku{0%,50%{opacity:0;filter:blur(9px)}80%,100%{opacity:1;filter:none}}
 .bit h2{position:absolute;left:7cqw;right:19cqw;top:max(24px,3.4cqh)}

@@ -18,7 +18,7 @@ const S=[
 ['bitis','<h2>Topun peşinde herkes aynı</h2><p>Çin sarayından toprak sahaya kadar oyun hep aynı şeyi istedi: <b>bir top ve onu isteyen birileri.</b></p><div class="ikili"><button data-git="6">Penaltı kurtar</button><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a','']];
 const kos=(a,b,x)=>Math.min(b,Math.max(a,x)),yu=x=>x*x*(3-2*x),kad=(a,b,x)=>yu(kos(0,1,(x-a)/(b-a)));
 /* geçiş: tribünde Meksika dalgası, seyirciler yan yana ayağa kalkar */
-const TAU=Math.PI*2,TR=new Image();TR.src='futbol/dalga.webp';const SU=26;
+const TAU=Math.PI*2,TR=new Image();TR.src='futbol/dalga.avif';const SU=26;
 const kenar=(i,e,W,H)=>{const t=i/(SU-1),y=H*(1.10-1.28*yu(e)),g=c=>Math.exp(-Math.pow((t-c)/.13,2));return y-H*.115*(g(e*2.5-.25)+g(e*2.5-1.25))*Math.min(1,e*8)*Math.min(1,(1-e)*6)};
 function kes(z,yeni,e,n,W,H){const s=z.style;s.setProperty('--k','0');if(!yeni)return;if(e>.985){s.clipPath='none';return}let p=`M0 ${H+400}`;for(let i=0;i<SU;i++){const y=(kenar(i,e,W,H)+W*.05).toFixed(1);p+=`L${(i*W/SU).toFixed(1)} ${y}L${((i+1)*W/SU).toFixed(1)} ${y}`}s.clipPath=`path("${p}L${W} ${H+400}Z")`}
 const temiz=()=>{};
@@ -32,7 +32,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -44,7 +44,7 @@ const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-
 /* ---- ortak ---- */
 S.forEach((s,i)=>{if(s[3])L[i].z.classList.add(s[3])});
 /* ---- penaltı: kalecinin gözünden ---- */
-const C=L[OY].m,c2=C.getContext('2d'),R_={};for(const a of['saha','top','eldiven']){R_[a]=new Image();R_[a].src='futbol/'+a+'.webp'}
+const C=L[OY].m,c2=C.getContext('2d'),R_={};for(const a of['saha','top','eldiven']){R_[a]=new Image();R_[a].src='futbol/'+a+'.avif'}
 const UC=.5,SUR=.30,DY=[...document.querySelectorAll('.yon [data-y]')],HZ=$('#hz'),yaz=t=>{$('#ps').textContent=t};
 let on='',za=0,ev='bos',t0=0,bek=0,yn=1,yk=0,se=-1,st=0,no=0,kur=0,kk=0,ex=0,ey=0;const SC=[];
 const topla=()=>{ev='bekle';t0=performance.now();bek=1100+Math.random()*1300;yn=Math.floor(Math.random()*3);yk=Math.random();kk=(Math.random()-.5)*.08;se=-1;yaz(`${no+1}. penaltı. Vuruşu bekle…`)};

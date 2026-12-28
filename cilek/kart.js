@@ -1,7 +1,7 @@
 'use strict';
 const $=(s,e=document)=>e.querySelector(s),FOT=[["Dalında iki çilek (kapak)", "rumpleteaser from Nagoya, Japan, Wikimedia Commons, CC BY 2.0"], ["Çilek kabuğu (kapaktaki harfler ve geçiş)", "grendelkhan, Flickr, CC BY-SA 2.0"], ["Tek bir nokta, çok yakından", "Tony Wills, iNaturalist, CC BY-SA 4.0"], ["Dilimlenmiş çilek", "jeri leandera, Flickr, CC BY 2.0"], ["Çilek çiçeğinde yaban arısı (oyunda da)", "linsepatron, Flickr, CC BY 2.0"], ["Çilek çiçeği (oyunda)", "Dominicus Johannes Bergsma., Wikimedia Commons, CC BY-SA 4.0"], ["Yaban çileği", "James McNally, Wikimedia Commons, CC BY-SA 3.0"], ["Frézier’nin Şili haritası", "Amédée Frézier, (scan, Jeffdelonge ( talk )), Wikimedia Commons, kamu malı"], ["Şili çileği", "Nicolás Villaseca Merino, iNaturalist, CC BY-SA 4.0"], ["Kol atan çilek", "Randal, iNaturalist, CC0"], ["Olmamış ve olmuş çilekler", "phot0geek from SW Ontario, Canada, Wikimedia Commons, CC BY-SA 2.0"], ["Çilek sepeti", "ewan traveler, Flickr, CC BY 2.0"], ["Beyaz çilek", "Grendelkhan, Wikimedia Commons, CC BY-SA 4.0"], ["Yakından çilek", "Grendelkhan, Wikimedia Commons, CC BY-SA 3.0"], ["Çilek (oyunda ve geçişte)", "jo from toyokawa, japan, Wikimedia Commons, CC BY-SA 2.0"]],OY=4,NOT='';
 const S=[
-['kapak','<h1 aria-label="Çilek"><img src="cilek/g_tac.webp" alt=""><span>Çilek</span></h1><div class="alt"><p>Çileğin üstündeki küçük noktaların her biri ayrı bir meyvedir.</p><button id="kaydir" data-git="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>Yukarı kaydır</button></div>','x',''],
+['kapak','<h1 aria-label="Çilek"><img src="cilek/g_tac.avif" alt=""><span>Çilek</span></h1><div class="alt"><p>Çileğin üstündeki küçük noktaların her biri ayrı bir meyvedir.</p><button id="kaydir" data-git="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>Yukarı kaydır</button></div>','x',''],
 ['nokta','<h2>O noktalar çekirdek değil</h2><p>Bu, bir noktanın çok yakından hâli. Her nokta <b>kuru, minik bir meyve</b>. Asıl çekirdek onun içinde saklı.</p><p>Bir çilekte yaklaşık 200 tane var.</p>','a',''],
 ['dilim','<h2>Peki kırmızı kısım ne?</h2><p>Yediğin kısım, <b>çiçeğin şişip büyümüş tabanı</b>.</p><p>Noktaların içindeki çekirdekler büyüdükçe çiçeğin tabanı da onlarla birlikte şişer.</p>','a',''],
 ['ari','<h2>Çileği arılar büyütür</h2><p>Çiçeğin sarı göbeğinde yüzlerce minik uç var. <b>Her birine ayrı ayrı çiçek tozu</b> değmesi gerekiyor.</p><p>Toz değmeyen yer büyümez. Çilekler çoğu zaman bu yüzden yamuk olur.</p>','a',''],
@@ -17,7 +17,7 @@ const S=[
 ['son','<h2>Yemeden hemen önce yıka</h2><p>Islak çilek <b>çabuk küflenir</b>. Yıkamadan buzdolabına koy.</p><p>Yaprağını da yıkadıktan sonra kopar. Yoksa içine su dolar ve tadı kaçar.</p><div class="ikili"><button data-git="4">Çilek büyüt</button><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a','']];
 const kos=(a,b,x)=>Math.min(b,Math.max(a,x)),yu=x=>x*x*(3-2*x),kad=(a,b,x)=>yu(kos(0,1,(x-a)/(b-a)));
 /* geçiş: çilek büyüyüp ekranı kaplar, sonra kabuğundaki noktalar açılır ve yeni sayfa oradan görünür */
-const TAU=Math.PI*2,GC=new Image(),GD=new Image();GC.src='cilek/g_cilek.webp';GD.src='cilek/g_doku.webp';
+const TAU=Math.PI*2,GC=new Image(),GD=new Image();GC.src='cilek/g_cilek.avif';GD.src='cilek/g_doku.avif';
 function kes(z,yeni,e,n,W,H){const s=z.style;s.setProperty('--k','0');if(!yeni)return;s.clipPath=e<.5?'inset(0 0 100% 0)':'none'}
 const temiz=()=>{};
 const ND=[];for(let i=0;i<9;i++)for(let j=0;j<6;j++){const r=Math.sin(i*12.9+j*78.2)*43758.5;ND.push([(j+(i%2?.5:0)+(r-Math.floor(r)-.5)*.3)/5.4,(i+.5+Math.sin(i*7+j*3)*.15)/9,.5+.5*Math.sin(i*2.1+j*4.7)])}
@@ -36,7 +36,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -48,7 +48,7 @@ const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-
 /* ---- ortak ---- */
 S.forEach((s,i)=>{if(s[3])L[i].z.classList.add(s[3])});
 /* ---- arıyı çiçeğe kondur, çilek ona göre büyüsün ---- */
-const C=L[OY].m,c2=C.getContext('2d'),CI=new Image(),AR=new Image();CI.src='cilek/g_cicek.webp';AR.src='cilek/g_ari.webp';
+const C=L[OY].m,c2=C.getContext('2d'),CI=new Image(),AR=new Image();CI.src='cilek/g_cicek.avif';AR.src='cilek/g_ari.avif';
 const YN=$('#yn'),yaz=t=>{$('#ps').textContent=t},ILK=$('#ps').textContent;
 /* göbeğin yeri: çiçek resminin genişliğine göre */
 const GX=.5,GY=.565,GR=.142,DOK=4;

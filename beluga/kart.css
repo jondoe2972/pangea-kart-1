@@ -57,7 +57,7 @@ h1 i{font-style:normal;display:block;transform-origin:50% 100%;transform:transla
 .kapan .var{display:block;font-size:min(31cqw,15cqh);line-height:.9;color:#0c3047;letter-spacing:.01em;margin-top:5cqh}.kapan h2{font-size:min(13.4cqw,6.5cqh)}
 .kapan .alt{background:#f3f9fcea;border-radius:26px;padding:16px 18px;left:5cqw;right:5cqw}
 /* oyun */
-.cizim{background:#030d16 url(ses.webp) center/cover no-repeat}#cz{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:1}.cizim::before{z-index:1}.cizim article{z-index:4}
+.cizim{background:#030d16 url(ses.avif) center/cover no-repeat}#cz{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:1}.cizim::before{z-index:1}.cizim article{z-index:4}
 .once,.sonuc{background:linear-gradient(#030d1600,#030d16f2 38%);padding-top:100px}
 .ust{left:7cqw;right:78px;text-shadow:0 1px 14px #000}.ust p{font-size:min(25px,3cqh);line-height:1.12;letter-spacing:.045em;font-family:"Modak",sans-serif}
 .sonuc .ikili{margin-top:14px}.sonuc .ikili button{margin:0}

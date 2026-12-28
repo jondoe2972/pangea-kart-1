@@ -4,11 +4,11 @@ const OK0='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-
 const S=[
 ['kapak','<h1>Serengeti Büyük Göç</h1><div class="alt"><b>Bir milyondan fazla gnu, her yıl yağmurun peşinde koca bir çember çiziyor.</b><button id="kaydir" data-git="1">'+OK0+'Yukarı kaydır</button></div>','x','linear-gradient(#190704b0,#19070400 34%,#19070400 60%,#190704e8 82%)'],
 ['yagmur','<h2>Yağmurun peşinde</h2><p>Gnular taze ot yer. Taze ot da yağmurun düştüğü yerde çıkar. Bu yüzden sürü hiç durmadan yer değiştirir.</p><p>Yıl boyunca Tanzanya’daki Serengeti ile Kenya’daki Masai Mara arasında dolaşırlar. Bu yolun başı da sonu da yok.</p>','a',KZ(44,66)],
-['kirmizi','<h2>Üç haftada yarım milyon yavru</h2><p>Doğumların çoğu şubat civarında, iki üç haftaya sığar.</p><p>Yavru birkaç dakikada ayağa kalkar, az sonra annesinin yanında koşar.</p><img class="yav" src="serengeti/k-yavru.webp" alt="Gnu yavrusu"><p>Aslanlar ve sırtlanlar pusudadır. Ama aynı anda o kadar çok yavru doğar ki hepsine yetişemezler.</p>','x','none'],
+['kirmizi','<h2>Üç haftada yarım milyon yavru</h2><p>Doğumların çoğu şubat civarında, iki üç haftaya sığar.</p><p>Yavru birkaç dakikada ayağa kalkar, az sonra annesinin yanında koşar.</p><img class="yav" src="serengeti/k-yavru.avif" alt="Gnu yavrusu"><p>Aslanlar ve sırtlanlar pusudadır. Ama aynı anda o kadar çok yavru doğar ki hepsine yetişemezler.</p>','x','none'],
 ['zebra','<h2>Zebralar önden gidiyor</h2><p>Önce zebralar gelir, ardından gnular, en arkadan ceylanlar.</p><p>2024’te yayımlanan bir araştırmaya göre zebralar öncü olmaya meraklı değil. Kalabalık gnu sürüsü otu bitirdiği için öne itiliyorlar.</p><p>Ceylanlar da arkadan yeniden çıkan filizleri yiyor.</p>','a',KZ(38,59)],
 ['inis','<h2>En zor yer Mara Nehri</h2><p>Sürü kıyıda birikir, bazen saatlerce bekler. Biri suya atlayınca ötekiler de peşinden gider.</p><p>Suda timsahlar vardır. Asıl büyük kayıp ise akıntıdan ve sıkışıklıktan olur.</p>','a',KZ(47,65)],
 ['les','<h2>Nehir onlarla besleniyor</h2><p>Her yıl ortalama altı bin gnu bu nehirde boğuluyor. Toplam ağırlıkları on mavi balina kadar.</p><p>Etleri akbabaları, leylekleri ve balıkları doyuruyor. Kemikleri yıllarca suda kalıp nehre yavaş yavaş besin veriyor.</p>','a',KZ(41,62)],
-['altin','<h2>Bir aşı ovayı değiştirdi</h2><p>1800’lerin sonunda sığır vebası Afrika’ya girdi. Gnuların çoğu öldü.</p><p>1960’larda sığırlar aşılanınca hastalık gnulardan da çekildi. Sayıları 250 bin dolayından bir milyonun üstüne çıktı.</p><p>Onlar otu yedikçe yangınlar azaldı, yangınlar azaldıkça ağaçlar çoğaldı.</p><img class="toz" src="serengeti/k-toz.webp" alt="Yürüyen gnu">','x','none'],
+['altin','<h2>Bir aşı ovayı değiştirdi</h2><p>1800’lerin sonunda sığır vebası Afrika’ya girdi. Gnuların çoğu öldü.</p><p>1960’larda sığırlar aşılanınca hastalık gnulardan da çekildi. Sayıları 250 bin dolayından bir milyonun üstüne çıktı.</p><p>Onlar otu yedikçe yangınlar azaldı, yangınlar azaldıkça ağaçlar çoğaldı.</p><img class="toz" src="serengeti/k-toz.avif" alt="Yürüyen gnu">','x','none'],
 ['kosu','<h2>Kaç gnu var?</h2><p>Yaygın tahmin 1,3 milyon. 2025’te araştırmacılar uydu fotoğraflarında 600 binden az gnu saydı. Fotoğraflar bütün sürüyü göstermediği için tartışma bitmedi.</p><p>Yine de bu, karadaki en büyük göçlerden biri.</p><div class="ikili"><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','x','none']];
 /* ortak iskelet: sayfalar, kaydırma, künye. Her kart kendi kes() ve ust() geçişini verir */
 const sah=$('#sahne'),yol=$('#yol'),L=[],KLS=document.currentScript.src.replace(/^.*\/([^/]+)\/kart\.js.*$/,'$1');
@@ -22,7 +22,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s);coz(s)}
 }
@@ -32,7 +32,7 @@ $('#kac').onclick=()=>{const k=$('#kunye');k.hidden=false;k.innerHTML=`<h2>Foto�
 $('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}if(parent!==window)parent.postMessage('kart-kapat','*');else if(history.length>1)history.back();else location.href='index.html'};
 const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
 /* geçiş: gerçek gnular soldan sağa koşarak ekranı geçer, toz bulutunun ardında yeni sayfa kalır */
-const GN=['g1','g2','g3'].map(a=>{const i=new Image;i.src=`serengeti/k-${a}.webp`;i.decode().catch(()=>{});return i}),SR=9;
+const GN=['g1','g2','g3'].map(a=>{const i=new Image;i.src=`serengeti/k-${a}.avif`;i.decode().catch(()=>{});return i}),SR=9;
 const TZ=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');for(let i=0;i<26;i++){const a=rast(i*7+3)*6.28,r=rast(i*3+1)*34,X=64+Math.cos(a)*r,Y=64+Math.sin(a)*r,q=14+rast(i*5+2)*20,g=x.createRadialGradient(X,Y,0,X,Y,q);g.addColorStop(0,'#e8b98a55');g.addColorStop(1,'#d9a06a00');x.fillStyle=g;x.fillRect(0,0,128,128)}return c})();
 /* i. sıranın önü */
 const on=(i,e,W)=>{const j=(rast(i*17+5)-.5)*.30+Math.sin(i*.9)*.07;return W*(-.45+2.05*sin(0,1.2,e*1.02)+j*Math.sin(Math.min(1,e*1.05)*3.1416))};

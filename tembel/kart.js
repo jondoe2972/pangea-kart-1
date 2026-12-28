@@ -17,7 +17,7 @@ const S=[
 ['bitis','<h2>Yavaş olmak da işe yarıyor</h2><p>Herkes hızlı koşmaya çalışırken o az yiyip az kıpırdadı. Bu yöntem <b>milyonlarca yıldır</b> çalışıyor.</p><div class="ikili"><button data-git="2">Yavaşça çek</button><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a','']];
 const kos=(a,b,x)=>Math.min(b,Math.max(a,x)),yu=x=>x*x*(3-2*x),kad=(a,b,x)=>yu(kos(0,1,(x-a)/(b-a)));
 /* geçiş: iki pençe uzanır, arkasından tüylü sırt yukarı tırmanır */
-const TAU=Math.PI*2,KU=new Image(),PE=new Image();KU.src='tembel/kurk.webp';PE.src='tembel/pence.webp';
+const TAU=Math.PI*2,KU=new Image(),PE=new Image();KU.src='tembel/kurk.avif';PE.src='tembel/pence.avif';
 const yy_=(e,H)=>H*1.24-H*1.52*(e+.018*Math.sin(e*TAU*2));
 function kes(z,yeni,e,n,W,H){const s=z.style;s.setProperty('--k','0');if(!yeni)return;const y=yy_(e,H)+H*.10;s.clipPath=y>=H?'inset(0 0 100% 0)':y<=0?'none':`inset(${y}px 0 0 0)`}
 const temiz=()=>{};
@@ -33,7 +33,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -45,7 +45,7 @@ const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-
 /* ---- ortak ---- */
 S.forEach((s,i)=>{if(s[3])L[i].z.classList.add(s[3])});
 /* ---- yavaşça çek, kartal görmesin ---- */
-const C=L[OY].m,c2=C.getContext('2d'),R_={};for(const a of['oyun','ben','dal','yaprak','goz']){R_[a]=new Image();R_[a].src='tembel/'+a+'.webp'}
+const C=L[OY].m,c2=C.getContext('2d'),R_={};for(const a of['oyun','ben','dal','yaprak','goz']){R_[a]=new Image();R_[a].src='tembel/'+a+'.avif'}
 const M=$('#cek');let yo=0,al=0,hiz=0,tut=0,ex=0,ez=0,on='',za=0,sal=0,sv=0,dur=0,dz=0,bas=0,den=0;
 const YZ=['Tembel hayvanı parmağınla yaprağa kadar çek. Hızlanırsan kartal fark eder.','Çok hızlısın! Kartal başını çevirdi.','Aferin, böyle yavaş yavaş devam et.','Kartal seni gördü! Başa döndün, bu kez daha yavaş dene.','Yaprağa vardın! Gerçeği yerde senden çok daha yavaş, dakikada 2 metre gider.'];let yn=0;
 const yaz=i=>{if(i===yn)return;yn=i;$('#ky').textContent=YZ[i]};

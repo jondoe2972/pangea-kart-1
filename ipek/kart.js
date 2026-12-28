@@ -10,7 +10,7 @@ const S=[
 ['soru','<h2>Bir de bunlar</h2><dl><div><dt>Neden parlar?</dt><dd>Telin kesiti yuvarlak değil, üçgene yakındır. Işığı küçük bir prizma gibi geri verir.</dd></div><div><dt>Sağlam mı?</dt><dd>İncecik ama çok güçlü. Eskiden cerrahlar yarayı ipekle dikerdi.</dd></div><div><dt>En çok kim üretiyor?</dt><dd>Yine Çin. Hemen arkasında Hindistan.</dd></div></dl>','a','linear-gradient(#0000 45%,#071c16c8 57%,#071c16f7 67%)'],
 ['son','<h2>Bir tırtılın yolu</h2><p>Çin’den Akdeniz’e uzanan yola İpek Yolu dendi. O yoldan kumaşla birlikte kâğıt, baharat ve hastalık da geçti.</p><p>Hepsi, dut yaprağı yiyen bir tırtılın kendine ördüğü evle başladı.</p><div class="ikili"><button data-git="2">Yine çek</button><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a','linear-gradient(#0000 42%,#071c16f7 66%)']];
 /* geçiş: ekranın üstünden kayan altın renkli ipek kumaş (ipek fotoğrafı, ince dilimlerle dalgalanır) */
-const AL=new Image;AL.src='ipek/altin.webp';let AK=null;
+const AL=new Image;AL.src='ipek/altin.avif';let AK=null;
 const ik=(t,e,W,H)=>{const E=e*e*(3-2*e);return W*1.42-E*W*1.86+W*.12*Math.sin(t*4.2+e*5)+W*.045*Math.sin(t*9+e*8+1)+(t-.5)*W*.40},ig=(t,e,W)=>W*(.66+.10*Math.sin(t*5+e*4+2));
 function kes(z,yeni,e,n,W,H){if(!yeni){z.style.setProperty('--k',e*.4);return}z.style.zIndex=40;if(e>.985){z.style.clipPath='none';return}const o=[];for(let i=0;i<=30;i++)o.push(`${(ik(i/30,e,W,H)-W*.03).toFixed(1)}px ${(H*i/30).toFixed(1)}px`);z.style.clipPath=`polygon(${o.join()},${W*3}px ${H}px,${W*3}px 0)`;z.style.setProperty('--k',0)}
 function ust(c,e,n,W,H){if(!AL.naturalWidth)return;const w=Math.round(W*1.1),h=Math.round(w*1.6);if(!AK||AK.width!==w){AK=document.createElement('canvas');AK.width=w;AK.height=h;const x=AK.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(AL,0,0,w,h)}const yol_=q=>{c.beginPath();for(let i=0;i<=30;i++){const t=i/30,x=ik(t,e,W,H)-(q?ig(t,e,W):0);i?c.lineTo(x,H*t):c.moveTo(x,0)}};
@@ -26,7 +26,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src){l.m.src=`${KLS}/${l.f}.webp`;l.m.decode?.().catch(()=>{})}const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src){l.m.src=`${KLS}/${l.f}.avif`;l.m.decode?.().catch(()=>{})}const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -37,7 +37,7 @@ $('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}
 const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
 /* ---- kozanın ipini çek; koza inceldikçe içindeki krizalit görünür ---- */
 const O=L[OY].m,ox=O.getContext('2d'),K=L[OY].t,U=KB.u={mod:'bekle',t:0,m:0,g:0,p:null,v:0,son:0,dus:0};let W=0,H=0,gd=1;
-const resim=a=>{const i=new Image;i.src=KLS+'/'+a+'.webp';return i},yus=(a,b,x)=>yum(sin(0,1,(x-a)/(b-a))),KZ=resim('koza'),KR=resim('krizalit');const Q=document.createElement('canvas'),qx=Q.getContext('2d'),ME=$('#met');
+const resim=a=>{const i=new Image;i.src=KLS+'/'+a+'.avif';return i},yus=(a,b,x)=>yum(sin(0,1,(x-a)/(b-a))),KZ=resim('koza'),KR=resim('krizalit');const Q=document.createElement('canvas'),qx=Q.getContext('2d'),ME=$('#met');
 function mod(m){U.mod=m;K.dataset.mod=m;yol.style.overflowY=m==='oyna'?'hidden':'';yol.style.touchAction=m==='oyna'?'none':''}
 function temiz(){qx.setTransform(1,0,0,1,0,0);qx.clearRect(0,0,Q.width,Q.height);qx.setTransform(gd,0,0,gd,0,0);qx.lineCap=qx.lineJoin='round'}
 function basla(){temiz();U.m=U.g=0;U.p=U.o=null;U.v=0;U.son=0;U.hh='';U.t0=U.t;mod('oyna')}

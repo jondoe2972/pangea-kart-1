@@ -88,7 +88,7 @@ void main(){
 class Nehir{
   constructor(cv){this.cv=cv;this.k=SON;this.g=GL.ac(cv,{alpha:false,preserveDrawingBuffer:true});cv.addEventListener('webglcontextlost',e=>{e.preventDefault();this.hazir=false});}
   gri(i,w){const g=this.g,t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_ALIGNMENT,1);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.texImage2D(g.TEXTURE_2D,0,g.R8,g.RED,g.UNSIGNED_BYTE,i);g.generateMipmap(g.TEXTURE_2D);for(const[a,b]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b);const e=g.getExtension('EXT_texture_filter_anisotropic');if(e)g.texParameterf(g.TEXTURE_2D,e.TEXTURE_MAX_ANISOTROPY_EXT,8);return t}
-  async yukle(){if(!this.g||this.hazir)return;const g=this.g,I=await Promise.all(['gun','gun2','gece','gece2','zaman','foto'].map(a=>GL.yuk('nil/'+a+'.webp')));if(this.hazir)return;
+  async yukle(){if(!this.g||this.hazir)return;const g=this.g,I=await Promise.all(['gun','gun2','gece','gece2','zaman','foto'].map(a=>GL.yuk('nil/'+a+'.avif')));if(this.hazir)return;
     this.P=GL.prog(g,GL.tam,FS);if(!g.getProgramParameter(this.P.p,g.LINK_STATUS))throw new Error('gölgelendirici');this.va=g.createVertexArray();
     this.D=I.map((i,n)=>n===2||n===3?this.gri(i):GL.doku(g,i,{mip:n!==4}));this.K0=kamera(SON);this.hazir=true}
   /* d: {poz, z, T, ay, fo, gunes:[enlem,boylam], yk, hz, dal} */

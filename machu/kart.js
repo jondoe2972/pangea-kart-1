@@ -24,7 +24,7 @@ c1.addEventListener('pointerup',e=>{if(!iz||!e.isPrimary)return;const n=Math.hyp
 const yum2=x=>x*x*x*(x*(x*6-15)+10);
 /* sis açıklığı: önce kapalı, 5 saniyede açılır; sonra arada bir perde geçer */
 const acik=z=>{const a=.22+.78*yum2(kis(z/5,0,1));if(z<15)return a;const k=(z-15)%30;return 1-.42*Math.pow(Math.sin(kis(k/13,0,1)*Math.PI),2)};
-M=new Motor({sn:{kapak:{async yukle(){await 0;while(!M)await bekle(5);await S1.kur('machu/kapak.webp','machu/derin.webp');if(S1.yok){c1.classList.add('duz');return}S1.boyut(M);S1.ciz(3,sakin?1:.22)},boyut(){S1.boyut(M);if(S1.iyi)S1.ciz(3,sakin?1:.22)},
+M=new Motor({sn:{kapak:{async yukle(){await 0;while(!M)await bekle(5);await S1.kur('machu/kapak.avif','machu/derin.avif');if(S1.yok){c1.classList.add('duz');return}S1.boyut(M);S1.ciz(3,sakin?1:.22)},boyut(){S1.boyut(M);if(S1.iyi)S1.ciz(3,sakin?1:.22)},
  her(t,dt){if(!S1.iyi)return;const d=Math.max(.004,Math.min(dt,.033));S1.adim(d);const T=performance.now()/1000%900;S1.ciz(sakin?T*.25:T,sakin?1:acik(M.zm))}}},
 /* geçiş: iki yandan sis kapanır, sonra ortadan aralanır ve yeni sayfa görünür */
 gec:!sakin&&GecGL(`void main(){float A=en.x/en.y;vec2 q=vec2(v.x*A,v.y);float ka=smoothstep(0.,.50,p),ac=smoothstep(.42,1.,p);float ke=abs(v.x-.5)*2.;

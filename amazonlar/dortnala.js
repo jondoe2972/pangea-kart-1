@@ -46,7 +46,7 @@ void main(){/* yele rüzgârda: sağ kenardaki teller savrulur */float y=u.y;flo
 const F_YAY=`in vec2 u;out vec4 o;uniform sampler2D uO;uniform vec4 uT,uT2;uniform float uM,uA;void main(){vec4 a=texture(uO,uT.xy+u*uT.zw),b=texture(uO,uT2.xy+u*uT2.zw);o=mix(a,b,uM)*uA;}`;
 class S{
  constructor(c){this.c=c;const g=this.g=GL.ac(c,{alpha:false,preserveDrawingBuffer:true});this.X=0;this.Z=0;this.yon=0;this.y=0;this.f=0;this.cek=0;this.al=1;this.t=0;this.hiz=11;this.hd=null;this.ok=null;this.sap=[];this.bos=0;if(!g)return;}
- async yukle(){const g=this.g,A='amazonlar/';const I=await Promise.all(['vadi','zemin','ot','hedef','at','yay'].map(n=>GL.yuk(A+n+'.webp')));
+ async yukle(){const g=this.g,A='amazonlar/';const I=await Promise.all(['vadi','zemin','ot','hedef','at','yay'].map(n=>GL.yuk(A+n+'.avif')));
   this.va=g.createVertexArray();const T=this.T={};T.vadi=GL.doku(g,I[0]);T.zemin=GL.doku(g,I[1],{tekrar:1,mip:1});T.ot=GL.doku(g,I[2],{alfa:1,mip:1});T.hedef=GL.doku(g,I[3],{alfa:1,mip:1});T.at=GL.doku(g,I[4],{alfa:1,mip:1});T.yay=GL.doku(g,I[5],{alfa:1});
   const vt='out vec2 v;void main(){v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0.,1.);}';this.P={yer:GL.prog(g,vt,F_YER),ot:GL.prog(g,V_OT,F_OT),lv:GL.prog(g,V_LV,F_LV),ok:GL.prog(g,V_OK,F_OK),at:GL.prog(g,V_EK,F_AT),yay:GL.prog(g,V_EK,F_YAY)};this.hazir=1}
  ortak(P){const g=this.g,u=P.u;g.useProgram(P.p);g.uniform4f(u.uC,this.X,this.Z,-this.yon,HC+this.y);g.uniform4f(u.uE,this.as,this.uf,this.yat,this.t%100);return u}

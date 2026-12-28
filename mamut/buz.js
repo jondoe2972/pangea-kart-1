@@ -1,5 +1,5 @@
 /* Buz: ekran buzlu bir cam. Kristaller gerçek bir pencerenin fotoğrafından gelir
-   (don.webp: sol yarısı kristallerin parlaklığı, sağ yarısı büyüme sırası). */
+   (don.avif: sol yarısı kristallerin parlaklığı, sağ yarısı büyüme sırası). */
 (function () {
 'use strict';
 
@@ -329,7 +329,7 @@ class Buz {
   foto(ad, o) {                                   // fotoğrafı yükler (son 5'i bellekte tutar)
     if (!ad) return Promise.resolve(null);
     if (this.fotolar.has(ad)) { const f = this.fotolar.get(ad); this.fotolar.delete(ad); this.fotolar.set(ad, f); return f; }
-    const p = this.resim(ad + '.webp').then(i => { if (!this.gl || this.gl.isContextLost()) throw 0; const d = this.doku(i, o || { mip: 1 }); d.ad = ad; return d; });
+    const p = this.resim(ad + '.avif').then(i => { if (!this.gl || this.gl.isContextLost()) throw 0; const d = this.doku(i, o || { mip: 1 }); d.ad = ad; return d; });
     p.catch(() => this.fotolar.delete(ad)); this.fotolar.set(ad, p);
     if (this.fotolar.size > 7) for (const [k, q] of this.fotolar) {
       if (this.fotolar.size <= 7) break;
@@ -339,7 +339,7 @@ class Buz {
     return p;
   }
   async temel() {                                 // değişmeyen dokular
-    const [a, b, c] = await Promise.all([this.resim('don.webp'), this.resim('damla.webp'), this.resim('harf.webp')]);
+    const [a, b, c] = await Promise.all([this.resim('don.avif'), this.resim('damla.avif'), this.resim('harf.avif')]);
     this.tDon = this.doku(a, { tek: 1, mip: 1 }); this.tDam = this.doku(b, { sar: 1, mip: 1 }); this.tHarf = this.doku(c, { tek: 1 });
   }
   yaziDoku(kanvas) {                              // buza parmakla yazılan yazı

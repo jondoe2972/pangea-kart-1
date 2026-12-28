@@ -12,7 +12,7 @@ const S=[
 ['isot','<h2 class="gl">İsot neden bu kadar koyu?</h2><div class="y b gl"><p>Urfa’da kırmızı biberler gündüz güneşe serilir, gece sıkıca sarılıp terletilir.</p><p>Günler geçtikçe renk mora, sonra siyaha döner. Tadı da hafif isli ve tatlımsı olur.</p><p>Acısı birden yakmaz, yavaş yavaş gelir ve uzun kalır.</p></div>','a','linear-gradient(#2a0d0899,#0000 26%,#0000 58%,#1c0705e6 76%)'],
 ['son','<h2 class="gl">Canımız yanıyorsa neden seviyoruz?</h2><div class="y b gl"><p>Bilim insanlarına göre korku filmi ya da hız treni gibi bir şey. Vücut tehlike var sanıyor, sen ise güvende olduğunu biliyorsun.</p><p>Üstelik ağız acıya alışıyor. Bu yüzden sık yiyenler zamanla daha acısını istiyor.</p><div class="ikili"><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div></div>','a','linear-gradient(#120605c4,#0000 34%,#0000 52%,#120605e6 74%)']];
 /* geçiş: dev bir biber alttan çapraz süpürür, peşinden gerçek pul biberler savrulur, arkasında yeni sayfa açılır */
-const YL=document.currentScript.src.replace(/kart\.js.*$/,''),DEV=new Image,PUL=new Image;DEV.src=YL+'dev.webp';PUL.src=YL+'pul.webp';
+const YL=document.currentScript.src.replace(/kart\.js.*$/,''),DEV=new Image,PUL=new Image;DEV.src=YL+'dev.avif';PUL.src=YL+'pul.avif';
 const YER=(e,n,W,H)=>{const s=n%2?-1:1,t=e+.06*Math.sin(Math.PI*e),a=s*(-.42+.24*e),y=H*(1.2-1.4*t),x=W*(.5+s*.1*(e-.5));return{s,a,x,y}};
 function kes(z,yeni,e,n,W,H){z.style.setProperty('--k',0);if(!yeni)return;const{a,x,y}=YER(e,n,W,H),R=W*3,c=Math.cos(a),s=Math.sin(a),k=(u,v)=>`${x+u*c-v*s}px ${y+u*s+v*c}px`,o=[];for(let i=0;i<=8;i++){const u=-W+i*W/4;o.push(k(u,-W*.05*Math.cos(u/W*1.6)))}o.push(k(R,R),k(-R,R));z.style.clipPath=`polygon(${o.join(',')})`}
 function ust(c,e,n,W,H){const{s,a,x,y}=YER(e,n,W,H),L=W*2.35,h=L*427/1500;
@@ -28,7 +28,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }

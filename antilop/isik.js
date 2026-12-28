@@ -15,7 +15,7 @@ float huz(vec2 q,float t){float u=hu(q),s=hs(q.y),a=abs(u);
 class Isik{
   constructor(c){this.c=c;this.g=GL.ac(c,{alpha:false});this.t=0;this.isi=0;this.S=[];this.N=9000;this.n=0;
     const f=k=>new Float32Array(this.N*k);this.p=f(3);this.h=f(2);this.e=f(4);/* e: sınır hız, boy, faz, tür */this.y=f(2);/* yaş, uçuş */this.at=[];this.sirad=0}
-  async yukle(){const g=this.g;if(!g)return;const [f,d]=await Promise.all(['sahne','derin'].map(n=>GL.yuk('antilop/'+n+'.webp')));
+  async yukle(){const g=this.g;if(!g)return;const [f,d]=await Promise.all(['sahne','derin'].map(n=>GL.yuk('antilop/'+n+'.avif')));
     if(!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float'))){this.g=null;return}
     this.f=GL.doku(g,f,{mip:1});this.d=GL.doku(g,d);const T='out vec2 v;void main(){vec2 q=vec2((gl_VertexID<<1)&2,gl_VertexID&2);v=q;gl_Position=vec4(q*2.-1.,0.,1.);}',P=s=>GL.prog(g,T,s);
     /* simülasyon dokuları: satır 0 = fotoğrafın üstü */

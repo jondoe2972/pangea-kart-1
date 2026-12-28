@@ -1,8 +1,8 @@
 'use strict';
 const $=(s,e=document)=>e.querySelector(s),FOT=[["Kapağın arkasındaki papatyalar", "Linh Pham, Unsplash"], ["Papatyanın ortası", "Jim from Lexington, KY, USA, CC BY-SA 2.0, Wikimedia Commons"], ["Açık ve kapalı papatya", "Grand-Duc, CC BY-SA 3.0 de, Wikimedia Commons"], ["Kapaktaki büyük papatya ve oyundaki yapraklar", "Lorin Both, Unsplash"], ["Oyundaki sarı orta", "Daniele Levis Pelusi, Unsplash"], ["Papatyadaki arı", "Didier Descouens, CC BY-SA 4.0, Wikimedia Commons"], ["Papatya çayı", "Maria Klichik, Unsplash"], ["Papatya tarlası", "Claude Laprise, Unsplash"], ["Enginar", "Magdalena Raczka, Unsplash"], ["Marul", "Gabriel Mihalcea, Unsplash"], ["Ayçiçeği", "Untitled Photo, Unsplash"], ["Karahindiba", "olena ivanova, Unsplash"]],OY=3,NOT='Oyundaki papatya gerçek yaprakların ve gerçek bir papatyanın sarı ortasının fotoğraflarından birleştirildi, yaprak sayısı her seferinde değişiyor. Son sayfadaki bitkiler kendi fotoğraflarından kesildi. Kapaktaki büyük papatya da kendi fotoğrafından kesildi, arkadaki gök biraz koyulaştırıldı. Bazı fotoğrafların üst ve alt kısımları kendi renkleriyle uzatıldı.';
-const OK0='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>',R=(f,s)=>`<img src="papatya/k-${f}.webp" alt="" style="${s}">`,BZ='linear-gradient(#fff0 38%,#ffffffe8 49%,#fff 56%)';
+const OK0='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>',R=(f,s)=>`<img src="papatya/k-${f}.avif" alt="" style="${s}">`,BZ='linear-gradient(#fff0 38%,#ffffffe8 49%,#fff 56%)';
 const S=[
-['kapak','<h1>Papatya</h1><img class="dev" src="papatya/k-tek.webp" alt="Papatya"><div class="alt"><b>Tek çiçek sandığın papatya, yüzlerce küçük çiçekten oluşuyor.</b><button id="kaydir" data-git="1">'+OK0+'Yukarı kaydır</button></div>','x','linear-gradient(#0000 66%,#0b4a26d0 86%)'],
+['kapak','<h1>Papatya</h1><img class="dev" src="papatya/k-tek.avif" alt="Papatya"><div class="alt"><b>Tek çiçek sandığın papatya, yüzlerce küçük çiçekten oluşuyor.</b><button id="kaydir" data-git="1">'+OK0+'Yukarı kaydır</button></div>','x','linear-gradient(#0000 66%,#0b4a26d0 86%)'],
 ['demet','<h2>Çiçek değil, demet</h2><p>Ortadaki sarı noktaların her biri ayrı bir çiçek. Her birinin kendi poleni var, her biri kendi tohumunu verebilir.</p><p>Kenardaki beyaz yapraklar da birer çiçek. Onların işi uzaktan görünüp böcekleri çağırmak.</p>','a b',BZ],
 ['gunes','<h2>Akşam kapanıyor</h2><p>Çimenlerdeki küçük papatya karanlık basınca yapraklarını toplar, sabah yeniden açar.</p><p>İngilizler ona “daisy” der. Bu ad büyük ihtimalle eski dilde “günün gözü” demekti.</p>','a','linear-gradient(#0000 46%,#0a3b1cc8 64%,#0a3b1c 88%)'],
 ['gok','','o','none'],
@@ -22,7 +22,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s);coz(s)}
 }
@@ -32,7 +32,7 @@ $('#kac').onclick=()=>{const k=$('#kunye');k.hidden=false;k.innerHTML=`<h2>Foto�
 $('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}if(parent!==window)parent.postMessage('kart-kapat','*');else if(history.length>1)history.back();else location.href='index.html'};
 const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
 /* geçiş: gerçek papatya yaprakları saat yönünde birer birer açılır, her yaprak yeni sayfanın bir dilimini gösterir */
-const YP=[0,1,2,3,4].map(i=>{const m=new Image;m.src=`papatya/y${i}.webp`;m.decode().catch(()=>{});return m}),OR=new Image;OR.src='papatya/orta.webp';OR.decode().catch(()=>{});
+const YP=[0,1,2,3,4].map(i=>{const m=new Image;m.src=`papatya/y${i}.avif`;m.decode().catch(()=>{});return m}),OR=new Image;OR.src='papatya/orta.avif';OR.decode().catch(()=>{});
 const NY=12,gy=(i,e)=>yum(sin(0,1,(e-i/NY*.52)/.40)),dly=(W,H)=>Math.hypot(W,H)*.76;
 function kes(z,yeni,e,n,W,H){z.style.setProperty('--k',0);if(!yeni||e>.965)return;const D=dly(W,H),x0=W/2,y0=H*.5;let s='';for(let i=0;i<NY;i++){const L=D*gy(i,e);if(L<3)continue;const a=-1.5708+i*6.2832/NY,c=Math.cos(a),q=Math.sin(a),p=(u,v)=>`${(x0+c*u*L-q*v*L).toFixed(1)} ${(y0+q*u*L+c*v*L).toFixed(1)}`;s+=`M${p(0,-.012)}L${p(.70,-.215)}C${p(.88,-.262)} ${p(1,-.13)} ${p(1,0)}C${p(1,.13)} ${p(.88,.262)} ${p(.70,.215)}L${p(0,.012)}Z`}
 z.style.clipPath=s?`path("${s}")`:'inset(100% 0 0 0)'}

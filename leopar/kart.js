@@ -65,7 +65,7 @@ function serit(px,py,n,w,golge,dx,dy,f0=-2,f1=-1){                      // kürk
     d.set([X+ty*h+dx,Y-tx*h+dy,1+k,golge&&i==n?1.04:v,X-ty*h+dx,Y+tx*h+dy,-k,golge&&i==n?1.04:v],i*8)}
   g.uniform1f(UB('s'),golge);g.uniform2f(UB('f'),f0,f1);g.bufferData(g.ARRAY_BUFFER,d,g.DYNAMIC_DRAW);g.drawArrays(g.TRIANGLE_STRIP,0,(n+1)*2)}
 function kuyrukCiz(q){const w=q.en||enk();serit(q.px,q.py,N,w,.46,-10,11);serit(q.px,q.py,N,w,0,0,0)}
-{const m=new Image;m.onload=()=>{KRK=m;try{glKur(m)}catch(e){G=null}if(!G)K.classList.add('kuyruksuz')};m.src='leopar/kuyruk.webp'}
+{const m=new Image;m.onload=()=>{KRK=m;try{glKur(m)}catch(e){G=null}if(!G)K.classList.add('kuyruksuz')};m.src='leopar/kuyruk.avif'}
 
 /* ---------- sayfadan sayfaya: kuyruk süpürür ---------- */
 function yer(h,onceki){const i=AN.indexOf(h);if(i>=0)ku=i;cur=h;$('#geri').disabled=ku===0;komsu();
@@ -158,7 +158,7 @@ const ARA=[{f:'b2',o:2048/1364,k:[[.505,.51,.06]],z:3.3,b:0,s:'Bu yamaçta bir k
  {f:'b3',o:1664/1108,k:[[.392,.53,.075],[.645,.742,.075]],z:2.5,b:0,s:'Burada iki tane var. İkisini de bul.',c:'İkisi de tamam. Ladakh, Himalaya. Boşuna dağların hayaleti demiyorlar.'}];
 SN.s1={i:0,x:0,vx:0,z:1,b:[],
   kur(){this.tur(0)},
-  tur(i){this.i=i;const a=ARA[i];this.b=[];this.bitti=0;const f=$('#ara-f');f.src=`leopar/${a.f}.webp`;this.olc();this.x=0;this.vx=0;this.zoom=null;$('#ara').style.transition='none';this.koy();$('#ara-yaz').textContent=a.s;yaz($('#ara-d'),'Pes ettim');$('#ara-h').style.opacity=0;$('#s1').classList.remove('geziyor');if(!i){new Image().src=`leopar/${ARA[i+1].f}.webp`}},
+  tur(i){this.i=i;const a=ARA[i];this.b=[];this.bitti=0;const f=$('#ara-f');f.src=`leopar/${a.f}.avif`;this.olc();this.x=0;this.vx=0;this.zoom=null;$('#ara').style.transition='none';this.koy();$('#ara-yaz').textContent=a.s;yaz($('#ara-d'),'Pes ettim');$('#ara-h').style.opacity=0;$('#s1').classList.remove('geziyor');if(!i){new Image().src=`leopar/${ARA[i+1].f}.avif`}},
   olc(){const a=ARA[this.i];this.w=H*a.o;$('#ara').style.width=this.w+'px';this.x=kis(this.x,W-this.w,0)},
   koy(){$('#ara').style.transform=this.zoom?`translate(${this.zoom[0]}px,${this.zoom[1]}px) scale(${this.zoom[2]})`:`translate(${this.x.toFixed(1)}px,0)`},
   yakin(q,z){const gx=q[0]*this.w,gy=q[1]*H,x=kis(W/2-gx*z,W-this.w*z,0),y=kis(H*.44-gy*z,H-H*z,0);this.zoom=[x,y,z];$('#ara').style.transition=sakin?'none':'transform 1s cubic-bezier(.3,0,.15,1)';this.koy()},
@@ -212,7 +212,7 @@ SN.s4={p:0,kam:0,h:0,uc:0,rek:0,
   olc(){this.M=H/5.6;const g=$('#golge'),w=1.22*this.M,h=2.66*this.M;g.style.width=w+'px';g.style.height=h+'px';this.gw=w;this.gh=h;this.cizgi();this.koy()},
   y(m){return H*.60-(m-this.kam)*this.M},
   cizgi(){$('#c-in').style.top=-(this.p+8.95)*this.M+'px';$('#c-kl').style.top=-(this.p+11.7)*this.M+'px'},
-  izKoy(m,cik){const k=$('#izler');[[-.13,.42,-6],[.12,.30,8],[-.11,-.28,-9],[.14,-.40,6]].forEach(q=>{const i=new Image,b=.155*this.M*1.25;i.src='leopar/iz.webp';i.alt='';i.style.cssText=`width:${b}px;height:${b}px;left:${W/2+q[0]*this.M-b/2}px;top:${-(m+q[1])*this.M-b/2}px;transform:rotate(${q[2]}deg)`;k.append(i)});while(k.children.length>24)k.firstChild.remove()},
+  izKoy(m,cik){const k=$('#izler');[[-.13,.42,-6],[.12,.30,8],[-.11,-.28,-9],[.14,-.40,6]].forEach(q=>{const i=new Image,b=.155*this.M*1.25;i.src='leopar/iz.avif';i.alt='';i.style.cssText=`width:${b}px;height:${b}px;left:${W/2+q[0]*this.M-b/2}px;top:${-(m+q[1])*this.M-b/2}px;transform:rotate(${q[2]}deg)`;k.append(i)});while(k.children.length>24)k.firstChild.remove()},
   koy(){const M=this.M;$('#yer').style.transform=`translateY(${((this.kam*M)%420).toFixed(1)}px)`;$('#dunya').style.transform=`translateY(${(H*.60+this.kam*M).toFixed(1)}px)`;
     const h=this.h,s=1+h*.10;$('#golge').style.transform=`translate(${(-this.gw*.48+h*30).toFixed(1)}px,${(this.y(this.p)-this.gh*.5+h*20).toFixed(1)}px) scale(${s.toFixed(3)})`;const [a,b]=$$('#golge img'),u=yum(0,.35,h);a.style.opacity=(1-u)*.8;b.style.opacity=u*(.9-.16*h)},
   firlat(d){if(this.uc)return;this.uc={p0:this.p,d,t:0,T:.62+d*.058};this.cizgi();$('#sic-b').style.opacity=0;const m=$('#metre');m.style.opacity=1;this.puf(this.p,.6);$('#sic-yaz').textContent=' '},
@@ -228,7 +228,7 @@ $('#sicrat').onclick=()=>SN.s4.firlat(6+R()*5.7);
 /* kükreyemez — altı çift göz, dokununca yüzü ve sesi */
 const GOZ=[['aslan','Aslan','Kükrer.',.195,'kaplan/aslan.mp3'],['kaplan','Kaplan','Kükrer.',.43,'kaplan/kukre.mp3'],['jaguar','Jaguar','Kükrer, ama kesik kesik: testere gibi.',.263,'leopar/jaguar.mp3'],['kar','Kar leoparı','Büyük kedi ama kükreyemez: ses tellerinde o kalın yastık yok. Dostuna burnundan üfler.',.291,'leopar/pof.mp3'],['vasak','Vaşak','Hırlar, miyavlar, mırlar. Kükreyemez.',.56,'leopar/vasak.mp3'],['kedi','Ev kedisi','Mırlar: saniyede 20–30 titreşim, nefes alırken de verirken de.',.431,'leopar/kedi.mp3']];
 SN.s5={i:-1,
-  kur(){const k=$('#gozler');GOZ.forEach((g,i)=>{const b=document.createElement('button');b.className='goz kaydir';b.innerHTML=`<img src="leopar/g-${g[0]}.webp" alt=""><b>${g[1]}</b><span>${g[2]}</span>`;b.onclick=()=>{if(performance.now()-this.kay<350)return;this.ac(i,1)};k.append(b)});this.olc()},
+  kur(){const k=$('#gozler');GOZ.forEach((g,i)=>{const b=document.createElement('button');b.className='goz kaydir';b.innerHTML=`<img src="leopar/g-${g[0]}.avif" alt=""><b>${g[1]}</b><span>${g[2]}</span>`;b.onclick=()=>{if(performance.now()-this.kay<350)return;this.ac(i,1)};k.append(b)});this.olc()},
   olc(){const b=$('#s5 .bas'),k=$('#gozler');if(!k.children.length)return;this.ust=66+(b.offsetHeight||H*.08)+10;this.dh=H-this.ust;k.style.height=this.dh+'px';this.ih=W*914/1180;this.duz()},
   duz(){const n=6,ara=3*(n-1),t=this.dh-ara,ac=Math.min(this.ih,t-5*46),kp=this.i<0?t/n:(t-ac)/(n-1);$$('.goz').forEach((b,i)=>{const on=i===this.i,h=on?ac:kp;b.style.flexGrow=h;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on);const m=$('img',b),e=GOZ[i][3]*this.ih,y=kis(h/2-e,h-this.ih,0);const z=on?1:1.34,x=on?0:-W*.34*[.12,.15,.35,0,.35,.62][i],yy=on?y:kis(h/2-e*z,h-this.ih*z,0);m.style.transform=`translate(${x.toFixed(1)}px,${yy.toFixed(1)}px) scale(${z})`;const s=$('span',b),a=$('b',b);a.style.transform=on?`translateY(${-(s.offsetHeight+7)}px)`:'';a.style.transition='transform .4s cubic-bezier(.3,.9,.25,1)'})},
   ac(i,ses){this.i=i===this.i&&!ses?-1:i;this.duz();if(ses){const a=cal(GOZ[i][4]),b=$$('.goz')[i],m=$('img',b);this.tit=[b,a,performance.now()]}},
@@ -266,14 +266,14 @@ SN.s7={t:0,o:0,ev:0,
 
 /* iz sür — soy ağacı: karda geçmişe yürü */
 const SOY=[
- {z:'3,5',a:[['kaplan','Kaplan','En yakın akrabası. Benekliyle çizgili birbirine çok yakın.',1.25,'kaplan/kapak.webp','Kar leoparının en yakın akrabası aslan ya da leopar değil, kaplan. Yolları yaklaşık 3,5 milyon yıl önce ayrıldı.']]},
- {z:'5',a:[['aslan','Aslan','Sürüyle yaşayan tek büyük kedi.',1.3,'kaplan/y/aslan.webp','Aslan, leopar ve jaguar birbirine daha yakın. Kar leoparının kolundan yaklaşık 5 milyon yıl önce ayrıldılar.'],['leopar','Leopar','Adı benziyor, kendisi o kadar yakın değil.',1.05,'kaplan/y/leopar.webp','Adları ortak ama leopar, kar leoparından çok aslana yakın. Anadolu parsı da bir leopardır.'],['jaguar','Jaguar','Amerika\'nın en büyük kedisi.',1.15,'kaplan/y/jaguar.webp','Halkalarının içinde siyah noktalar var; kar leoparının halkaları boş ve dağınık.']]},
- {z:'6,5',a:[['bulutlu','Bulutlu leopar','Ağaçta yaşar. O da kükreyemez.',.75,'kaplan/y/bulutlu.webp','Büyük kedilerin en eski kolu. Yolları yaklaşık 6,5 milyon yıl önce ayrıldı.']]},
- {z:'11',a:[['puma','Puma','Kocaman ama ev kedisinin tarafında.',1,'kaplan/y/puma.webp','Boyu kar leoparını geçer, yine de küçük kedilerin kolundan: ev kedisine daha yakındır.'],['cita','Çita','En hızlı koşan kedi.',.95,'kaplan/y/cita.webp','Kar leoparı sıçrar, çita koşar. En yakın akrabası puma.'],['vasak','Vaşak','Karda onun gibi geniş patili.',.9,'kaplan/y/vasak.webp','Fotoğraftaki kızıl vaşak, Kuzey Amerika\'dan. Anadolu dağlarında kuzeni Avrasya vaşağı yaşar.'],['kedi','Ev kedisi','Koltuğundaki kedi bu ayrımda.',.55,'kaplan/y/kedi.webp','Gen araştırmalarına göre kar leoparıyla yolları yaklaşık 11 milyon yıl önce ayrıldı. İkisi de kükreyemez.']]},
- {z:'20',a:[['kilic','Kılıç dişli kedi','Soyu tükendi. Fotoğraftaki iskeleti.',1.35,'kaplan/y/kilic.webp','Bugünkü bütün kedilerden yaklaşık 20 milyon yıl önce ayrılan kol. Son buzul çağının bitiminde tükendi.']]}];
+ {z:'3,5',a:[['kaplan','Kaplan','En yakın akrabası. Benekliyle çizgili birbirine çok yakın.',1.25,'kaplan/kapak.avif','Kar leoparının en yakın akrabası aslan ya da leopar değil, kaplan. Yolları yaklaşık 3,5 milyon yıl önce ayrıldı.']]},
+ {z:'5',a:[['aslan','Aslan','Sürüyle yaşayan tek büyük kedi.',1.3,'kaplan/y/aslan.avif','Aslan, leopar ve jaguar birbirine daha yakın. Kar leoparının kolundan yaklaşık 5 milyon yıl önce ayrıldılar.'],['leopar','Leopar','Adı benziyor, kendisi o kadar yakın değil.',1.05,'kaplan/y/leopar.avif','Adları ortak ama leopar, kar leoparından çok aslana yakın. Anadolu parsı da bir leopardır.'],['jaguar','Jaguar','Amerika\'nın en büyük kedisi.',1.15,'kaplan/y/jaguar.avif','Halkalarının içinde siyah noktalar var; kar leoparının halkaları boş ve dağınık.']]},
+ {z:'6,5',a:[['bulutlu','Bulutlu leopar','Ağaçta yaşar. O da kükreyemez.',.75,'kaplan/y/bulutlu.avif','Büyük kedilerin en eski kolu. Yolları yaklaşık 6,5 milyon yıl önce ayrıldı.']]},
+ {z:'11',a:[['puma','Puma','Kocaman ama ev kedisinin tarafında.',1,'kaplan/y/puma.avif','Boyu kar leoparını geçer, yine de küçük kedilerin kolundan: ev kedisine daha yakındır.'],['cita','Çita','En hızlı koşan kedi.',.95,'kaplan/y/cita.avif','Kar leoparı sıçrar, çita koşar. En yakın akrabası puma.'],['vasak','Vaşak','Karda onun gibi geniş patili.',.9,'kaplan/y/vasak.avif','Fotoğraftaki kızıl vaşak, Kuzey Amerika\'dan. Anadolu dağlarında kuzeni Avrasya vaşağı yaşar.'],['kedi','Ev kedisi','Koltuğundaki kedi bu ayrımda.',.55,'kaplan/y/kedi.avif','Gen araştırmalarına göre kar leoparıyla yolları yaklaşık 11 milyon yıl önce ayrıldı. İkisi de kükreyemez.']]},
+ {z:'20',a:[['kilic','Kılıç dişli kedi','Soyu tükendi. Fotoğraftaki iskeleti.',1.35,'kaplan/y/kilic.avif','Bugünkü bütün kedilerden yaklaşık 20 milyon yıl önce ayrılan kol. Son buzul çağının bitiminde tükendi.']]}];
 const ORAN={kaplan:509/560,aslan:604/560,leopar:452/560,jaguar:546/560,bulutlu:427/560,puma:417/560,cita:388/560,vasak:812/560,kedi:709/560,kilic:488/560};
 SN.s8={
-  kur(){SOY.forEach(g=>g.a.forEach(a=>{new Image().src=`leopar/a-${a[0]}.webp`}))},
+  kur(){SOY.forEach(g=>g.a.forEach(a=>{new Image().src=`leopar/a-${a[0]}.avif`}))},
   goster(){if(this.w!==W||this.yy!==H)this.diz();$('#iz-kay').scrollTop=0;this.bakt()},
   diz(){const ic=$('#iz-ic');$$('.kol,.zaman,.izi,.sonu',ic).forEach(e=>e.remove());const o=W/393,fw=Math.min(W*.50,250),K_=[],iz=[];$('#soy-yaz').style.top=66+Math.min(W*.17,H*.09)*1.25+8+'px';
     let y=66+Math.min(W*.17,H*.09)*1.2+118*o;K_.push([W*.80,y-150*o],[W*.70,y]);y+=70*o;let sag=0;   // sag: fotoğraf sağda mı
@@ -281,7 +281,7 @@ SN.s8={
     SOY.forEach((g,gi)=>{const zy=y;
       const z=document.createElement('p');z.className='zaman';z.innerHTML=`${g.z}<small>milyon yıl önce</small>`;ic.append(z);
       g.a.forEach((a,ai)=>{const w=a[0]=='vasak'||a[0]=='kedi'?fw*.86:fw,h=w*ORAN[a[0]],b=document.createElement('button');b.className='kol';const x=sag?W-w-18:18;b.style.cssText=`left:${x}px;top:${y}px;width:${w}px`;
-        b.innerHTML=`<img data-s="leopar/a-${a[0]}.webp" width="560" height="${Math.round(ORAN[a[0]]*560)}" alt=""><b>${a[1]}</b><small>${gi==4?'<svg class="kum" viewBox="0 0 10 13" aria-hidden="true"><path fill="#16202f" d="M0 0h10v2L6 6.500l4 4.500v2H0v-2l4-4.500L0 2Z"/></svg>':''}${a[2]}</small>`;b.onclick=()=>this.ak(a,b);ic.append(b);
+        b.innerHTML=`<img data-s="leopar/a-${a[0]}.avif" width="560" height="${Math.round(ORAN[a[0]]*560)}" alt=""><b>${a[1]}</b><small>${gi==4?'<svg class="kum" viewBox="0 0 10 13" aria-hidden="true"><path fill="#16202f" d="M0 0h10v2L6 6.500l4 4.500v2H0v-2l4-4.500L0 2Z"/></svg>':''}${a[2]}</small>`;b.onclick=()=>this.ak(a,b);ic.append(b);
         const tx=sag?W*.22:W*.78,alt=y+h+84*o;if(ai==0){z.style.top=y+h*.18+'px';z.style[sag?'left':'right']='18px';if(!sag)z.style.textAlign='right';this.zx=[];K_.push([tx,y+h*.18+112*o])}else K_.push([tx,y+h*.3]);K_.push([lerp(tx,W/2,.35),alt+20*o]);
         kol.push([sag?x+w*.35:x+w*.65,alt-2*o,lerp(tx,W/2,.35),alt+64*o,a[3]]);y=alt+96*o;sag^=1});y+=26*o});
     K_.push([W*.62,y],[W*.70,y+130*o]);{const e=document.createElement('p');e.className='y sonu';e.textContent='İzler daha da geriye gidiyor.';e.style.top=y+'px';ic.append(e)}ic.style.height=y+210*o+'px';
@@ -291,7 +291,7 @@ SN.s8={
     bas_(K_,33*o,36*o);kol.forEach(k=>bas_([[k[0],k[1]],[lerp(k[0],k[2],.55),lerp(k[1],k[3],.45)],[k[2],k[3]]],27*o*Math.max(.8,k[4]),36*o*k[4]));
     iz.sort((a,b)=>a[1]-b[1]);const zam=$$('.zaman',ic).map(z=>[z.offsetLeft-6,z.offsetTop-4,z.offsetWidth+12,z.offsetHeight+8]);this.iz=[];const F=document.createDocumentFragment();
     for(const e of $$('.kol,#soy-yaz,.sonu',ic))zam.push([e.offsetLeft-12,e.offsetTop-12,e.offsetWidth+24,e.offsetHeight+24]);
-    for(const q of iz){if(zam.some(r=>q[0]>r[0]-q[3]*.3&&q[0]<r[0]+r[2]+q[3]*.3&&q[1]>r[1]-q[3]*.3&&q[1]<r[1]+r[3]+q[3]*.3))continue;const i=new Image;i.src='leopar/iz.webp';i.alt='';i.className='izi';i.style.cssText=`left:${(q[0]-q[3]/2).toFixed(1)}px;top:${(q[1]-q[3]/2).toFixed(1)}px;width:${q[3].toFixed(1)}px;height:${q[3].toFixed(1)}px;--t:rotate(${(q[2]*180/PI).toFixed(0)}deg)`;F.append(i);this.iz.push([q[1],i,0])}ic.prepend(F);
+    for(const q of iz){if(zam.some(r=>q[0]>r[0]-q[3]*.3&&q[0]<r[0]+r[2]+q[3]*.3&&q[1]>r[1]-q[3]*.3&&q[1]<r[1]+r[3]+q[3]*.3))continue;const i=new Image;i.src='leopar/iz.avif';i.alt='';i.className='izi';i.style.cssText=`left:${(q[0]-q[3]/2).toFixed(1)}px;top:${(q[1]-q[3]/2).toFixed(1)}px;width:${q[3].toFixed(1)}px;height:${q[3].toFixed(1)}px;--t:rotate(${(q[2]*180/PI).toFixed(0)}deg)`;F.append(i);this.iz.push([q[1],i,0])}ic.prepend(F);
     this.resim();this.w=W;this.yy=H;this.bakt()},
   resim(){$$('.kol img',$('#iz-ic')).forEach(m=>{if(!m.src)m.src=m.dataset.s})},
   bakt(){const t=$('#iz-kay').scrollTop,a=t+H*.93;for(const q of this.iz||[]){const v=q[0]<a?1:0;if(v!==q[2]){q[2]=v;q[1].classList.toggle('bas',!!v)}}},
@@ -304,7 +304,7 @@ $('#iz-kay').addEventListener('scroll',()=>SN.s8.bakt(),{passive:true});$('#ak-d
 /* karıştırma — gözler hep aynı yerde, kuyruk geçince yüz değişir */
 const YUZ=[['kar','Kar leoparı','Gözü soluk yeşil. Tüyü uzun, halkaları iri ve dağınık.'],['leopar','Leopar','Kürkü kısa ve altın rengi, benekleri sık. Anadolu parsı da leopardır.'],['bulutlu','Bulutlu leopar','Lekeleri buluta benzer. Çok daha küçüktür, vaktinin çoğu ağaçta geçer.'],['manul','Manul','Aynı dağların küçük kedisi. Ev kedisi boyunda, ama kat kat tüylü.']];
 SN.s9={i:0,
-  kur(){const y=$('#yuzler'),s=$('#yuz-s');YUZ.forEach((a,i)=>{const m=new Image;m.src=`leopar/yz-${a[0]}.webp`;m.alt=a[1];if(!i)m.className='on';y.append(m);const b=document.createElement('button');b.textContent=a[1];b.onclick=()=>this.sec(i);s.append(b)});this.yazi(0)},
+  kur(){const y=$('#yuzler'),s=$('#yuz-s');YUZ.forEach((a,i)=>{const m=new Image;m.src=`leopar/yz-${a[0]}.avif`;m.alt=a[1];if(!i)m.className='on';y.append(m);const b=document.createElement('button');b.textContent=a[1];b.onclick=()=>this.sec(i);s.append(b)});this.yazi(0)},
   yazi(i){$('#yuz-ad').textContent=YUZ[i][1];$('#yuz-yaz').textContent=YUZ[i][2];$$('#yuz-s button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i))},
   sec(i){if(i===this.i||mesgul||SUP)return;const M=$$('#yuzler img'),e=M[this.i],y=M[i],yon=i>this.i?1:-1;this.i=i;this.yazi(i);
     if(sakin||!G){e.className='';y.className='on soluk';return}
@@ -314,7 +314,7 @@ SN.s9={i:0,
 /* fotokapan — soru karanlıkta, cevap flaşla */
 const SORU=[['İNSANA SALDIRIR MI?','f1','Neredeyse hiç. Doğrulanmış saldırılar bir elin parmaklarından az, öldürdüğü bilinen kimse yok. Ocak 2026\'da fotoğraf için üç metreye sokulan bir kayakçı yaralandı.'],['NE YER?','f3','Mavi koyun, dağ keçisi, dağ sıçanı. 35 kiloluk bir dişinin, kendinden üç kat ağır bir yaban koyununu devirdiği görüldü.'],['TÜRKİYE\'DE VAR MI?','f2','Yok. Anadolu parsı başka bir tür: leopar. Kasım 2024\'e kadar on ayrı Anadolu parsı fotokapana yakalandı.'],['NE KADAR YÜKSEKTE?','f4','Çoğu 3.000–4.500 metrede yaşar. Bilinen rekoru 5.848 metre: Ağrı Dağı\'nın tepesinden 700 metre yukarısı.'],['BAŞKA ADI VAR MI?','f5','Kırgızca ilbirs, Kazakça barıs, Moğolca irves. Kırgızistan 2023\'te onu ulusal sembolü yaptı.']];
 SN.s10={i:0,a:0,
-  kur(){const k=$('#kareler');SORU.forEach(s=>{const m=new Image;m.dataset.k=s[1];m.src=`leopar/${s[1]}.webp`;m.alt='';k.append(m)});this.olc();this.sor(0)},
+  kur(){const k=$('#kareler');SORU.forEach(s=>{const m=new Image;m.dataset.k=s[1];m.src=`leopar/${s[1]}.avif`;m.alt='';k.append(m)});this.olc();this.sor(0)},
   olc(){const h=Math.min(W*1330/1180,H*.62);$('#kapan').style.height=h+'px';this.kh=h;$('#cevap').style.top=66+Math.min(W*.13,H*.07)*2.05+6+'px'},
   sor(i){this.i=i;this.a=0;const b=$('#soru'),t=SORU[i][0].split(' '),y=Math.ceil(t.length/2),s=t.length>2||SORU[i][0].length>10?[t.slice(0,y).join(' '),t.slice(y).join(' ')]:[SORU[i][0]];b.replaceChildren(...s.map(x=>{const e=document.createElement('span');e.textContent=x;return e}));sig(b);if(cur===AN[10]){sondur($('#s10'));kabart($('#s10'))}
     $('#cevap').style.opacity=0;$('#cevap').textContent='';$$('#kareler img').forEach((m,n)=>{m.getAnimations().forEach(a=>a.cancel());m.style.opacity=n===i?.13:0;m.style.filter=''});yaz($('#flas-d'),'Flaşı patlat')},

@@ -47,7 +47,7 @@ void main(){vec4 d=texture(b,u);if(d.a<.01)discard;float L=d.r,ust=1.-u.y;
 const KF=OR+`in vec2 v;out vec4 o;void main(){vec2 q=vec2(v.x-.5,v.y*as);float s=kar(q+1.7,5.,.9,.05)*.55+kar(q+5.,11.,.75,.05)*.5;s*=1.-.8*smoothstep(.5,.75,v.y);o=vec4(vec3(.72,.90,.82)*s,s*.6);}`;
 const N=88;
 class S{constructor(c){this.c=c;const g=this.g=GL.ac(c,{alpha:false,preserveDrawingBuffer:true,antialias:true});if(!g)return;this.hazir=false}
- async yukle(yol){const g=this.g,[z,b]=await Promise.all([GL.yuk(yol+'taban.webp'),GL.yuk(yol+'balik.webp')]);
+ async yukle(yol){const g=this.g,[z,b]=await Promise.all([GL.yuk(yol+'taban.avif'),GL.yuk(yol+'balik.avif')]);
   this.cep=z.naturalHeight/z.naturalWidth;this.tz=GL.doku(g,z,{});this.tb=GL.doku(g,b,{mip:true});
   const y=document.createElement('canvas');y.width=2000;y.height=300;const x=y.getContext('2d');x.font='900 268px Wittgenstein,Georgia,serif';x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#fff';
   const oh=x.measureText('0'),bo=oh.actualBoundingBoxAscent;this.ro=bo;for(let i=0;i<10;i++){const w=x.measureText(''+i).width,k=Math.min(1,196/w);x.save();x.translate(100+i*200,150+bo/2);x.scale(k,1);x.fillText(''+i,0,0);x.restore()}

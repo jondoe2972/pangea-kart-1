@@ -11,7 +11,7 @@ const S=[
 ['soru','<h2>Merak edilenler</h2><dl><div><dt>Şimdi nerede?</dt><dd>Aralık 2023’te en uzak noktasına vardı, Neptün’ün de ötesine. Oradan döndü, şimdi bize doğru geliyor.</dd></div><div><dt>2061’de iyi görünecek mi?</dt><dd>1986’dakinden çok daha parlak olması bekleniyor. O yıl Güneş’in öbür yanında kalmıştı.</dd></div><div><dt>Mark Twain’le ilgisi ne?</dt><dd>Yazar, 1835’te Halley göründüğü günlerde doğdu. “Onunla geldim, onunla gitmeyi umuyorum” dedi. 1910’da, Halley Güneş’e en yakın olduktan bir gün sonra öldü.</dd></div><div><dt>Sonsuza dek döner mi?</dt><dd>Hayır. Her geçişte biraz eriyor. Ama daha binlerce yılı var.</dd></div></dl>','u','linear-gradient(#070b18de,#070b18bd 66%,#070b1850)'],
 ['son','<h2>28 Temmuz 2061</h2><p>Takvimine şimdiden yaz. Halley’i iki kez gören çok az insan var. Belki biri de sen olursun ya da yanındaki çocuk.</p><div class="ikili"><button data-git="2">Yaşını bul</button><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a','linear-gradient(#0000 42%,#070b18f7 66%)']];
 /* geçiş: kuyruklu yıldız yukarıdan iner, kuyruğunun içinden yeni sayfa açılır */
-const kyz=new Image;kyz.src=document.currentScript.src.replace(/kart\.js.*/,'yildiz.webp');
+const kyz=new Image;kyz.src=document.currentScript.src.replace(/kart\.js.*/,'yildiz.avif');
 const hb=(e,W,H)=>[W*(.5+.10*Math.sin(e*3.1)),-H*.04+H*1.62*Math.pow(e,1.12),W*(.022+.036*e)];
 function par(e,W,H){const[x,y,a]=hb(e,W,H);let l=[],r=[];for(let i=0;i<=22;i++){const s=Math.pow(i/22,2)*(y+20),d=a*Math.sqrt(s);l.push(`${(x-d).toFixed(1)} ${(y-s).toFixed(1)}`);r.unshift(`${(x+d).toFixed(1)} ${(y-s).toFixed(1)}`)}return'M'+r.join('L')+'L'+l.join('L')+'Z'}
 function kes(z,yeni,e,n,W,H){if(yeni){z.style.zIndex=40;z.style.clipPath=e>.99?'none':`path("${par(e,W,H)}")`;z.style.setProperty('--k',0)}else z.style.setProperty('--k',Math.min(.55,e*1.2))}
@@ -25,7 +25,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }

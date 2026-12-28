@@ -62,7 +62,7 @@ void main(){float y=v.y;float yy=y<620.?y:430.+abs(mod(y-620.,380.)-190.);float 
  o=vec4(ton(c*is.w*.9)*al,al);}`;
 const S=`in vec2 v;out vec4 o;${ORT}${KAR}
 void main(){vec2 p=v*ek;float d=length(p-is.xy);float n=.86+.28*gu(p/26.+zm*.3);vec3 c=LR*(exp(-d/15.)*.55+exp(-d/52.)*.085*n+exp(-d/170.)*.020*n)*is.w;c+=kar(p,2,5);o=vec4(pow(1.-exp(-c),vec3(.62)),0.);}`;
-let g,P={},D={},va,vb,W=0,H=0,or=1;const res=u=>new Promise((o,x)=>{const i=new Image;i.onload=()=>o(i);i.onerror=x;i.src='fener/'+u+'.webp'});
+let g,P={},D={},va,vb,W=0,H=0,or=1;const res=u=>new Promise((o,x)=>{const i=new Image;i.onload=()=>o(i);i.onerror=x;i.src='fener/'+u+'.avif'});
 const T={async kur(c){g=GL.ac(c,{alpha:false});if(!g)return 0;P={z:GL.prog(g,TAM,Z),y:GL.prog(g,DORT,Y),a:GL.prog(g,DORT,A),o:GL.prog(g,OV,O),s:GL.prog(g,TAM,S)};
   const I=await Promise.all(['yuza','yuzn','balik','gumus','olta'].map(res));['ya','yn','a1','a2','ol'].forEach((k,i)=>D[k]=GL.doku(g,I[i]));va=g.createVertexArray();T.vo=g.createVertexArray();vb=g.createBuffer();g.bindVertexArray(T.vo);g.bindBuffer(g.ARRAY_BUFFER,vb);const l=g.getAttribLocation(P.o.p,'k');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,4,g.FLOAT,false,0,0);g.bindVertexArray(null);return !g.isContextLost()},
  boyut(w,h,o){W=w;H=h;or=o||Math.min(devicePixelRatio||1,1.6);const c=g.canvas,X=Math.round(w*or),Y=Math.round(h*or);if(c.width!==X||c.height!==Y){c.width=X;c.height=Y}},

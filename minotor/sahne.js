@@ -54,7 +54,7 @@ class Sahne{
     const h=atob(BOGA.v),A=new Uint8Array(h.length);for(let i=0;i<h.length;i++)A[i]=h.charCodeAt(i);const n=BOGA.n;let k=n*9;k+=k%2;this.va=g.createVertexArray();g.bindVertexArray(this.va);const bf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,bf);g.bufferData(g.ARRAY_BUFFER,A,g.STATIC_DRAW);
     g.enableVertexAttribArray(0);g.vertexAttribPointer(0,3,g.SHORT,true,0,0);g.enableVertexAttribArray(1);g.vertexAttribPointer(1,3,g.BYTE,true,0,n*6);g.enableVertexAttribArray(2);g.vertexAttribPointer(2,2,g.UNSIGNED_SHORT,true,0,k);
     const ib=g.createBuffer();g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,ib);g.bufferData(g.ELEMENT_ARRAY_BUFFER,A.slice(k+n*4),g.STATIC_DRAW);this.bos=g.createVertexArray();this.D={}}
-  async yukle(...ad){if(!this.iyi)return;await Promise.all(ad.map(async a=>{if(this.D[a])return;try{const i=await GL.yuk('minotor/'+a+'.webp');this.D[a]=GL.doku(this.g,i,{tekrar:!a.startsWith('boga'),mip:1})}catch(e){console.warn(e.message)}}))}
+  async yukle(...ad){if(!this.iyi)return;await Promise.all(ad.map(async a=>{if(this.D[a])return;try{const i=await GL.yuk('minotor/'+a+'.avif');this.D[a]=GL.doku(this.g,i,{tekrar:!a.startsWith('boga'),mip:1})}catch(e){console.warn(e.message)}}))}
   boyut(w,h,d){if(!this.iyi)return;this.w=w;this.h=h;const W=Math.round(w*d),H=Math.round(h*d);if(this.c.width!==W||this.c.height!==H){this.c.width=W;this.c.height=H}}
   bagla(p,L){const g=this.g;L.forEach(([u,t],i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t||null);g.uniform1i(p.u[u],i)})}
   temiz(){const g=this.g;g.viewport(0,0,this.c.width,this.c.height);g.clearColor(0,0,0,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)}

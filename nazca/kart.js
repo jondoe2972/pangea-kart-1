@@ -17,7 +17,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x));let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n);
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`nazca/${l.f}.webp`;const ac=i===n||i===n+1&&e>.001,g=ac&&e>.001;l.z.style.visibility=ac?'visible':'hidden';l.z.classList.toggle('uzak',g&&i===n);if(!ac)return;
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`nazca/${l.f}.avif`;const ac=i===n||i===n+1&&e>.001,g=ac&&e>.001;l.z.style.visibility=ac?'visible':'hidden';l.z.classList.toggle('uzak',g&&i===n);if(!ac)return;
     // her geçişte yükselirsin: bu sayfa aşağıda küçülür, sıradaki çevresinde açılır
     if(!g){l.z.style.transform='none';l.z.style.opacity=1}
     else if(i===n){const k=Math.pow(.07,e);l.z.style.transform=`scale(${k})`;l.z.style.opacity=sin(0,1,(1-e)*3.2)}
@@ -30,7 +30,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-git]');if(
 $('#kac').onclick=()=>{const k=$('#kunye');k.hidden=false;k.innerHTML='<h2>Fotoğraflar</h2><p>Kaynağı yazmayanlar Unsplash’ten. Çizim sahnesinde senin çizgin, havadan çekilmiş gerçek fotoğrafın üstüne yerleştirilir.</p><ul></ul>';FOT.forEach(f=>{const l=document.createElement('li');l.textContent=f[0]+': '+f[1];$('ul',k).append(l)})};
 $('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}if(parent!==window)parent.postMessage('kart-kapat','*');else if(history.length>1)history.back();else location.href='index.html'};
 /* ---- taşları süpürüp çiz, sonra havalan: çizgin gerçek çölün üstünde, gerçek kuşun yanında ---- */
-const O=L[OY].m,ox=O.getContext('2d'),im=a=>{const i=new Image;i.src=`nazca/${a}.webp`;return i},KOYU=im('koyu'),KUM=im('kum'),HAVA=im('hava');
+const O=L[OY].m,ox=O.getContext('2d'),im=a=>{const i=new Image;i.src=`nazca/${a}.avif`;return i},KOYU=im('koyu'),KUM=im('kum'),HAVA=im('hava');
 const U=KB.u={mod:'bekle',c:[],t:0,boy:0,kes:0};let W=0,H=0,gd=1,tas,tx,parca=[],toz=[],hazirTas=false;
 const KU={x:52,y:150,w:330}; // çizimin havadan fotoğraftaki yeri (fotoğraf 886×1920)
 function olc(){gd=Math.min(2,devicePixelRatio||1);W=yol.clientWidth;H=yol.clientHeight;O.width=W*gd;O.height=H*gd;tas=document.createElement('canvas');tas.width=W*gd;tas.height=H*gd;tx=tas.getContext('2d');hazirTas=false;if(U.c.length&&U.mod==='ciz')temizle()}

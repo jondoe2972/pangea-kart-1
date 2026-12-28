@@ -10,7 +10,7 @@ class Kandil{
   constructor(c){this.c=c;this.cam=1.5;this.l=[1.5,.5];this.ka=0;this.zoom=1;this.r=.17;this.kum=[0,0,0]}
   async kur(){if(this.sz)return this.sz;return this.sz=this._kur()}
   async _kur(){const g=this.g=GL.ac(this.c,{alpha:false,preserveDrawingBuffer:true});if(!g){this.yok=1;return}
-    try{const[a,b]=await Promise.all([GL.yuk('lascaux/duvar.webp'),GL.yuk('lascaux/kab.webp')]);this.im=[a,b]}catch(e){this.yok=1;return}
+    try{const[a,b]=await Promise.all([GL.yuk('lascaux/duvar.avif'),GL.yuk('lascaux/kab.avif')]);this.im=[a,b]}catch(e){this.yok=1;return}
     this.yap();this.c.addEventListener('webglcontextlost',e=>{e.preventDefault();this.iyi=0});this.c.addEventListener('webglcontextrestored',()=>this.yap())}
   yap(){const g=this.g;let d=this.im[0];const mx=g.getParameter(g.MAX_TEXTURE_SIZE);if(d.naturalWidth>mx){const c=document.createElement('canvas');c.width=4096;c.height=Math.round(4096/AS);c.getContext('2d').drawImage(d,0,0,c.width,c.height);d=c}
     this.D=GL.doku(g,d,{mip:1});this.B=GL.doku(g,this.im[1]);this.va=g.createVertexArray();

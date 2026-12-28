@@ -11,7 +11,7 @@ const S=[
 ['ay','<div class="tut"><i></i><h2>Ay’ı karartan adam</h2><p>1503’te gemileri çürüdü. Jamaika’da bir yıl mahsur kaldı.</p><p>Yerliler bir süre sonra yiyecek vermeyi kesti.</p><p>Kolomb’un elindeki takvimde bir Ay tutulması yazıyordu.</p><p>Halkı topladı, yiyecek gelmezse o gece Ay’ın kararacağını söyledi.</p><p>29 Şubat 1504 gecesi Ay gerçekten kızardı. Anlatılana göre korkan insanlar yiyecek taşımaya başladı.</p><p>Bu hikâyeyi Kolomb’un kendi tarafından biliyoruz. Jamaika halkının ne düşündüğünü yazan olmadı.</p></div>','x','none'],
 ['mezar','<h2>Öldükten sonra da yolculuğu bitmedi</h2><p>1506’da İspanya’da öldü. Kemikleri önce Sevilla’ya, sonra Santo Domingo’ya, Havana’ya ve yeniden Sevilla’ya taşındı.</p><p>2024’te açıklanan DNA sonucuna göre Sevilla’daki kemikler onun. Santo Domingo da bir bölümünün kendisinde olduğunu söylüyor.</p><p>12 Ekim kimi yerde Kolomb’un günü, kimi yerde yerli halkların günü olarak anılıyor.</p><div class="ikili"><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a','none']];
 /* geçiş: yeni sayfa ufuktan doğan bir küre gibi yükselir, küçük bir gemi ufuk çizgisinde gider */
-const GM=new Image;GM.src='kolomb/gemi.webp';
+const GM=new Image;GM.src='kolomb/gemi.avif';
 const kr=(e,W,H)=>{const y=H*1.02-(H*1.02+34)*e,R=W*.62+H*2.3*Math.pow(e,2.2);return[y,R]};
 function kes(z,yeni,e,n,W,H){if(!yeni){z.style.setProperty('--k',.45*e);return}const[y,R]=kr(e,W,H);z.style.clipPath=`circle(${R.toFixed(1)}px at ${W/2}px ${(y+R).toFixed(1)}px)`;z.style.setProperty('--k',0)}
 function ust(c,e,n,W,H){const[y,R]=kr(e,W,H),cx=W/2,cy=y+R,s=1-ara(.72,1,e);c.save();c.beginPath();c.arc(cx,cy,R,0,7);c.clip();
@@ -30,7 +30,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }

@@ -11,7 +11,7 @@ const S=[
 ['adi','<h2>Adını savaşçı kadınlardan aldı</h2><p>İspanyol Francisco de Orellana 1542’de nehri baştan sona inen ilk Avrupalı oldu. Yolda onlara kadın savaşçıların saldırdığı yazıldı. Eski Yunan masallarındaki savaşçı kadınların adı Amazon’du.</p><p>Yolculuğu yazan arkadaşı kıyıda kalabalık şehirler de anlattı. Yüzyıllarca abartı sanıldı. Bugün ormanın altından eski yollar ve şehir izleri çıkıyor.</p>','a','none'],
 ['bugun','<h2>Nehir rekor kadar alçaldı</h2><p>2023’te ve 2024’te çok az yağmur yağdı. Manaus limanında su, 120 yıllık kayıtların en düşüğüne indi.</p><p>Fotoğraftaki Tefé’de göl suyu 39 dereceye ısındı, bir haftada 150’den fazla yunus öldü.</p><p>Sular çekilince kayalara kazınmış insan yüzleri ortaya çıktı. Bin ila iki bin yıllık oldukları sanılıyor.</p><div class="ikili"><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a','none']];
 /* geçiş: siyah ve kahverengi iki su yan yana akıp ekranı geçer, ardında yeni sayfa kalır */
-const SU=new Image;SU.src='amazon/sular.webp';
+const SU=new Image;SU.src='amazon/sular.avif';
 const HB=2100/780,yer=(e,W,H)=>{const h=Math.max(W*HB,H*1.25);return[H*1.04-(H*1.08+h)*e,h]},ark=(x,h)=>{const g=x*780,a=1/(1+Math.exp(-(g-390)/38));return h*(2100-150+50*Math.sin(x*4.4+2)+20*Math.sin(x*12)-70*a)/2100};
 function kes(z,yeni,e,n,W,H){if(!yeni){z.style.setProperty('--k',.25*Math.min(1,e*3));return}const[y,h]=yer(e,W,H),o=[];for(let i=0;i<=24;i++)o.push(`${(W*i/24).toFixed(1)}px ${(y+ark(i/24,h)).toFixed(1)}px`);z.style.clipPath=`polygon(${o.join(',')},${W}px ${H+4}px,0 ${H+4}px)`;z.style.setProperty('--k',0)}
 function ust(c,e,n,W,H){if(!SU.naturalWidth)return;const[y,h]=yer(e,W,H);c.drawImage(SU,-1,y,W+2,h);c.save();c.globalCompositeOperation='source-atop';for(let i=0;i<26;i++){const sag=i%2,x=W*(sag?.62+rast(i)*.34:.03+rast(i)*.32),hz=sag?1.5:.7,yy=y+((rast(i+40)*h-e*h*.35*hz)%h+h)%h,w=W*(.05+rast(i+9)*.10);c.strokeStyle=sag?'#fff0d050':'#c9a98438';c.lineWidth=1.4;c.beginPath();c.moveTo(x,yy);c.quadraticCurveTo(x+w/2,yy-6-Math.sin(e*14+i)*5,x+w,yy+Math.sin(e*12+i*2)*4);c.stroke()}c.restore()}
@@ -24,7 +24,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }

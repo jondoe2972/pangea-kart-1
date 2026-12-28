@@ -2,7 +2,7 @@
 h1,h2,h3{font-family:"Bakbak One",Sen,sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.012em}
 h2{font-size:min(10.400vw,6.200vh,66px);text-wrap:balance}@media(min-aspect-ratio:3/4){h2{font-size:min(6.200vh,60px)}}
 #kapat svg,#menu svg,#geri svg,#ileri svg{stroke-width:2.6;stroke-linecap:square;stroke-linejoin:miter}#kapat,#menu,#geri,#ileri{filter:drop-shadow(0 1px 4px #000b)}
-canvas.gk{position:absolute;inset:0;width:100%;height:100%;-webkit-touch-callout:none;background:url(kapak.webp) 50% 62%/cover}
+canvas.gk{position:absolute;inset:0;width:100%;height:100%;-webkit-touch-callout:none;background:url(kapak.avif) 50% 62%/cover}
 #kapak h1{position:absolute;z-index:2;left:20px;right:20px;top:max(56px,7.500vh);font-size:min(22.500vw,13vh,150px);line-height:.86;letter-spacing:-.025em;color:#e6ff3d;text-shadow:0 3px 30px #06201ecc,0 0 3px #06201e66;pointer-events:none}
 #kapak::after{content:"";position:absolute;inset:auto 0 0;height:210px;background:linear-gradient(#08201c00,#08201ce6 62%);pointer-events:none}#kapak p{position:absolute;z-index:2;left:22px;right:76px;bottom:26px;font-size:19px;line-height:1.34;pointer-events:none;text-wrap:pretty}
 /* pano: teras basamakları */

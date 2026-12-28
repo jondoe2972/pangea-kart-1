@@ -1,10 +1,10 @@
 'use strict';
 /* Sümela Manastırı */
-const Y=(id,ad,f,alt,u,a,et='',ic='')=>[id,ad,{ek:'bel',html:`<img class="f" data-src="sumela/${f}.webp" alt="${alt}">${ic}<div class="yz"><div class="u">${u}</div><div class="a">${a}</div></div>${et?`<small class="et">${et}</small>`:''}`}];
+const Y=(id,ad,f,alt,u,a,et='',ic='')=>[id,ad,{ek:'bel',html:`<img class="f" data-src="sumela/${f}.avif" alt="${alt}">${ic}<div class="yz"><div class="u">${u}</div><div class="a">${a}</div></div>${et?`<small class="et">${et}</small>`:''}`}];
 const B=t=>`<b class="by">${t}</b>`;
 Kur('sumela','M12 3l5 6h-3l4 5h-3l4 5H5l4-5H6l4-5H7zM12 19v3',[
-['kapak','Sümela Manastırı',{ek:'bel',html:`<img class="f" src="sumela/kapak.webp" alt="Dimdik bir kayalığın ortasında duran, çatısız, çok katlı taş yapı"><div class="yz"><div class="u"><h1><span>Sümela</span><span>Manastırı</span></h1></div><div class="a"><p>Bu beş katlı taş yapı, dimdik bir kayalığın ortasında durur. Vadinin yaklaşık 300 metre üstündedir.</p></div></div><small class="et">Onarımdan önceki hâli</small>`}],
-['tirman','Duvara tırman',{ek:'bel',html:`<img id="yedek" class="f" data-src="sumela/b.webp" alt="Ormanın üstünde yükselen kayalık ve ona yaslanan yapı" hidden><canvas id="sahne" data-tut="yan" role="slider" tabindex="0" aria-label="Tırmanış yüksekliği" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0"></canvas><div id="golge"></div>
+['kapak','Sümela Manastırı',{ek:'bel',html:`<img class="f" src="sumela/kapak.avif" alt="Dimdik bir kayalığın ortasında duran, çatısız, çok katlı taş yapı"><div class="yz"><div class="u"><h1><span>Sümela</span><span>Manastırı</span></h1></div><div class="a"><p>Bu beş katlı taş yapı, dimdik bir kayalığın ortasında durur. Vadinin yaklaşık 300 metre üstündedir.</p></div></div><small class="et">Onarımdan önceki hâli</small>`}],
+['tirman','Duvara tırman',{ek:'bel',html:`<img id="yedek" class="f" data-src="sumela/b.avif" alt="Ormanın üstünde yükselen kayalık ve ona yaslanan yapı" hidden><canvas id="sahne" data-tut="yan" role="slider" tabindex="0" aria-label="Tırmanış yüksekliği" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0"></canvas><div id="golge"></div>
 <div id="ilk"><h2>Duvara tırman</h2><p>Sümela’ya vadideki dereden çık. Parmağını yana çektikçe yükselirsin.</p></div>
 <div id="cek" aria-hidden="true"><svg viewBox="0 0 96 28"><path d="M4 14h88M14 4L4 14l10 10M82 4l10 10-10 10"/></svg><b>Yana çek</b></div>
 <div id="olcu" aria-hidden="true"><i></i></div>
@@ -52,7 +52,7 @@ $('#bas').onclick=()=>{Oy.bas();Oy.ciz()};
 const adKoy=()=>{const i=$('#nerede .f');if(!i.naturalWidth)return;const k=M.K.getBoundingClientRect(),r=i.getBoundingClientRect(),op=getComputedStyle(i).objectPosition.split(' ').map(v=>parseFloat(v)/100),w0=i.naturalWidth,h0=i.naturalHeight,o=Math.max(r.width/w0,r.height/h0),X=r.left-k.left+(r.width-w0*o)*op[0],Yy=r.top-k.top+(r.height-h0*o)*op[1];
   $$('#yaz b').forEach(b=>b.style.transform=`translate(${(X+w0*o*b.dataset.x).toFixed(1)}px,${(Yy+h0*o*b.dataset.y).toFixed(1)}px)`)};
 /* ---- geçiş: gerçek ladin dalları iki yandan sayfanın önüne kapanır, yaylanıp yana açılır; arkada yeni sayfa */
-const Dal={async yukle(){if(this.i)return;const i=await GL.yuk('sumela/dal.webp');await i.decode?.().catch(()=>{});const yap=(w,ko)=>{const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*i.naturalHeight/i.naturalWidth);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,w,c.height);if(ko){x.globalCompositeOperation='source-atop';x.fillStyle=ko;x.fillRect(0,0,w,c.height)}return c};
+const Dal={async yukle(){if(this.i)return;const i=await GL.yuk('sumela/dal.avif');await i.decode?.().catch(()=>{});const yap=(w,ko)=>{const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*i.naturalHeight/i.naturalWidth);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,w,c.height);if(ko){x.globalCompositeOperation='source-atop';x.fillStyle=ko;x.fillRect(0,0,w,c.height)}return c};
    this.i=yap(1000);this.o=yap(620,'rgba(6,22,17,.42)');this.a=yap(300,'rgba(5,18,14,.74)');this.g=yap(110,'rgba(3,12,9,1)')}};
 /* [yan, yükseklik, boy, açı, gecikme, kat] kat 0 arka, 2 ön */
 const DD=[];for(let k=0;k<3;k++)for(let i=0;i<[6,6,5][k];i++)for(const s of[0,1]){const r=Math.sin(i*12.9+k*78.2+s*37.7)*43758.5,q=r-Math.floor(r);DD.push([s,-.10+(i+(s?.45:0)+q*.35)/([6,6,5][k])*1.02,[1.05,1.12,1.16][k]+q*.16,-.10+q*.52,(i/[6,6,5][k])*.10+q*.05+[0,.02,.05][k],k])}

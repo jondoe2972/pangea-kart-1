@@ -51,7 +51,7 @@ h1 i{font-style:normal;display:block;transform-origin:50% 0;transform:scaleY(var
 /* seçim: ekran çapraz bölünür, seçilen yarı bütün ekranı kaplar */
 #oyun{display:none}.secim{background:#040a1c}[data-mod].sec>div{display:block}
 .yar{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;padding:0;background:center/cover;color:#fff;transition:clip-path .8s cubic-bezier(.6,0,.2,1),filter .8s;-webkit-tap-highlight-color:transparent}
-.yar.s{background-image:url(su.webp);clip-path:polygon(0 0,100% 0,100% 44%,0 56%)}.yar.t{background-image:url(tiyatro.webp);clip-path:polygon(0 56.4%,100% 44.4%,100% 100%,0 100%)}
+.yar.s{background-image:url(su.avif);clip-path:polygon(0 0,100% 0,100% 44%,0 56%)}.yar.t{background-image:url(tiyatro.avif);clip-path:polygon(0 56.4%,100% 44.4%,100% 100%,0 100%)}
 .yar span{position:absolute;font:800 min(11.6cqw,5.6cqh)/.92 "Imbue",serif;text-align:left;transition:opacity .3s;text-shadow:0 2px 22px #040a1ce0,0 0 5px #040a1c90}.yar.s span{left:7cqw;top:40.5cqh}.yar.t span{right:7cqw;bottom:6cqh;text-align:right}
 .yar.t::before,.son::before{content:"";position:absolute;inset:0}.yar.t::before{background:linear-gradient(#040a1c00 66%,#040a1cd8 92%)}
 .soru{position:absolute;left:0;right:0;top:0;padding:max(26px,4.2cqh) 64px 90px 7cqw;background:linear-gradient(#040a1ce6 40%,#040a1c00);pointer-events:none;transition:opacity .3s}.soru h2{margin:0}

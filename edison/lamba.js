@@ -1,5 +1,5 @@
 /* Ampul sahnesi: müzedeki iki gerçek lambanın fotoğrafından çıkarılan cam geçirgenliği, hesaplanan karbon tel ve onun aydınlattığı oda.
-   Lamba tuvali 760 x 1200 birimdir. l1/l2.webp: sol yarı camın geçirgenliği, sağ yarı taban ve cam parıltısı. */
+   Lamba tuvali 760 x 1200 birimdir. l1/l2.avif: sol yarı camın geçirgenliği, sağ yarı taban ve cam parıltısı. */
 'use strict';
 class Lamba{
  constructor(c){this.c=c;this.g=GL.ac(c,{alpha:false,antialias:false})}
@@ -11,7 +11,7 @@ class Lamba{
    for(let x=0;x<w;x++){const X=(x+.5)*k;let m=1e9,s=0;for(let i=1;i<Q.length;i++){const a=Q[i-1],c=Q[i],dx=c[0]-a[0],dy=c[1]-a[1],n=dx*dx+dy*dy,t=kis(((X-a[0])*dx+(Y-a[1])*dy)/n),e=(X-a[0]-dx*t)**2+(Y-a[1]-dy*t)**2;if(e<m){m=e;s=(a[2]+Math.sqrt(n)*t)/L}}
     const o=(y*w+x)*4;A[o]=Math.sqrt(m);A[o+1]=s;A[o+2]=Y<hy[0]||Y>hy.at(-1)?2:Math.min(2,Math.abs(X-ax)/b);A[o+3]=1}}
   const g=this.g,t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGBA16F,w,h,0,g.RGBA,g.FLOAT,A);for(const q of[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,q,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);return t}
- async yukle(){const g=this.g,[l1,l2,lab,so,sm]=await Promise.all(['l1','l2','lab','sokak','sokakm'].map(f=>GL.yuk('edison/'+f+'.webp')));
+ async yukle(){const g=this.g,[l1,l2,lab,so,sm]=await Promise.all(['l1','l2','lab','sokak','sokakm'].map(f=>GL.yuk('edison/'+f+'.avif')));
   this.d=[GL.doku(g,l1,{mip:1}),GL.doku(g,l2,{mip:1}),GL.doku(g,lab),GL.doku(g,so,{mip:1}),GL.doku(g,sm)];
   this.f=[this.alan([[357,494],[350,458],[332,414],[311,370],[299,325],[301,283],[318,250],[347,230],[381,224],[415,230],[444,250],[461,283],[463,325],[451,370],[430,414],[411,452],[402,472]],[180,190,215,262,315,372,425,470,510,535,552],[30,90,142,188,215,224,216,190,150,105,60],383),
    this.alan([[347,584],[344,480],[341,380],[338.500,290],[338,240],[343,215],[355,197],[372,189],[390,187],[410,189],[428,197],[440,213],[443,235],[443,290],[446,350],[452,430],[459,510],[462,594]],[126,140,160,200,250,300,340,400,450,500,550,600,650,700,800,885],[30,60,100,146,171,184,185,178,166,151,136,120,106,96,90,86],386)];

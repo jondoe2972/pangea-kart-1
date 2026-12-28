@@ -44,7 +44,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -56,7 +56,7 @@ const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-
 /* ---- ortak ---- */
 S.forEach((s,i)=>{if(s[3])L[i].z.classList.add(s[3])});
 /* ---- küreden çatı kurma ---- */
-const C=L[OY].m,c2=C.getContext('2d'),R_={};for(const a of['bos','bina'])(R_[a]=new Image()).src='sidney/'+a+'.webp';
+const C=L[OY].m,c2=C.getContext('2d'),R_={};for(const a of['bos','bina'])(R_[a]=new Image()).src='sidney/'+a+'.avif';
 /* çatı parçaları, bina görselinde 0-1 */
 const KBK=/*KBK*/[[[0.0564,0.6713],[0.094,0.6672],[0.1391,0.6672],[0.2008,0.6794],[0.218,0.7315],[0.2233,0.7885],[0.2233,0.8373],[0.2143,0.821],[0.2045,0.8064],[0.1398,0.7942],[0.1353,0.8113],[0.1195,0.8096],[0.094,0.7478]],[[0.1842,0.6062],[0.2218,0.6086],[0.2669,0.62],[0.3195,0.642],[0.3346,0.7071],[0.3496,0.7722],[0.3534,0.8454],[0.3436,0.8576],[0.3368,0.8243],[0.2579,0.8153],[0.2489,0.8422],[0.2338,0.8422],[0.218,0.7803],[0.2053,0.7071],[0.1947,0.6501]],[[0.2774,0.515],[0.3195,0.5231],[0.3722,0.5467],[0.4248,0.5793],[0.4699,0.6192],[0.5075,0.6639],[0.5361,0.7071],[0.5278,0.7193],[0.4398,0.8096],[0.3947,0.8552],[0.3647,0.8552],[0.3511,0.8373],[0.3436,0.7641],[0.3271,0.6745],[0.3045,0.5931]],[[0.7459,0.6664],[0.718,0.7315],[0.688,0.8047],[0.6692,0.8438],[0.6504,0.8454],[0.6203,0.8129],[0.5263,0.8308],[0.4398,0.8096],[0.5278,0.7193],[0.5361,0.7071],[0.5752,0.6827],[0.6203,0.6664],[0.6729,0.6591]],[[0.9556,0.7437],[0.9135,0.7803],[0.8684,0.821],[0.8293,0.8674],[0.8105,0.865],[0.7992,0.8373],[0.7504,0.8349],[0.7436,0.8438],[0.7286,0.8438],[0.7105,0.7966],[0.6917,0.7527],[0.7331,0.7592],[0.7797,0.7746],[0.8308,0.7543],[0.891,0.7453]]];
 const KU=$('#ku'),yaz=t=>{$('#ps').textContent=t},BASLA=$('#ps').textContent;let on='',kop=[],aci=0,basZ=0;

@@ -28,7 +28,7 @@ let uc=0,ot=0,px=0,son=-1,eskiR='';
 function ciz(t){
   const dt=Math.min(.05,(t-ot)/1000);ot=t;const p=KB.p=iz.scrollLeft/W,hiz=p-px;px=p;
   const R=k=>[0,1,2].map(j=>Math.round(ara(p,s=>s[k][j]))).join(','),r=R('a')+'|'+R('b');if(r!==eskiR){eskiR=r;const[a,b]=r.split('|');kk.style.setProperty('--a',`rgb(${a})`);kk.style.setProperty('--b',`rgb(${b})`)}
-  M.forEach(o=>{const d=o.i-p;if(Math.abs(d)<2.2&&!o.m.src)o.m.src=`tilki/${o.ad}.webp`;if(Math.abs(d)<1.6)o.m.style.setProperty('--k',(-d*W*.16).toFixed(1)+'px')});
+  M.forEach(o=>{const d=o.i-p;if(Math.abs(d)<2.2&&!o.m.src)o.m.src=`tilki/${o.ad}.avif`;if(Math.abs(d)<1.6)o.m.style.setProperty('--k',(-d*W*.16).toFixed(1)+'px')});
   const s=Math.round(p);if(s!==son){son=s;B.forEach((b,i)=>{b.inert=i!==s;b.classList.toggle('acik',i===s)});$('#kapat').style.setProperty('--x',S[s].r||KY)}
   c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);
   // ayak izleri: iz sen ilerledikçe önünden gider, durunca biraz daha yürür

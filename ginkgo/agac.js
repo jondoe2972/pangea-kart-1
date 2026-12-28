@@ -10,7 +10,7 @@ class Agac{
  bastan(){let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;this.kl=-1;this.pan=0;this.top=0;this.surme=0;this.kirli=1;
   for(let i=0;i<this.N;i++){const z=-.02+1.62*r(),x=(r()-.5)*(.66+z*.5)*1.1;Object.assign(this,{});this.hx[i]=x;this.hz[i]=z;this.by[i]=.066+.03*r();this.rs[i]=i%8;this.kt[i]=i;this.dr[i]=0;this.bas[i]=5.5+4.3*Math.pow(i/this.N,.85)+.3*r();this.yo[i]=r()*6.283;this.wx[i]=(r()-.5)*.5;this.wz[i]=(r()-.5)*.5;this.w[i]=(r()-.5)*5}
   this.r=r}
- async yukle(A){const g=this.g,[ag,da,ya,ta,tn]=await Promise.all(['agac','dallar','yapraklar','tas','tasn'].map(f=>GL.yuk(A+f+'.webp')));
+ async yukle(A){const g=this.g,[ag,da,ya,ta,tn]=await Promise.all(['agac','dallar','yapraklar','tas','tasn'].map(f=>GL.yuk(A+f+'.avif')));
   const T={tekrar:1,mip:1};this.d=[GL.doku(g,ag),GL.doku(g,da,{mip:1}),GL.doku(g,ya,{alfa:1,mip:1}),GL.doku(g,ta,T),GL.doku(g,tn,T)];
   const V='out vec2 v;void main(){vec2 q=vec2((gl_VertexID<<1)&2,gl_VertexID&2);v=vec2(q.x,1.-q.y);gl_Position=vec4(q*2.-1.,0.,1.);}';
   const O=`float h1(vec2 q){q=fract(q*vec2(.1031,.1030));q+=dot(q,q.yx+33.33);return fract((q.x+q.y)*q.x);}

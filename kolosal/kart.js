@@ -17,7 +17,7 @@ function kes(z,yeni,e,n,W,H){const q=ara(CEK,1,e);if(yeni){z.style.zIndex=1;z.st
 if(q<=0){z.style.setProperty('--k',e*.4);return}const D=q*H*1.32,s=Math.min(1,q*4)*H*.075,o=[];for(let i=0;i<=30;i++){const x=i/30,a=Math.exp(-(((x-.27)/.10)**2))+Math.exp(-(((x-.73)/.10)**2));o.push(`${(x*W).toFixed(1)}px ${(s*a+3*Math.sin(x*21+e*9)*Math.min(1,q*4)).toFixed(1)}px`)}
 z.style.transform=`translateY(${D}px)`;z.style.clipPath=`polygon(${o.join(',')},${W}px ${H}px,0 ${H}px)`;z.style.setProperty('--k',.18+.5*q)}
 /* kol: açıyla ilerleyen omurga, ucuna doğru incelir ve kıvrılır; dokusu dilim dilim giydirilir */
-const KD=new Image;KD.src='kolosal/kol.webp';
+const KD=new Image;KD.src='kolosal/kol.avif';
 function kol(c,x,y,u,W,H,yon,t){if(u<=0||!KD.naturalWidth)return;const N=110,LN=H*1.18*(.12+.88*u),ds=LN/N,P=[];let a=-Math.PI/2-yon*.02,px=x,py=y,s=0;for(let i=0;i<=N;i++){const v=i/N,g=(W*.30*Math.pow(1-v,.8)*(.6+.4*u)+W*.02);P.push([px,py,a,g,s]);a+=yon*(.34*Math.sin(v*5.6+t*1.5+.9)+(v>.62?(v-.62)*26*(.35+.65*u):0))/N*1.7;px+=Math.cos(a)*ds;py+=Math.sin(a)*ds;s+=ds*300/g}
 c.lineCap=c.lineJoin='round';c.strokeStyle='#0000001f';for(const k of[1.25,1.05,.9]){c.beginPath();for(let i=0;i<N*.8;i+=8)i?c.lineTo(P[i][0]-yon*7,P[i][1]+9):c.moveTo(P[i][0]-yon*7,P[i][1]+9);c.lineWidth=P[Math.round(N*.3)][3]*k;c.stroke()}
 const T=KD.naturalWidth-120;for(let i=0;i<N;i++){const p=P[i],w=p[3],du=ds*300/w,u0=p[4]%T,m=(P[i+1][2]+p[2])/2;c.save();c.translate(p[0],p[1]);c.rotate(m);c.scale(1,-yon);c.drawImage(KD,u0,0,Math.min(du*1.12,T+118-u0),300,-.4,-w*.58,ds*1.12+.8,w);c.restore()}}
@@ -31,7 +31,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -42,7 +42,7 @@ $('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}
 const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
 /* ---- karanlıkta balinayı seç: değdiği canlılar parlar, yaklaştıkça çoğalır ---- */
 const O=L[OY].m,ox=O.getContext('2d'),K=L[OY].t,U=KB.u={mod:'bekle',P:[],Y:[],t:0,m:130,x:0,y:0,yon:1,son:0,zz:0,gor:0};let W=0,H=0,gd=1;
-const BA=new Image;BA.src=KLS+'/bkes.webp';
+const BA=new Image;BA.src=KLS+'/bkes.avif';
 const CV=/*CEVRE*/[[0.006,0.756],[0.009,0.669],[0.03,0.591],[0.094,0.52],[0.183,0.425],[0.272,0.339],[0.437,0.26],[0.551,0.205],[0.589,0.154],[0.604,0.142],[0.624,0.165],[0.646,0.201],[0.83,0.232],[0.862,0.236],[0.906,0.248],[0.915,0.165],[0.938,0.126],[0.957,0.098],[0.992,0.02],[0.989,0.063],[0.97,0.15],[0.942,0.307],[0.904,0.433],[0.843,0.535],[0.792,0.571],[0.728,0.622],[0.665,0.728],[0.487,0.807],[0.272,0.874],[0.195,0.89],[0.145,0.929],[0.075,0.976],[0.038,0.937],[0.015,0.846]];
 const EN=900,BO=290,MES=120,SURE=17;
 /* çevre üstünde ya da içinde rastgele nokta */

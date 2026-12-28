@@ -1,7 +1,7 @@
 /* Yaşayan tablo: boya kendi fırça izinin yönünde akar, parmak onu karıştırır. */
 'use strict';
 class Akar{
-  static async yuk(){if(!this.r)this.r=Promise.all(['tablo.webp','akis.png'].map(n=>GL.yuk('yildizligece/'+n)));return this.r}
+  static async yuk(){if(!this.r)this.r=Promise.all(['tablo.avif','akis.png'].map(n=>GL.yuk('yildizligece/'+n)));return this.r}
   constructor(c,o){Object.assign(this,{c,mx:.5,my:.5,zum:1,t:0,vx:0,vy:0,isik:[.4,-.5]},o);this.NX=40;this.NY=80;const n=(this.NX+1)*(this.NY+1);this.d=new Float32Array(n*2);this.e=new Float32Array(n*2);this.v=new Float32Array(n*2);this.hr=0;this.son=0}
   async kur(){const[T,A]=await Akar.yuk();this.or=T.width/T.height;this.T=T;const g=this.g=GL.ac(this.c,{alpha:false,preserveDrawingBuffer:true});if(!g)return;
     this.ta=GL.doku(g,T,{mip:1});this.tb=GL.doku(g,A);

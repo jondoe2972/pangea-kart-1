@@ -40,6 +40,6 @@ class Gok{constructor(c){this.c=c;const g=this.g=GL.ac(c,{alpha:false});if(!g)re
    /* ışınlar */
    if(el>-5.){float ac=0.,dg=1.;vec2 st=(S-p)/26.;vec2 k=p+st*ka(gl_FragCoord.xy+fract(t));for(int i=0;i<26;i++){float g=1.-mas(k,2.);ac+=g*dg;dg*=.955;k+=st;}ac/=16.;float is=exp(-r*2.4)*alt*smoothstep(-5.,1.,el);c+=gr*ac*ac*is*(.16+.62*otur);c+=gr*otur*exp(-r*8.)*.22;}
    c=c*(1.+.0*parca);c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));c+=(ka(gl_FragCoord.xy)-.5)/200.;o=vec4(c,1.);}`)}
- async yukle(){const g=this.g;this.F=GL.doku(g,await GL.yuk('stonehenge/on.webp'),{alfa:1,mip:1});this.hazir=1}
+ async yukle(){const g=this.g;this.F=GL.doku(g,await GL.yuk('stonehenge/on.avif'),{alfa:1,mip:1});this.hazir=1}
  boy(w,h,d){this.c.width=Math.round(w*d);this.c.height=Math.round(h*d)}
  ciz(o){const g=this.g,p=this.p;if(!this.hazir||g.isContextLost())return;g.viewport(0,0,this.c.width,this.c.height);g.useProgram(p.p);const as=this.c.width/this.c.height;g.uniform1f(p.u.as,as);g.uniform1f(p.u.gen,o.gen);g.uniform1f(p.u.vx,o.vx);g.uniform2f(p.u.G,o.x,o.y);g.uniform1f(p.u.el,o.el);g.uniform1f(p.u.t,o.t);g.uniform1f(p.u.otur,o.otur||0);g.uniform1f(p.u.parca,0);g.bindTexture(g.TEXTURE_2D,this.F);g.drawArrays(g.TRIANGLES,0,3)}}

@@ -3,7 +3,7 @@
 'use strict';
 class Sefer{
  constructor(c){this.c=c;this.g=GL.ac(c,{alpha:false,antialias:false});this.n=0}
- async yukle(){const g=this.g,A='napolyon/',al=f=>new Promise((o,h)=>{const i=new Image;i.onload=()=>o(i);i.onerror=h;i.src=A+f+'.webp'});
+ async yukle(){const g=this.g,A='napolyon/',al=f=>new Promise((o,h)=>{const i=new Image;i.onload=()=>o(i);i.onerror=h;i.src=A+f+'.avif'});
   const[g1,g2,k,o,as]=await Promise.all(['gok1','gok2','kar','ot','asker'].map(al));
   const T={tekrar:1,mip:1};this.d=[GL.doku(g,g1),GL.doku(g,g2),GL.doku(g,k,T),GL.doku(g,o,T),GL.doku(g,as,{alfa:1,mip:1})];
   const V='out vec2 v;void main(){vec2 q=vec2((gl_VertexID<<1)&2,gl_VertexID&2);v=vec2(q.x,1.-q.y);gl_Position=vec4(q*2.-1.,0.,1.);}';

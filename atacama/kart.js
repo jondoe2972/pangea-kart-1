@@ -19,7 +19,7 @@ const S=[
 const kos=(a,b,x)=>Math.min(b,Math.max(a,x)),yu=x=>x*x*(3-2*x),kad=(a,b,x)=>yu(kos(0,1,(x-a)/(b-a)));
 const rnd=n=>{const x=Math.sin(n*127.1+31.7)*43758.5453;return x-Math.floor(x)};
 /* geçiş: çiçek tarlası alttan yukarı doğru açar, arkasında yeni sayfa kalır */
-const CC=new Image();CC.src='atacama/cicek.webp';
+const CC=new Image();CC.src='atacama/cicek.avif';
 const ufuk=(x,e,n,W,H)=>H*1.13-(H*1.30)*yu(e)+Math.sin(x/W*5+n*2)*H*.022+Math.sin(x/W*11+n)*H*.010;
 function kes(z,yeni,e,n,W,H){const s=z.style;if(!yeni){s.setProperty('--k',(.25*yu(e)).toFixed(3));return}s.setProperty('--k',0);if(e>.985){s.clipPath='none';return}let d='';for(let i=0;i<=16;i++){const x=W*i/16;d+=`,${x.toFixed(1)}px ${ufuk(x,e,n,W,H).toFixed(1)}px`}s.clipPath=`polygon(0 ${H+4}px${d},${W}px ${H+4}px)`}
 const temiz=()=>{};
@@ -33,7 +33,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -47,7 +47,7 @@ const KOYU=[1,4,5,6,8,9,10,11,12,13];
 /* ---- hangisi Mars ---- */
 const MA=$('.marsi');for(const b of MA.querySelectorAll('[data-m]'))b.onclick=()=>{$('#cev').textContent=+b.dataset.m?'Bildin. Alttaki Mars, üstteki Atacama.':'Bu Atacama’ydı. Mars alttaki.';MA.classList.add('bil');navigator.vibrate?.(10)};
 /* ---- gece göğü: şehir ışığı kapandıkça yıldızlar çıkar ---- */
-const C=L[OY].m,c2=C.getContext('2d'),GO=new Image(),SE=new Image(),IS=$('#isik'),YE=$('#yer'),YA=$('#yaz');GO.src='atacama/gok.webp';SE.src='atacama/sehir.webp';let v=0,ve=0;
+const C=L[OY].m,c2=C.getContext('2d'),GO=new Image(),SE=new Image(),IS=$('#isik'),YE=$('#yer'),YA=$('#yaz');GO.src='atacama/gok.avif';SE.src='atacama/sehir.avif';let v=0,ve=0;
 const DU=[[0,'Büyük şehir','Sokak lambalarının ışığı göğe yayılır. Yalnız en parlak birkaç yıldız görünür.'],[28,'Küçük kasaba','Gök kararmaya başlar. Yıldızlar çoğalır.'],[58,'Uzak bir köy','Samanyolu soluk bir bulut gibi belirir.'],[90,'Atacama','Samanyolu boydan boya parlar. Çıplak gözle binlerce yıldız seçilir.']];
 function yazi(){const d=DU.filter(x=>v>=x[0]).pop();if(YE.textContent!==d[1]||!YA.textContent){YE.textContent=d[1];YA.textContent=d[2]}}yazi();
 IS.addEventListener('input',()=>{v=+IS.value;yazi()});

@@ -25,7 +25,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -35,7 +35,7 @@ $('#kac').onclick=()=>{const k=$('#kunye');k.hidden=false;k.innerHTML=`<h2>Foto�
 $('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}if(parent!==window)parent.postMessage('kart-kapat','*');else if(history.length>1)history.back();else location.href='index.html'};
 const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
 /* ---- göğü boya: çizdiğin yol boyunca ışınlar yükselir, göle yansır ---- */
-const O=L[OY].m,ox=O.getContext('2d'),K=L[OY].t,DAG=new Image;DAG.src='aurora/dag.webp';
+const O=L[OY].m,ox=O.getContext('2d'),K=L[OY].t,DAG=new Image;DAG.src='aurora/dag.avif';
 const U=KB.u={mod:'bekle',n:[],t:0,top:0,metre:0};let W=0,H=0,gd=1,q,qx,yil,su=0;
 function olc(){gd=Math.min(2,devicePixelRatio||1);W=yol.clientWidth;H=yol.clientHeight;O.width=W*gd;O.height=H*gd;su=Math.round(H*.68);q=document.createElement('canvas');q.width=Math.ceil(W*.6);q.height=Math.ceil(su*.6);qx=q.getContext('2d');
   yil=document.createElement('canvas');yil.width=W*gd;yil.height=su*gd;const c=yil.getContext('2d');c.scale(gd,gd);const g=c.createLinearGradient(0,0,0,su);g.addColorStop(0,'#030818');g.addColorStop(.6,'#081a30');g.addColorStop(1,'#12304a');c.fillStyle=g;c.fillRect(0,0,W,su);for(let i=0;i<420;i++){const r=Math.pow(rast(i+9),6)*1.3+.35;c.fillStyle=`rgba(${200+rast(i)*55|0},${215+rast(i+3)*40|0},255,${.25+rast(i+50)*.7})`;c.beginPath();c.arc(rast(i+100)*W,rast(i+200)*su,r,0,7);c.fill()}

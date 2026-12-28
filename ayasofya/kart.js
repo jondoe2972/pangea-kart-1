@@ -109,7 +109,7 @@ function sesCiz(dt,o){
 const moz={gl:null,x:.4,y:.35,hx:.4,hy:.35,al:new Set,bit:0,ac:0};
 function mozKur(){
   const c=$('#mozcv');if(!W)return;c.width=W*D;c.height=H*D;if(moz.gl||moz.yok)return;moz.ms=bos(128,256);const mx=moz.ms.getContext('2d');mx.fillStyle='#fff';mx.fillRect(0,0,128,256);moz.mx=mx;[[50,88,13],[60,92,11],[42,95,9],[96,150,7],[28,170,6]].forEach(([a,b,r])=>{const q=mx.createRadialGradient(a,b,1,a,b,r);q.addColorStop(0,'#000');q.addColorStop(.6,'#000000d0');q.addColorStop(1,'#0000');mx.fillStyle=q;mx.fillRect(a-r,b-r,r*2,r*2)});
-  const g=c.getContext('webgl',{alpha:false});if(!g){moz.yok=1;c.remove();Z[4].append(resim('ayasofya/mozaik.webp'));return}
+  const g=c.getContext('webgl',{alpha:false});if(!g){moz.yok=1;c.remove();Z[4].append(resim('ayasofya/mozaik.avif'));return}
   const P=g.createProgram();[[g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a*vec2(.5,-.5)+.5;gl_Position=vec4(a,0.,1.);}'],[g.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D r,m;uniform vec2 b,l,q;uniform float t,z;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
@@ -126,7 +126,7 @@ si+=clamp((k-k2)*1.6,-.25,.3)*step(k,.98);float gol=smoothstep(.52,.40,k)*smooth
 gl_FragColor=vec4(mix(moz,si,yu*(1.-z)),1.);}`]].forEach(([t,s])=>{const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(h));g.attachShader(P,h)});
   g.linkProgram(P);g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(P,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);moz.u=Object.fromEntries(['r','m','b','l','q','t','z'].map(n=>[n,g.getUniformLocation(P,n)]));
   const dk=(b,s)=>{g.activeTexture(g.TEXTURE0+b);const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);for(const[q,v]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,q,v);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,s)};
-  const m=resim('ayasofya/mozaik.webp',()=>{dk(0,m);dk(1,moz.ms);g.uniform1i(moz.u.r,0);g.uniform1i(moz.u.m,1);moz.hazir=1});moz.gl=g;
+  const m=resim('ayasofya/mozaik.avif',()=>{dk(0,m);dk(1,moz.ms);g.uniform1i(moz.u.r,0);g.uniform1i(moz.u.m,1);moz.hazir=1});moz.gl=g;
 }
 function mozSur(x,y){
   moz.hx=x/W;moz.hy=y/H;if(moz.bit||!moz.mx)return;const c=moz.mx,o=moz.es||[x,y],n=Math.ceil(Math.hypot(x-o[0],y-o[1])/(W*.03))+1;c.fillStyle='#000';for(let i=1;i<=n;i++){const a=lerp(o[0],x,i/n)/W*128,b=lerp(o[1],y,i/n)/H*256,r=13;const g=c.createRadialGradient(a,b*1,2,a,b,r);g.addColorStop(0,'#000');g.addColorStop(.55,'#000000c0');g.addColorStop(1,'#0000');c.fillStyle=g;c.fillRect(a-r,b-r,r*2,r*2);moz.al.add((a/128*7|0)+(b/256*13|0)*7)}
@@ -150,7 +150,7 @@ function melCiz(dt,o){
 /* ---------- 6: dört dönem, ışık süpürerek değiştirir ---------- */
 const CAG=[['537','916 yıl kilise oldu. Yaklaşık bin yıl boyunca dünyanın en büyük katedraliydi. Bu mozaik 9. yüzyıldan.'],['1453','Fetihten sonra 481 yıl cami oldu. Bu resim 1852’den.'],['1934','85 yıl müze kaldı. Halılar kalktı, altından bu mermer zemin çıktı.'],['2020','Yeniden cami. Namaz vakitleri dışında gezilebiliyor.']];
 const cag={k:0,m:[],t:1,on:0};
-function cagKur(){if(cag.m.length)return;CAG.forEach((c,i)=>{const m=resim(`ayasofya/y${c[0]}.webp`);m.style.visibility=i?'hidden':'inherit';Z[6].append(m);cag.m.push(m);const b=document.createElement('button');b.textContent=c[0];b.onclick=()=>cagSec(i);$('#yillar').append(b)});cagSec(0,1)}
+function cagKur(){if(cag.m.length)return;CAG.forEach((c,i)=>{const m=resim(`ayasofya/y${c[0]}.avif`);m.style.visibility=i?'hidden':'inherit';Z[6].append(m);cag.m.push(m);const b=document.createElement('button');b.textContent=c[0];b.onclick=()=>cagSec(i);$('#yillar').append(b)});cagSec(0,1)}
 function cagSec(i,ilk){if(i===cag.k&&!ilk)return;cag.on=cag.k;cag.yon=i>cag.k?1:-1;cag.k=i;cag.t=ilk||sakin?1:0;cag.m.forEach((m,n)=>{m.style.zIndex=n===i?2:n===cag.on?1:0;m.style.visibility=n===i||n===cag.on?'inherit':'hidden';m.style.maskImage=m.style.webkitMaskImage='none'});yaz($('#yil'),CAG[i][0]);yaz($('#yyaz'),CAG[i][1]);$$('#yillar button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));if(!ilk)[330,440,554].forEach((n,j)=>cin(n*(1+i*.12),1.6,.035,'sine',j*.09))}
 {let x0=0;surukle($('#s6'),()=>true,(x,y,b)=>{if(b)x0=x;else if(Math.abs(x-x0)>W*.16){cagSec(kis(cag.k+(x<x0?1:-1),0,3));x0=x}},null,1);}
 function cagCiz(dt,o){
@@ -174,7 +174,7 @@ function kedCiz(dt,o){ked.g*=Math.exp(-dt*.75);mirSes(Math.round(p)===8?kis(ked.
 /* ---------- 9: kubbeler aynı ölçekte ---------- */
 const KUB=[['aya','Ayasofya',31,'İstanbul, 537','Yana kaydır, öteki kubbeleri aynı ölçekte yanına getir.'],['panteon','Pantheon',43.3,'Roma, yaklaşık 125','Hepsinden eski, hepsinden geniş: 43 metre. Ortası delik, yağmur içeri yağar.'],['pietro','San Pietro',41.5,'Vatikan, 1590','41 buçuk metre. Çizen Michelangelo’ydu, bittiğini göremedi.'],['selimiye','Selimiye',31.2,'Edirne, 1575','Mimar Sinan’ın gözü Ayasofya’daydı. Bin yıl sonra onunla aynı genişliğe ulaştı.'],['suley','Süleymaniye',26.5,'İstanbul, 1557','26 buçuk metre. Sinan burada Ayasofya’nın planını alıp kendince düzeltti.']];
 const kub={x:0,h:0,k:-1,m:[]};
-function kubKur(){if(!kub.m.length)KUB.forEach(k=>{const m=resim(`ayasofya/k-${k[0]}.webp`);Z[9].append(m);kub.m.push(m)});const o=Math.min(W*.94,H*.5)/43.3;kub.o=o;KUB.forEach((k,i)=>{const g=k[2]*o;kub.m[i].style.width=kub.m[i].style.height=g+'px';kub.m[i].style.margin=`${-g/2}px`});const c=$('#cember'),g=31*o;c.style.width=c.style.height=g+'px';c.style.margin=`${-g/2}px`}
+function kubKur(){if(!kub.m.length)KUB.forEach(k=>{const m=resim(`ayasofya/k-${k[0]}.avif`);Z[9].append(m);kub.m.push(m)});const o=Math.min(W*.94,H*.5)/43.3;kub.o=o;KUB.forEach((k,i)=>{const g=k[2]*o;kub.m[i].style.width=kub.m[i].style.height=g+'px';kub.m[i].style.margin=`${-g/2}px`});const c=$('#cember'),g=31*o;c.style.width=c.style.height=g+'px';c.style.margin=`${-g/2}px`}
 {let x0=0,h0=0;surukle($('#s9'),()=>true,(x,y,b)=>{if(b){x0=x;h0=kub.h}kub.h=kis(h0-(x-x0)/W*1.15,-.2,4.2)},()=>{const f=kub.h-h0;kub.h=kis(Math.abs(f)>.12?Math.round(h0)+Math.sign(f)*Math.max(1,Math.round(Math.abs(f))):Math.round(h0),0,4)},1)}
 function kubCiz(dt){
   if(!kub.m.length)return;kub.x+=(kub.h-kub.x)*(sakin?1:1-Math.exp(-dt*8));kub.m.forEach((m,i)=>{const f=i-kub.x,a=Math.abs(f);m.style.visibility=a<1.6?'inherit':'hidden';m.style.transform=`translateX(${f*W*.55}px) scale(${1-.6*Math.min(1,a)}) rotate(${f*70}deg)`;m.style.opacity=1-.45*Math.min(1,a);m.style.zIndex=a<.5?2:1});

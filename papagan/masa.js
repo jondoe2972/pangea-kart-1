@@ -28,7 +28,7 @@ class Masa{
     const r=[];for(let i=0;i<=16;i++){const a=(-1.1+i/16*2.2)*Math.PI;r.push([.982+.050*Math.cos(a),.052+.052*Math.sin(a)])}grup(r,1);
     const c=[];for(let i=0;i<=12;i++){const t=i/12;c.push([.945-.17*t,.075+1.90*t])}for(let i=1;i<=6;i++){const a=i/6*Math.PI/2;c.push([.665+.11*Math.cos(a),1.975+.09*Math.sin(a)])}c.push([.3,2.065],[0,2.065]);grup(c,2);return[new Float32Array(V),new Uint16Array(I)]}
   async kur(yol){const g=this.g=GL.ac(this.c,{alpha:false,antialias:true,depth:true});if(!g)return 0;
-    const[bg,ah,pn]=await Promise.all(['masa','ahsap','ponpon'].map(a=>GL.yuk(yol+a+'.webp')));
+    const[bg,ah,pn]=await Promise.all(['masa','ahsap','ponpon'].map(a=>GL.yuk(yol+a+'.avif')));
     this.bo=[bg.naturalWidth,bg.naturalHeight];this.tb=GL.doku(g,bg,{mip:1});this.ta=GL.doku(g,ah,{mip:1,tekrar:1});g.bindTexture(g.TEXTURE_2D,this.ta);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.MIRRORED_REPEAT);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.MIRRORED_REPEAT);this.tp=GL.doku(g,pn,{mip:1});
     /* bulanık arka plan (alan derinliği ve masadaki yansıma) */
     const bw=300,bh=Math.round(300*this.bo[1]/this.bo[0]),fb=()=>{const t=GL.doku(g,null);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,bw,bh,0,g.RGBA,g.UNSIGNED_BYTE,null);const f=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,f);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,t,0);return[t,f]};

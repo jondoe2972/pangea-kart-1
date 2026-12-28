@@ -25,7 +25,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src){l.m.src=`${KLS}/${l.f}.webp`;l.m.decode?.().catch(()=>{})}const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src){l.m.src=`${KLS}/${l.f}.avif`;l.m.decode?.().catch(()=>{})}const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s);if(L[s+1])L[s+1].t.querySelectorAll('img').forEach(r=>r.decode?.().catch(()=>{}))}
 }
@@ -53,7 +53,7 @@ const yol_yer=e=>{const r=yol.getBoundingClientRect();return[e.clientX-r.left,e.
 const dokun=(sayfa,f)=>{let b=null;yol.addEventListener('pointerdown',e=>{b=Math.abs(KB.p-sayfa)<.02?[...yol_yer(e),performance.now()]:null});yol.addEventListener('pointerup',e=>{if(!b)return;const[x,y]=yol_yer(e);if(Math.hypot(x-b[0],y-b[1])<12&&performance.now()-b[2]<600)f(x,y);b=null});yol.addEventListener('pointercancel',()=>{b=null})};
 /*+ortak2*/
 const yu=x=>yum(sin(0,1,x));
-const tuv=i=>{const c=document.createElement('canvas');c.className='tuv';L[i].m.after(c);return c},cz=(C_,dm=2)=>{const x=C_.getContext('2d');return()=>{const W=yol.clientWidth,H=yol.clientHeight,d=Math.min(dm,devicePixelRatio||1),[w,h]=boyut(C_,W,H,d);x.setTransform(w/W,0,0,h/H,0,0);x.clearRect(0,0,W,H);return[x,W,H]}},rs=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)},res=u=>{const m=new Image;m.src='gul/'+u+'.webp';return m};
+const tuv=i=>{const c=document.createElement('canvas');c.className='tuv';L[i].m.after(c);return c},cz=(C_,dm=2)=>{const x=C_.getContext('2d');return()=>{const W=yol.clientWidth,H=yol.clientHeight,d=Math.min(dm,devicePixelRatio||1),[w,h]=boyut(C_,W,H,d);x.setTransform(w/W,0,0,h/H,0,0);x.clearRect(0,0,W,H);return[x,W,H]}},rs=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)},res=u=>{const m=new Image;m.src='gul/'+u+'.avif';return m};
 const GL=res('gul'),MN=res('minik'),YP=res('yaprak'),tam=m=>m.complete&&m.naturalWidth;
 /* yaprak: savrulurken yüzünü döner */
 function yaprak(x,X,Y,b,k,a,d,al=1){if(!tam(YP))return;const c=Math.cos(d);x.save();x.globalAlpha=al;x.translate(X,Y);x.rotate(a);x.scale(1,Math.max(.12,Math.abs(c))*(c<0?-1:1));x.drawImage(ypr(k,b),-b/2,-b/2,b,b);x.restore()}

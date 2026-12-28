@@ -9,7 +9,7 @@ const S=[
 ['ayak','<h2>Korkunca ayağa kalkıyor</h2><p>Boyu bir ev kedisi kadar. Tehlike görünce iki ayağının üstüne kalkıp kollarını açıyor ve daha büyük görünmeye çalışıyor.</p><p>Bu işe yaramazsa ağaca kaçıyor. Ağaçtan baş aşağı da inebiliyor.</p>','a','linear-gradient(#0000 45%,#eef2f7c8 57%,#eef2f7f7 67%)'],
 ['uyku','<h2>Merak edilenler</h2><dl><div><dt>Nerede yaşıyor?</dt><dd>Nepal, Hindistan, Bhutan, Myanmar ve Çin’in dağ ormanlarında.</dd></div><div><dt>Düşmanı kim?</dt><dd>Leopar ve ağaç sansarı. Ormanların kesilmesi ise ikisinden de tehlikeli.</dd></div><div><dt>Yavruları nasıl büyüyor?</dt><dd>Bir ile dört yavru, gözleri kapalı doğuyor. Üç ay kadar yuvadan çıkmıyorlar.</dd></div><div><dt>Kaç yıl yaşıyor?</dt><dd>Doğada 8-10 yıl.</dd></div><div><dt>Kaç tane kaldı?</dt><dd>Yaklaşık 10 bin ya da daha az. Tam sayıyı kimse bilmiyor.</dd></div></dl><div class="ikili"><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a','linear-gradient(#0000 42%,#eef2f7f7 66%)']];
 /* geçiş: halkalı kuyruk ekranı bir uçtan öbürüne süpürür */
-const KY=new Image;KY.src='panda/kuyruk.webp';
+const KY=new Image;KY.src='panda/kuyruk.avif';
 const KX=(y,e,W,H)=>{const q=e*e*(3-2*e),v=Math.sin(e*Math.PI),u=y/H;return W*(-.42+1.84*q)-v*W*.46*u*u+Math.sin(u*3.2-e*5)*W*.035*v};
 function kes(z,yeni,e,n,W,H){if(!yeni)return;if(e>=.995){z.style.clipPath='none';return}let a='M-9 -9';for(let i=0;i<=16;i++){const y=-9+(H+18)*i/16;a+='L'+KX(y,e,W,H).toFixed(1)+' '+y.toFixed(1)}z.style.clipPath=`path('${a}L-9 ${H+9}Z')`}
 function ust(c,e,n,W,H){if(e<=0||e>=.995||!KY.complete||!KY.naturalWidth)return;const w=W*.74,N=78,h=H/N,sw=640,sh=2700*.86/N;for(let i=0;i<N;i++){const y=(i+.5)*h,x=KX(y,e,W,H),d=(KX(y+h,e,W,H)-x)/h;c.save();c.translate(x,y);c.transform(1,0,d,1,0,0);c.drawImage(KY,0,200+i*sh,sw,sh+2,-w/2,-h/2,w,h+1.2);c.restore()}}
@@ -22,7 +22,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src){l.m.src=`${KLS}/${l.f}.webp`;l.m.decode?.().catch(()=>{})}const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src){l.m.src=`${KLS}/${l.f}.avif`;l.m.decode?.().catch(()=>{})}const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s);if(L[s+1])L[s+1].t.querySelectorAll('img').forEach(r=>r.decode?.().catch(()=>{}))}
 }

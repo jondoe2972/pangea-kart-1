@@ -23,7 +23,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -45,7 +45,7 @@ const AYL=['Pop','Wo’','Sip','Sotz’','Sek','Xul','Yaxk’in','Mol','Ch’en'
 const mod_=(a,b)=>((a%b)+b)%b,tarihYaz=t=>`${t.getUTCDate()} ${TRA[t.getUTCMonth()]} ${t.getUTCFullYear()}`;
 function maya(y,a,g){const t=new Date(Date.UTC(y,a-1,g)),d=Math.floor(t/864e5)+2440588-584283,h=mod_(d+348,365);return{t,d,uzun:[144000,7200,360,20,1].map((b,i)=>i?Math.floor(d%([0,144000,7200,360,20][i])/b):Math.floor(d/b)),sayi:mod_(d+3,13)+1,gun:mod_(d+19,20),haab:[h%20,AYL[Math.floor(h/20)]],sonra:new Date(+t+18980*864e5)}}
 KB.maya=maya;
-const dk=new Image;dk.src=KLS+'/doku.webp';const zm=new Image;zm.src=KLS+'/zemin.webp';
+const dk=new Image;dk.src=KLS+'/doku.avif';const zm=new Image;zm.src=KLS+'/zemin.avif';
 /* nokta-çubuk sayı, ortası (0,0), b: çubuk boyu */
 function sayi(c,n,b){const k=b*.17,ar=b*.06;if(!n){c.beginPath();c.ellipse(0,0,b*.42,b*.22,0,0,7);c.fill();const s=c.fillStyle;c.fillStyle='#303030';for(const i of[-1,0,1]){c.beginPath();c.ellipse(i*b*.19,b*.02,b*.035,b*.13,i*.35,0,7);c.fill()}c.fillStyle=s;return}const cb=Math.floor(n/5),nk=n%5,top=cb*(k+ar)+(nk?k+ar:0)-ar;let y=-top/2;if(nk){for(let i=0;i<nk;i++){c.beginPath();c.arc((i-(nk-1)/2)*b*.25,y+k/2,k*.56,0,7);c.fill()}y+=k+ar}for(let i=0;i<cb;i++){c.beginPath();c.roundRect(-b/2,y,b,k,k*.42);c.fill();y+=k+ar}}
 /* taş levha: 300 x 452 birim */

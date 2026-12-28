@@ -32,7 +32,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -42,18 +42,18 @@ $('#kac').onclick=()=>{const k=$('#kunye');k.hidden=false;k.innerHTML=`<h2>Foto�
 $('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}if(parent!==window)parent.postMessage('kart-kapat','*');else if(history.length>1)history.back();else location.href='index.html'};
 const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
 /* ---- fotoğraf üstü parçalar: kapaktaki yengeç, fosilin üstüne binen, gözler, yumurta merceği ---- */
-const YN=(id,ek='',g=1)=>`<div class="yn" id="${id}">${g?`<img class="golge" src="${KLS}/golge.webp" alt="">`:''}<img class="q" src="${KLS}/kuyruk.webp" alt=""><img class="g" src="${KLS}/sirt.webp" alt="">${ek}</div>`,ekle=(i,h)=>{const t=document.createElement('template');t.innerHTML=h;L[i].z.insertBefore(t.content,L[i].t)};
+const YN=(id,ek='',g=1)=>`<div class="yn" id="${id}">${g?`<img class="golge" src="${KLS}/golge.avif" alt="">`:''}<img class="q" src="${KLS}/kuyruk.avif" alt=""><img class="g" src="${KLS}/sirt.avif" alt="">${ek}</div>`,ekle=(i,h)=>{const t=document.createElement('template');t.innerHTML=h;L[i].z.insertBefore(t.content,L[i].t)};
 ekle(0,YN('kp'));$('#kp').classList.add('gir');
 ekle(1,YN('bugun','',0)+'<div class="et"><span class="a">95 milyon yıl önce</span><span class="b">Bugün</span></div>');
 {const c=(x,y,r,k,h)=>`<circle class="h ${k}" cx="${x}" cy="${y}" r="${h}"/><circle class="${k}" cx="${x}" cy="${y}" r="${r}"/>`,ku=i=>`<circle class="d5" cx="${560+(i*62+40)*.122}" cy="${1130+i*62+40}" r="4.5"/>`;
 ekle(5,YN('gozlu',`<svg viewBox="0 0 1120 1290" aria-hidden="true">${c(265,432,15,'d1',58)}${c(863,439,15,'d1',58)}${c(549,196,7,'d2',30)}${c(581,196,7,'d2',30)}${c(565,181,5,'d2',0)}${c(262,464,6,'d3',0)}${c(867,471,6,'d3',0)}<g stroke="#bfeaff" stroke-width="3" stroke-dasharray="7 7" style="fill:none"><circle class="d4" cx="545" cy="318" r="13"/><circle class="d4" cx="585" cy="318" r="13"/></g>${[0,1,2,3,4,5,6,7].map(ku).join('')}</svg>`,0))}
-ekle(7,`<img class="mercek" src="${KLS}/yumurta.webp" alt="Avuç içinde mavi-yeşil yengeç yumurtaları">`);
+ekle(7,`<img class="mercek" src="${KLS}/yumurta.avif" alt="Avuç içinde mavi-yeşil yengeç yumurtaları">`);
 const KOYU=[5,7,9];
 
 /* ---- ortak gl ---- */
 function glAc(c,alfa){let g=null;for(const t of['webgl2','webgl'])if(g=c.getContext(t,{alpha:alfa,antialias:true,premultipliedAlpha:true}))break;return g}
 function prog(g,a,b){const P=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,a],[g.FRAGMENT_SHADER,b]]){const k=g.createShader(t);g.shaderSource(k,s);g.compileShader(k);if(!g.getShaderParameter(k,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(k));g.attachShader(P,k)}g.linkProgram(P);const U={},n=g.getProgramParameter(P,g.ACTIVE_UNIFORMS)||0;for(let i=0;i<n;i++){const q=g.getActiveUniform(P,i).name;U[q.replace(/\[0\]$/,'')]=g.getUniformLocation(P,q)}return[P,U]}
-function doku(g,ad,ok){const t=g.createTexture(),r=new Image;r.onload=()=>{const iki=typeof WebGL2RenderingContext!=='undefined'&&g instanceof WebGL2RenderingContext;g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,r);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);if(iki)g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,iki?g.LINEAR_MIPMAP_LINEAR:g.LINEAR);ok()};r.src=`${KLS}/${ad}.webp`;return t}
+function doku(g,ad,ok){const t=g.createTexture(),r=new Image;r.onload=()=>{const iki=typeof WebGL2RenderingContext!=='undefined'&&g instanceof WebGL2RenderingContext;g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,r);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);if(iki)g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,iki?g.LINEAR_MIPMAP_LINEAR:g.LINEAR);ok()};r.src=`${KLS}/${ad}.avif`;return t}
 const boyut=(c,d)=>{const w=Math.round(yol.clientWidth*d),h=Math.round(yol.clientHeight*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return[w,h]};
 
 /* ---- kan: süt mavisi sıvı, parmağın değdiği yerde pıhtı ---- */
@@ -90,7 +90,7 @@ tok(){const a=this.a;if(!a)return;const o=a.createOscillator(),k=a.createGain(),
 damla(){this.ac();const a=this.a;if(!a)return;const o=a.createOscillator(),k=a.createGain(),t=a.currentTime;o.type='sine';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(900,t+.07);k.gain.setValueAtTime(0,t);k.gain.linearRampToValueAtTime(.07,t+.01);k.gain.exponentialRampToValueAtTime(.0006,t+.16);o.connect(k).connect(a.destination);o.start(t);o.stop(t+.2)}};
 
 /* ---- oyun: ters dönmüş yengeç. Sırtı ve karnı aynı hayvanın fotoğrafı, kabuğa üç boyutlu giydirilir ---- */
-const O=L[OY].m,K=L[OY].t,EL=$('#el'),iz=document.createElement('canvas');L[OY].z.style.background=`#7d8a90 url(${KLS}/zemin.webp) 50%/cover`;L[OY].z.insertBefore(iz,O);K.dataset.mod='bekle';
+const O=L[OY].m,K=L[OY].t,EL=$('#el'),iz=document.createElement('canvas');L[OY].z.style.background=`#7d8a90 url(${KLS}/zemin.avif) 50%/cover`;L[OY].z.insertBefore(iz,O);K.dataset.mod='bekle';
 const Y=KB.y={kay:0,E:0,gen:0,th:0,om:0,al:0,av:0,ah:0,sur:0,n:0,yon:0,sure:0,mod:'bekle',yer:0,yuru:0,yuk:0,tz:0,yat:0};
 let G3=null;
 {const g=glAc(O,true);if(g){const[P,U]=prog(g,`attribute vec3 p;attribute vec3 k;attribute vec2 u;uniform mat3 M;uniform vec3 t;uniform vec4 q;varying vec2 v;varying vec3 n;void main(){vec3 w=M*p+t;float s=1./(1.-w.z*.24);v=u;n=M*k;gl_Position=vec4(w.x*s*q.x+q.z,w.y*s*q.y+q.w,-w.z*.4,1.);}`,`precision highp float;varying vec2 v;varying vec3 n;uniform sampler2D d;uniform float T;uniform vec3 m;void main(){vec2 u=v;if(m.x<.5){float a=smoothstep(1.,.25,length((u-vec2(.492,.311))/vec2(.27,.16)));u+=a*m.y*vec2(sin(T*7.+u.y*30.+step(.492,u.x)*2.7),cos(T*5.6+u.x*26.))*.0105;float b=smoothstep(1.,.2,length((u-vec2(.50,.62))/vec2(.17,.17)));u.y+=b*m.y*sin(T*4.6+u.y*18.)*.006;}

@@ -1,10 +1,10 @@
 'use strict';
 Kur('zeugma','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',[
-['kapak','Zeugma',{html:`<img class="f" src="zeugma/kiz.webp" alt="Çingene Kızı mozaiği, yana bakan iri gözler"><h1>Zeugma</h1><p>Gaziantep’teki bu eski kent, mozaikleriyle ünlüdür.</p>`}],
+['kapak','Zeugma',{html:`<img class="f" src="zeugma/kiz.avif" alt="Çingene Kızı mozaiği, yana bakan iri gözler"><h1>Zeugma</h1><p>Gaziantep’teki bu eski kent, mozaikleriyle ünlüdür.</p>`}],
 ['mozaik','Mozaik ol',{html:`<canvas id="mc" data-tut role="img" aria-label="Fotoğrafından yapılan mozaik"></canvas><h2>Mozaik ol</h2><p id="mi" role="status"></p><div id="mb"></div><input id="md" type="file" accept="image/*" hidden>`}],
 ['kiz','Çingene Kızı',{f:'kizduvar',alt:'Karanlık odada ışıklandırılmış Çingene Kızı mozaiği',p:'1998’de devrilmiş bir sütunun altından çıktı. Çingene değil, bu adı bulununca halk taktı. Gerçekte kim olduğu bilinmiyor.',c:'#9c3f22',op:'60% 50%'}],
 ['parca','Eksikler boş kalır',{f:'dionysos',alt:'Tahtında oturan Dionysos mozaiği, eksik yerleri düz harçla kapatılmış',yer:'ust',p:'Kayıp yerleri uydurup doldurmazlar, düz harçla bırakırlar. Çingene Kızı’nın 12 parçası Amerika’dan 2018’de, 13’üncüsü 2026’da döndü.',c:'#20424e',op:'50% 40%'}],
-['havuz','Havuzun dibi',{html:`<img class="f" id="hf" src="zeugma/okeanos.webp" alt="Okeanos ve Tethys mozaiği, çevrelerinde balıklar"><canvas id="hc" data-tut role="img" aria-label="Kuru mozaik. Dokunduğun yere su yayılır, renkler canlanır."></canvas><div class="pn"><h2>Havuzun dibi</h2><p id="hi">Bu mozaik sığ bir havuzun tabanıydı. Kuru taş soluk durur. Dokun, su ver.</p></div>`}],
+['havuz','Havuzun dibi',{html:`<img class="f" id="hf" src="zeugma/okeanos.avif" alt="Okeanos ve Tethys mozaiği, çevrelerinde balıklar"><canvas id="hc" data-tut role="img" aria-label="Kuru mozaik. Dokunduğun yere su yayılır, renkler canlanır."></canvas><div class="pn"><h2>Havuzun dibi</h2><p id="hi">Bu mozaik sığ bir havuzun tabanıydı. Kuru taş soluk durur. Dokun, su ver.</p></div>`}],
 ['zemin','Ayağının altındaydı',{f:'zemin',alt:'Müzede bir villanın mozaik tabanı ve sütunları',p:'Bunlar duvar resmi değil, zengin evlerinin döşemesiydi. Çoğu hâlâ müzede yerde serili duruyor.',c:'#b57718'}],
 ['tas','Yüze küçük taş',{f:'okyakin',alt:'Okeanos ve Tethys mozaiği, küçük taşlar yüzün kıvrımını izliyor',yer:'ust',p:'Zeminde bir santimlik taşlar yeter. Yüzde on santimlik kareye 225 taş sığdırıp sıraları kıvrıma uydurdular.',c:'#e8d9b8',y:'#2a1a10',op:'34% 40%'}],
 ['sis','Kız kılığında Akhilleus',{f:'akhilleus',alt:'Akhilleus mozaiği, ortada kalkanlı kahraman',p:'Annesi onu savaştan kaçırmak için kızların arasına saklar. Boru çalınca silaha davranır, yakalanır.',c:'#9c3f22',op:'50% 30%'}],
@@ -37,7 +37,7 @@ async function diz(){if(D.hal!=='ayar')return;D.hal='hes';soyle('Taşlar kesiliy
   const m=await mozaik(c,68);if(D.hal!=='hes')return;/* dizilme sırası: çerçeveden yüze doğru, gözler en son */for(const s of m.t){const dx=s.x-.5,dy=s.y-.60;s.s=-Math.hypot(dx*1.15,dy)+R()*.16}m.t.sort((a,b)=>a.s-b.s);D.moz=m;D.n=0;D.hal='diz';D.t=0;ciz();if(sakin){D.n=m.t.length;ciz();tamam()}else soyle(m.t.length.toLocaleString('tr')+' taş diziliyor.')}
 function tamam(){D.hal='bit';soyle(`${D.moz.t.length.toLocaleString('tr')} taş, ${new Set(D.moz.t.map(s=>s.c)).size} taş rengi.`);dugme([['bpay','Mozaiğini paylaş'],['bsec','Yenisi','iki']]);navigator.vibrate?.(30);[294,440,587].forEach((f,i)=>Ses.ton(f,.08,.9,'triangle',i*.09))}
 function her(t,dt){if(D.hal!=='diz')return;D.t+=dt;const N=D.moz.t.length,q=kis(D.t/4.2),k=Math.round(N*(1-(1-q)**1.6)),x=mx,[X,Y,w]=D.K;for(;D.n<k;D.n++)tasCiz(x,D.moz.t[D.n],X,Y,w);D.tk=(D.tk||0)-dt;if(D.tk<0){D.tk=.045+R()*.05;Ses.vur(1800+R()*2400,2.4,.13,.03)}if(q>=1)tamam()}
-$('#mb').addEventListener('click',async e=>{const i=e.target.closest('button')?.id;if(i==='bsec')md.click();else if(i==='bkiz'){D.img=await GL.yuk('zeugma/kiz.webp');ayar();D.px=.32;D.py=0;ciz()}else if(i==='bdiz')diz();else if(i==='bpay')paylas()});
+$('#mb').addEventListener('click',async e=>{const i=e.target.closest('button')?.id;if(i==='bsec')md.click();else if(i==='bkiz'){D.img=await GL.yuk('zeugma/kiz.avif');ayar();D.px=.32;D.py=0;ciz()}else if(i==='bdiz')diz();else if(i==='bpay')paylas()});
 md.onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f);try{const i=await GL.yuk(u),k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,i.naturalWidth*k);c.height=Math.max(1,i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);D.img=c;ayar()}catch(_){soyle('Bu fotoğraf açılmadı, başka birini dene.')}URL.revokeObjectURL(u)};
 /* sürükle, iki parmakla büyüt */
 const pt=e=>[e.clientX,e.clientY];
@@ -51,7 +51,7 @@ const paylas=()=>Afis.ac(async(x,W,H)=>{await document.fonts.load('200px "Young 
 
 /* ---- havuz: kuru taş, su yayılınca canlanır ---- */
 const hc=$('#hc');const S={iyi:0,d:[],isl:[],t:0};
-async function havuzKur(){if(S.kur)return;S.kur=1;const g=GL.ac(hc,{alpha:false});if(!g)return hc.remove();const im=await GL.yuk('zeugma/okeanos.webp').catch(()=>null);if(!im)return hc.remove();S.g=g;S.im=im;S.doku=GL.doku(g,im,{mip:1});
+async function havuzKur(){if(S.kur)return;S.kur=1;const g=GL.ac(hc,{alpha:false});if(!g)return hc.remove();const im=await GL.yuk('zeugma/okeanos.avif').catch(()=>null);if(!im)return hc.remove();S.g=g;S.im=im;S.doku=GL.doku(g,im,{mip:1});
   S.p=GL.prog(g,GL.tam,`in vec2 v;uniform sampler2D a;uniform float t,ior;uniform vec2 en;uniform vec4 d[12];uniform vec3 w[8];out vec4 o;
 float yu(vec2 p,out vec2 e){float h=0.;e=vec2(0);for(int i=0;i<12;i++){if(d[i].z<0.)continue;vec2 q=p-d[i].xy;float r=length(q)+1e-4,b=d[i].z*.52,k=r-b,A=d[i].w*exp(-k*k*90.)*exp(-d[i].z*1.15)/(1.+r*1.6);float s=sin(k*62.),c=cos(k*62.);h+=A*s;e+=q/r*A*(62.*c-180.*k*s);}
  for(int i=0;i<3;i++){float f=float(i);vec2 y=vec2(cos(f*2.3+.4),sin(f*2.3+.4));float q=dot(p,y)*(15.+f*7.)+t*(1.1+f*.4);h+=.05*sin(q);e+=y*.05*(15.+f*7.)*cos(q)*.22;}return h;}

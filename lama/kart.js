@@ -1,7 +1,7 @@
 'use strict';
 const $=(s,e=document)=>e.querySelector(s),FOT=[["Alpaka (kapak)", "Cbuske46, Wikimedia Commons, CC BY-SA 4.0"], ["Machu Picchu’da bir lama", "Alexandre Buisse ( Nattfodd ), Wikimedia Commons, CC BY-SA 3.0"], ["Kahverengi alpaka", "Dietmar Rabich, Wikimedia Commons, CC BY-SA 4.0"], ["Dişlek alpaka (dokunma sayfası)", "Benjamin Janecke ( Rectifier99 ), Wikimedia Commons, CC BY-SA 3.0"], ["Burnunu kaldıran lama", "Christopher Walker from Krakow, Poland, Wikimedia Commons, CC BY 2.0"], ["Yük lamaları", "AlonsoParedes, Wikimedia Commons, CC BY-SA 4.0"], ["Vikunya", "Steffen Prößdorf, Wikimedia Commons, CC BY-SA 4.0"], ["Laguna Colorada’da anne ve yavru", "kallerna, Wikimedia Commons, CC BY-SA 4.0"], ["Yavrusunu emziren alpaka", "Roland zh, Wikimedia Commons, CC BY-SA 3.0"], ["Dinlenen lama", "AnRo0002, Wikimedia Commons, CC0"], ["Beyaz alpaka", "Dietmar Rabich, Wikimedia Commons, CC BY-SA 4.0"], ["Atacama’da gün batımı", "Luca Galuzzi ( Lucag ), Wikimedia Commons, CC BY-SA 2.5"], ["Tepede genç lama", "Luc Viatour, Wikimedia Commons, CC BY-SA 3.0"]],OY=2,NOT='';
 const S=[
-['kapak','<h1 aria-label="Lama ve Alpaka"><span class="tam"><img src="lama/g_harf.webp" alt=""></span></h1><div class="alt"><p>Biri yük taşır, öteki dünyanın en yumuşak yünlerinden birini verir.</p><button id="kaydir" data-git="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>Yukarı kaydır</button></div>','x',''],
+['kapak','<h1 aria-label="Lama ve Alpaka"><span class="tam"><img src="lama/g_harf.avif" alt=""></span></h1><div class="alt"><p>Biri yük taşır, öteki dünyanın en yumuşak yünlerinden birini verir.</p><button id="kaydir" data-git="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>Yukarı kaydır</button></div>','x',''],
 ['fark','<div class="tam"><div class="orta"><h2>Hangisi hangisi?</h2><p><b>Üstteki lama.</b> Kulağı muz gibi kıvrık, yüzü uzun. Alpakadan yaklaşık iki kat ağır.</p><p><b>Alttaki alpaka.</b> Kulağı kısa ve sivri, yüzü yassı, başı kabarık tüylü.</p></div></div>','x','iki'],
 ['oyun','','say','sev'],
 ['kizgin','<h2>Tükürmeden önce uyarır</h2><p>Önce <b>kulaklarını arkaya yatırır</b>, sonra burnunu havaya kaldırır. Bunu görürsen geri çekil.</p><p>Attığı şey yalnız tükürük değil, midesinden gelen yarı sindirilmiş ottur. Çok kötü kokar. Çoğu zaman da insana değil, yemeğine göz diken başka bir lamaya atar.</p>','a',''],
@@ -15,7 +15,7 @@ const S=[
 ['son','<h2>Önce kulaklarına bak</h2><p>Bir gün karşına çıkarsa kulakları sana her şeyi söyler. <b>Dikse</b> seni merak ediyordur. <b>Arkaya yattıysa</b> bir adım geri çekil.</p><div class="ikili"><button data-git="2">Yine sevmeyi dene</button><button data-git="0">Başa dön</button><button id="kac">Fotoğraflar</button></div>','a','']];
 const kos=(a,b,x)=>Math.min(b,Math.max(a,x)),yu=x=>x*x*(3-2*x),kad=(a,b,x)=>yu(kos(0,1,(x-a)/(b-a)));
 /* geçiş: örgü şeridi şişle birlikte aşağıdan yukarı çıkar */
-const TAU=Math.PI*2,OG=new Image();OG.src='lama/g_orgu.webp';const oh=W=>W*(OG.naturalHeight||440)/1080,sy=(e,W,H)=>{const h=oh(W)+30;return (H+h)*(1-e)};
+const TAU=Math.PI*2,OG=new Image();OG.src='lama/g_orgu.avif';const oh=W=>W*(OG.naturalHeight||440)/1080,sy=(e,W,H)=>{const h=oh(W)+30;return (H+h)*(1-e)};
 function kes(z,yeni,e,n,W,H){const s=z.style;s.setProperty('--k','0');if(!yeni)return;if(e>=.985){s.clipPath='none';return}s.clipPath=`inset(${kos(0,H,sy(e,W,H)-3).toFixed(1)}px 0 0 0)`}
 const temiz=()=>{};
 function ust(c,e,n,W,H){if(e<=.004||e>=.985||!OG.naturalWidth)return;const h=oh(W),b=sy(e,W,H),t=b-h,iw=W/45,f=(e*13)%1;c.save();
@@ -36,7 +36,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -48,7 +48,7 @@ const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-
 /* ---- ortak ---- */
 S.forEach((s,i)=>{if(s[3])L[i].z.classList.add(s[3])});
 /* ---- sevmeyi dene: her dokunuşta kulaklar biraz daha yatar, dördüncüde tükürür; beklersen sakinleşir ---- */
-const C=L[OY].m,c2=C.getContext('2d'),R_=ad=>{const i=new Image();i.src='lama/'+ad+'.webp';return i},BG=R_('oyun'),KL=R_('g_kl'),KR=R_('g_kr'),BA=R_('g_bas');
+const C=L[OY].m,c2=C.getContext('2d'),R_=ad=>{const i=new Image();i.src='lama/'+ad+'.avif';return i},BG=R_('oyun'),KL=R_('g_kl'),KR=R_('g_kr'),BA=R_('g_bas');
 const YN=$('#yn'),yaz=t=>{$('#ps').innerHTML=t},ILK=$('#ps').textContent;
 let ofk=0,gor=0,son_=0,ts=0,tuk=0,D_=[],enc=0,bit=0,tik=-9e9;
 const bas_=()=>{ofk=0;enc=0;bit=0;tuk=0;D_=[];YN.hidden=true;yaz(ILK)};

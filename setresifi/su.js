@@ -39,7 +39,7 @@ const TF='in vec4 R;out vec4 o;uniform float ty;void main(){vec2 p=gl_PointCoord
 class Su{
  constructor(c,ad,mk){this.c=c;this.ad=ad;this.mk=mk;this.iyi=false;this.oz=1.5}
  async kur(fs){const g=this.g=GL.ac(this.c,{alpha:false,preserveDrawingBuffer:true});if(!g)return;
-  const L=await Promise.all([this.ad,this.mk].filter(Boolean).map(x=>GL.yuk('setresifi/'+x+'.webp')));this.im=L[0];this.im2=L[1];
+  const L=await Promise.all([this.ad,this.mk].filter(Boolean).map(x=>GL.yuk('setresifi/'+x+'.avif')));this.im=L[0];this.im2=L[1];
   const kr=()=>{this.P=GL.prog(g,SV,fs);this.T=GL.prog(g,TV,TF);this.va=g.createVertexArray();this.d=L.map(i=>GL.doku(g,i));this.vb=g.createVertexArray();g.bindVertexArray(this.vb);this.bf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,this.bf);for(let i=0;i<2;i++){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,4,g.FLOAT,false,32,i*16)}};kr();
   this.c.addEventListener('webglcontextlost',e=>{e.preventDefault();this.iyi=false});this.c.addEventListener('webglcontextrestored',()=>{kr();this.iyi=true});
   this.iyi=!g.isContextLost()&&g.getError()===0}

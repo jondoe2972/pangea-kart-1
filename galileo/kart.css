@@ -1,6 +1,6 @@
 /* Galileo: gümüş grisi kâğıt, sepya-mor mürekkep, Floransa şarabı */
-#k{--w:1vw;--h:1vh;--kagit:#dcdde1;--murekkep:#2b1a2b;--sarap:#8a1236;--u:var(--murekkep);--d:var(--murekkep);background:var(--kagit) url(kagit.webp) 50% 50%/cover;color:var(--murekkep);font-family:"Ibarra Real Nova",Georgia,serif;font-weight:500}
-.s{background:var(--kagit) url(kagit.webp) 50% 50%/cover}
+#k{--w:1vw;--h:1vh;--kagit:#dcdde1;--murekkep:#2b1a2b;--sarap:#8a1236;--u:var(--murekkep);--d:var(--murekkep);background:var(--kagit) url(kagit.avif) 50% 50%/cover;color:var(--murekkep);font-family:"Ibarra Real Nova",Georgia,serif;font-weight:500}
+.s{background:var(--kagit) url(kagit.avif) 50% 50%/cover}
 /* --w, --h: ekranın yüzde biri; --e: 393x739 ekranda 1px, büyük telefonda büyür */
 @supports(container-type:size){.s{container-type:size}.s>*{--w:1cqw;--h:1cqh}}
 .s>*{--e:min(calc(var(--w)*.25445),calc(var(--h)*.13532))}

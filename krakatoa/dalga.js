@@ -81,7 +81,7 @@ void main(){vec3 N=normalize(n),V=normalize(cp-q),D=normalize(d);if(dot(N,V)<0.)
  o=vec4(mix(texture(a,uv).rgb,R,gz*smoothstep(.0,.04,hx.x)),1.);}`;
 class Dunya{constructor(c){this.c=c;this.oz=2;this.is=.0}
  async kur(){if(this.g||this.yok)return this.iyi;const g=this.g=GL.ac(this.c,{alpha:false,depth:true,antialias:true,preserveDrawingBuffer:true});if(!g){this.yok=1;return 0}
-  const[y,k,s,b]=await Promise.all(['yer','kab','sun','bulut'].map(a=>GL.yuk('krakatoa/'+a+'.webp')));
+  const[y,k,s,b]=await Promise.all(['yer','kab','sun','bulut'].map(a=>GL.yuk('krakatoa/'+a+'.avif')));
   this.T=[GL.doku(g,y,{mip:1,tekrar:1}),GL.doku(g,k,{mip:1,tekrar:1}),GL.doku(g,s,{mip:1}),GL.doku(g,b,{mip:1,tekrar:1})];
   this.PY=GL.prog(g,YV,YF);this.PD=GL.prog(g,YV,'out vec4 o;void main(){o=vec4(0.);}');const TM='out vec2 v;void main(){v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,1.,1.);}';this.PG=GL.prog(g,TM,GF);this.PP=GL.prog(g,TM,PF);this.PK=GL.prog(g,TM,'in vec2 v;out vec4 o;uniform sampler2D a;void main(){o=vec4(texture(a,v).rgb,1.);}');this.PC=GL.prog(g,CV,CF);
   const izg=(a,b)=>{const I=new Uint32Array((a-1)*(b-1)*6);let k=0;for(let j=0;j<b-1;j++)for(let i=0;i<a-1;i++){const p=j*a+i;I[k++]=p;I[k++]=p+1;I[k++]=p+a;I[k++]=p+1;I[k++]=p+a+1;I[k++]=p+a}const v=g.createVertexArray();g.bindVertexArray(v);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,I,g.STATIC_DRAW);g.bindVertexArray(null);return{v,n:I.length,a,b}};

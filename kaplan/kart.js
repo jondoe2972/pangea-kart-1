@@ -226,7 +226,7 @@ const SOY=[
  ['vasak','Kızıl vaşak','11 milyon yıl',1,'Kızıl|vaşak','Kuzey Amerika\'nın vaşağı. Anadolu dağlarında yaşayan kuzeni Avrasya vaşağı ondan iri.'],
  ['kilic','Kılıç dişli kedi','20 milyon yıl',2,'Kılıç dişli|kedi','“Kılıç dişli kaplan” denir ama kaplan değil: yolları 20 milyon yıl önce ayrıldı. Soyu buzul çağının sonunda tükendi; fotoğraftaki iskeleti.']];
 SN.s9={kur(){const y0=Math.max(66,H*.098),y1=H-88,rh=(y1-y0)/SOY.length,X=f=>f*W,Y=i=>y0+(i+.5)*rh,sw=Math.min(46,rh-3),lx=X(.40),S=$('#soy');S.replaceChildren();
-    SOY.forEach((a,i)=>{const b=document.createElement('button');if(!a[3])b.className='ben';b.style.cssText=`left:${lx}px;top:${y0+i*rh}px;height:${rh}px`;b.innerHTML=`<span class="r" style="width:${sw}px;height:${sw}px"><img src="kaplan/y/${a[0]}-k.webp" alt=""></span><span><b>${a[1]}</b><small>${a[3]==2?'<svg class="kum" viewBox="0 0 10 13" aria-hidden="true"><path fill="#ecd5ab" d="M0 0h10v2L6 6.500l4 4.500v2H0v-2l4-4.500L0 2Z"/></svg>':''}${a[3]?a[2]+' önce':a[2]}</small></span>`;
+    SOY.forEach((a,i)=>{const b=document.createElement('button');if(!a[3])b.className='ben';b.style.cssText=`left:${lx}px;top:${y0+i*rh}px;height:${rh}px`;b.innerHTML=`<span class="r" style="width:${sw}px;height:${sw}px"><img src="kaplan/y/${a[0]}-k.avif" alt=""></span><span><b>${a[1]}</b><small>${a[3]==2?'<svg class="kum" viewBox="0 0 10 13" aria-hidden="true"><path fill="#ecd5ab" d="M0 0h10v2L6 6.500l4 4.500v2H0v-2l4-4.500L0 2Z"/></svg>':''}${a[3]?a[2]+' önce':a[2]}</small></span>`;
       b.onclick=()=>a[3]?akraba(a,[W*.8,Y(i)]):git(0,1);S.append(b);yirt($('.r',b))});
     // düğümler: [x, üst, alt]
     const d=[],hat=(x0,x1,y,s='')=>d.push([`M${X(x0)} ${Y(y)}H${typeof x1=='string'?lx-5:X(x1)}`,s]),dik=(x,a,b,s='')=>d.push([`M${X(x)} ${Y(a)}V${Y(b)}`,s]);
@@ -235,7 +235,7 @@ SN.s9={kur(){const y0=Math.max(66,H*.098),y1=H-88,rh=(y1-y0)/SOY.length,X=f=>f*W
     const P=m=>d.map(q=>`<path class="${m} ${m=='i'?q[1]:''}" pathLength="1" d="${q[0].replace(/([\d.]+)/g,v=>(+v+(R()-.5)*1.2).toFixed(1))}"/>`).join('');$('#dal').innerHTML=P('k')+P('i');this.w=W;this.h=H},
   gir(){if(this.w!==W||this.h!==H)this.kur();if(sakin||this.oldu)return;this.oldu=1;$$('#dal path').forEach((p,i)=>{p.style.strokeDasharray='1';p.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:420,delay:900-(i%($$('#dal .k').length))*24,easing:'ease-out',fill:'backwards'})})}};
 function akraba(a,n){yazAk(a);yuklen(AK);git(AK,0,n)}
-function yazAk(a){const m=$('#ak-f');m.src=`kaplan/y/${a[0]}.webp`;m.alt=a[1];const h=$('#ak-ad');h.replaceChildren(...a[4].split('|').map((t,i)=>{const s=document.createElement('span');s.className='y'+(i?' sr':'');s.textContent=t;kagit(s);return s}));$('#ak-yaz').textContent=a[5];$('#ak-ses').hidden=a[0]!='aslan';AK.dataset.ad=a[1]}
+function yazAk(a){const m=$('#ak-f');m.src=`kaplan/y/${a[0]}.avif`;m.alt=a[1];const h=$('#ak-ad');h.replaceChildren(...a[4].split('|').map((t,i)=>{const s=document.createElement('span');s.className='y'+(i?' sr':'');s.textContent=t;kagit(s);return s}));$('#ak-yaz').textContent=a[5];$('#ak-ses').hidden=a[0]!='aslan';AK.dataset.ad=a[1]}
 SN.ak={cik(){sus()}};$('#ak-ses').onclick=()=>cal('a-aslan');$('#ak-don').onclick=()=>git(AN[9],1);
 
 /* 10 — benzerleri: üst afiş kaplan, alttaki yırtılıp değişir */
@@ -243,8 +243,8 @@ const ES=[['aslan','Aslan','Çizgisi yok, yelesi ve sürüsü var. Kaplan tek ba
 function yatay(e,alt,ust,b=0){const w=e.offsetWidth,h=e.offsetHeight,n=[],g=gurultu(),q=gurultu();const f=x=>q(x/60)*7+g(x/9)*3.2;
   if(ust)for(let x=0;x<=w+6;x+=5)n.push([x,9+f(x)+b+Math.abs(g(x/6+50))*b*.6]);else n.push([0,0],[w,0]);
   if(alt)for(let x=w+6;x>=-6;x-=5)n.push([x,h-9+f(x)-b-Math.abs(g(x/6+50))*b*.6]);else n.push([w,h],[0,h]);return'polygon('+n.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')'}
-SN.s10={i:-1,kat(a){const k=document.createElement('div');k.className='kat';k.innerHTML=`<div><img src="kaplan/${a[3]}.webp" alt="${a[1]}"></div>`;return k},
-  kur(){if(this.k)return;this.k=1;const S=$('#es-sec');ES.forEach((a,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',a[1]);b.innerHTML=`<img src="kaplan/y/${a[0]}-k.webp" alt="">`;b.onclick=()=>this.sec(i);S.append(b);kagit(b)});
+SN.s10={i:-1,kat(a){const k=document.createElement('div');k.className='kat';k.innerHTML=`<div><img src="kaplan/${a[3]}.avif" alt="${a[1]}"></div>`;return k},
+  kur(){if(this.k)return;this.k=1;const S=$('#es-sec');ES.forEach((a,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',a[1]);b.innerHTML=`<img src="kaplan/y/${a[0]}-k.avif" alt="">`;b.onclick=()=>this.sec(i);S.append(b);kagit(b)});
     const u=$('.es-u'),m=$('img',u),d=document.createElement('div'),d2=document.createElement('div');d.append(d2);d2.append(m);d2.style.cssText='position:absolute;inset:0';u.append(d);d.style.clipPath=yatay(u,1,0,0);d2.style.clipPath=yatay(u,1,0,5);this.sec(0)},
   sec(i){if(i===this.i)return;const S=$('#es-a'),eski=S.lastElementChild,y=this.kat(ES[i]);this.i=i;S.prepend(y);const e=$('#es');y.style.clipPath=yatay(e,1,1,0);y.firstChild.style.clipPath=yatay(e,1,1,5);
     $$('#es-sec button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));$('#es-ad').textContent=ES[i][1];$('#es-yaz p').textContent=ES[i][2];

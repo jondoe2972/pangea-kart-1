@@ -23,7 +23,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.webp`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`${KLS}/${l.f}.avif`;const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s)}
 }
@@ -34,7 +34,7 @@ $('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}
 const OK_='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
 /* ---- dişlere bas: biri çeneyi kapatır ---- */
 const O=L[OY].m,ox=O.getContext('2d'),K=L[OY].t,U=KB.u={mod:'bekle',t:0,bas:[],tet:0,ka:0};let W=0,H=0,gd=1;const YK=480;
-const DI=new Image;DI.src=KLS+'/dis.webp';const UI=new Image;UI.src=KLS+'/ust.webp';
+const DI=new Image;DI.src=KLS+'/dis.avif';const UI=new Image;UI.src=KLS+'/ust.avif';
 const DS=[[264,1310],[270,1575],[306,1695],[374,1655],[494,1690],[580,1715],[650,1640],[732,1570],[777,1500],[803,1415],[826,1350],[914,1285]].map(([x,y])=>[x,y-YK]);
 /* üst çenenin alt kenarı (fotoğraftan) */
 const UC=[[0,1080],[150,1100],[200,1185],[240,1312],[262,1225],[300,1285],[335,1242],[375,1190],[415,1250],[440,1205],[468,1266],[498,1200],[530,1256],[560,1200],[592,1302],[632,1215],[655,1318],[695,1210],[720,1250],[745,1265],[760,1220],[790,1306],[830,1190],[865,1130],[930,1040],[1080,960]].map(([x,y])=>[x,y-YK]);

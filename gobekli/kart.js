@@ -1,6 +1,6 @@
 'use strict';
 Kur('gobekli','M3 4h18v6h-5.5v11h-7V10H3z',[
-['kapak','Göbeklitepe',{html:`<img class="f" src="gobekli/kapak.webp" alt="Göbeklitepe’de duvarın içinde ayakta duran T biçimli dikilitaş"><h1><span>Göbekli</span><span>tepe</span></h1><p>Dünyanın bilinen en eski anıtsal yapılarından biridir.</p>`}],
+['kapak','Göbeklitepe',{html:`<img class="f" src="gobekli/kapak.avif" alt="Göbeklitepe’de duvarın içinde ayakta duran T biçimli dikilitaş"><h1><span>Göbekli</span><span>tepe</span></h1><p>Dünyanın bilinen en eski anıtsal yapılarından biridir.</p>`}],
 ['mesale','Meşaleyle bak',{html:`<canvas id="tc" class="d3" aria-hidden="true"></canvas><canvas id="tu" data-tut role="img" aria-label="Karanlıkta bir dikilitaş. Parmağın meşale, ışık yandan vurunca kabartmalar belirir."></canvas><h2>Meşaleyle bak</h2><p id="ti" role="status"></p><p id="tsy"></p><button class="d" id="taf" hidden>Süreni paylaş</button>`}],
 ['insan','Taş bir insan',{f:'insan',alt:'Üzerinde kol ve tilki kabartması olan T biçimli taş',p:'Üstteki kalın parça baş, altı gövde. Bak, yanında bükülü bir kol var. Kolun altında bir tilki.',c:'#c98a4b',y:'#24140a',op:'50% 30%'}],
 ['yas','Stonehenge torun sayılır',{f:'cukur',alt:'Yuvarlak bir yapı, içinde ve çevresinde T biçimli dikilitaşlar',p:'Şanlıurfa’daki bu yapılar yaklaşık 11.500 yıllıktır. Neden yapıldıkları kesin bilinmiyor. Stonehenge’den ve Büyük Piramit’ten yaklaşık yedi bin yıl eskidirler.',c:'#7a3b1c',y:'#ffe9c9'}],
@@ -20,7 +20,7 @@ const tc=$('#tc'),tu=$('#tu'),ux=tu.getContext('2d'),gc=$('#gecis'),gx=gc.getCon
 const TAS=[{f:'tas1',ad:'2. taş',b:[['Yaban öküzü',.50,.27,.17],['Tilki',.53,.455,.15],['Turna',.52,.73,.17]]},{f:'tas2',ad:'Akbaba Taşı',b:[['Çantaya benzer üç biçim',.48,.27,.20],['Akbaba',.36,.69,.13],['Yuvarlak bir şey',.555,.685,.07],['Bir kuş daha',.76,.80,.13]]}];
 const D={hal:'bos',n:0,i:0,bul:[],t0:0,t:0,L:[.5,.5],H:[.5,.5],bas:0,d:0,he:-1,I:1,top:TAS.reduce((a,b)=>a+b.b.length,0),rek:Rekor.al('gobekli'),kv:[],yer:[0,0,1,1]};
 const G={iyi:0,tx:[],im:[]};
-async function kur(){if(G.kur)return G.kur;return G.kur=(async()=>{const g=GL.ac(tc,{alpha:false,preserveDrawingBuffer:true});G.im=await Promise.all(TAS.map(t=>GL.yuk('gobekli/'+t.f+'.webp')));if(!g)return;G.g=g;G.tx=G.im.map(i=>GL.doku(g,i,{mip:1}));
+async function kur(){if(G.kur)return G.kur;return G.kur=(async()=>{const g=GL.ac(tc,{alpha:false,preserveDrawingBuffer:true});G.im=await Promise.all(TAS.map(t=>GL.yuk('gobekli/'+t.f+'.avif')));if(!g)return;G.g=g;G.tx=G.im.map(i=>GL.doku(g,i,{mip:1}));
   G.p=GL.prog(g,GL.tam,`in vec2 v;uniform sampler2D a;uniform vec2 en,ts,l;uniform vec4 k;uniform float t,I,ac;out vec4 o;
 float h2(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float N(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
 float Y(vec2 u,float d){return dot(textureLod(a,u,d).rgb,vec3(.3,.59,.11));}

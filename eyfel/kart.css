@@ -48,7 +48,7 @@ h2{position:absolute;left:5.6cqw;right:17cqw;top:max(26px,3.6cqh);font-size:min(
 #boy b,#kat b{display:block;font-size:min(23cqw,12cqh);letter-spacing:-.02em;font-variant-numeric:lining-nums}
 #boy span,#kat span{display:block;font-weight:700;margin:8px 0 0 3px}
 #tut .alt{color:#fff3ef}
-#defter{position:absolute;right:0;top:max(84px,11cqh);width:41cqw;aspect-ratio:400/112;background:url(tarih.webp) 0 0/100% 1900%;clip-path:polygon(2% 3%,100% 0,100% 98%,0 100%);filter:drop-shadow(0 6px 12px #25122f40)}
+#defter{position:absolute;right:0;top:max(84px,11cqh);width:41cqw;aspect-ratio:400/112;background:url(tarih.avif) 0 0/100% 1900%;clip-path:polygon(2% 3%,100% 0,100% 98%,0 100%);filter:drop-shadow(0 6px 12px #25122f40)}
 
 /* 3 perçin */
 #z3>img{width:auto;height:auto;max-width:none;object-fit:fill;transform-origin:0 0}
@@ -103,7 +103,7 @@ h2{position:absolute;left:5.6cqw;right:17cqw;top:max(26px,3.6cqh);font-size:min(
 #z9{background:#a99a82}#z9>img{height:50%;object-position:50% 0}
 #z9::after{background:linear-gradient(#22102a30,#22102a00 20%,#22102a55 34%,#22102af2 50%)}
 #friz{position:absolute;left:0;right:0;top:24cqh;bottom:2.5cqh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-#friz button{position:relative;flex:0 0 auto;width:100%;min-height:9.4cqh;padding:14px 14cqw 13px 7cqw;font:400 min(6.6cqw,28px)/1.12 "Abril Fatface",serif;color:#f4e6c9;text-shadow:0 -1px 0 #4b3d28,0 2px 2px #3c2f1e;background:linear-gradient(#efe0c2 0 2px,#6b5a43b0 3px 6px,#8a785cb0 7px,#7c6a50c0 80%,#4a3b2ce0),url(isim.webp) calc(var(--n)*27%) 3%/360% auto;border:0}
+#friz button{position:relative;flex:0 0 auto;width:100%;min-height:9.4cqh;padding:14px 14cqw 13px 7cqw;font:400 min(6.6cqw,28px)/1.12 "Abril Fatface",serif;color:#f4e6c9;text-shadow:0 -1px 0 #4b3d28,0 2px 2px #3c2f1e;background:linear-gradient(#efe0c2 0 2px,#6b5a43b0 3px 6px,#8a785cb0 7px,#7c6a50c0 80%,#4a3b2ce0),url(isim.avif) calc(var(--n)*27%) 3%/360% auto;border:0}
 #friz p{background:#22122e;max-height:0;overflow:hidden;transition:max-height .35s}
 #friz p.ac{max-height:230px}#friz p span{display:block;padding:15px 7cqw 18px;max-width:27em}
 

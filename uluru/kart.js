@@ -22,7 +22,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src){l.m.src=`${KLS}/${l.f}.webp`;l.m.decode?.().catch(()=>{})}const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src){l.m.src=`${KLS}/${l.f}.avif`;l.m.decode?.().catch(()=>{})}const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s);if(L[s+1])L[s+1].t.querySelectorAll('img').forEach(r=>r.decode?.().catch(()=>{}))}
 }
@@ -50,13 +50,13 @@ const yol_yer=e=>{const r=yol.getBoundingClientRect();return[e.clientX-r.left,e.
 const dokun=(sayfa,f)=>{let b=null;yol.addEventListener('pointerdown',e=>{b=Math.abs(KB.p-sayfa)<.02?[...yol_yer(e),performance.now()]:null});yol.addEventListener('pointerup',e=>{if(!b)return;const[x,y]=yol_yer(e);if(Math.hypot(x-b[0],y-b[1])<12&&performance.now()-b[2]<600)f(x,y);b=null});yol.addEventListener('pointercancel',()=>{b=null})};
 /*+ortak2*/
 /* kapak: kaya yerinde durur, gün geçer */
-const GN=['gun2','gun3','gun4'].map(a=>{const m=new Image;m.src=`uluru/${a}.webp`;m.alt='';m.className='gn';m.decode?.().catch(()=>{});return m});L[0].m.after(...GN);
+const GN=['gun2','gun3','gun4'].map(a=>{const m=new Image;m.src=`uluru/${a}.avif`;m.alt='';m.className='gn';m.decode?.().catch(()=>{});return m});L[0].m.after(...GN);
 function gunCiz(t){const s=RM?0:(t/2600)%6,v=i=>yum(sin(0,1,(s-i-.45)*1.7));const a=[v(0),v(1),v(2)],s_=v(4.2);GN[0].style.opacity=(a[0]*(1-s_)).toFixed(3);GN[1].style.opacity=(a[1]*(1-s_)).toFixed(3);GN[2].style.opacity=(a[2]*(1-s_)).toFixed(3)}
 /* gri taş pas tutar */
 const PC=document.createElement('canvas');PC.className='tuv';L[2].m.after(PC);
 const PG=gl_(PC,`uniform vec2 r;uniform vec4 b;uniform float q;uniform sampler2D a,p;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float v(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 void main(){vec2 f=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y),u=(f-b.xy)/b.zw;vec3 g=texture2D(a,u).rgb,k=texture2D(p,u).rgb;vec2 w=u*vec2(5.,11.);float n=v(w)*.5+v(w*2.3+4.)*.26+v(w*5.1)*.15+v(w*17.)*.09;float d=n*.8+u.x*.16+(1.-smoothstep(.2,.55,u.y))*.12;float m=smoothstep(d-.03,d+.03,q*1.25-.1);float e=smoothstep(d-.12,d,q*1.25-.1)*(1.-m);vec3 c=mix(g,k,m);c=mix(c,k*vec3(1.25,.72,.35),e*.55*smoothstep(.05,.18,length(g-k)));gl_FragColor=vec4(c,1.);}`,(g,u)=>{g.uniform1i(u.a,0);g.uniform1i(u.p,1)});
-if(PG){PG.doku(0,'uluru/gri.webp');PG.doku(1,'uluru/pas.webp')}let PT=0;
+if(PG){PG.doku(0,'uluru/gri.avif');PG.doku(1,'uluru/pas.avif')}let PT=0;
 function pasCiz(t){if(!PG||PG.hz<2)return;const d=Math.min(1.5,devicePixelRatio||1),[w,h]=boyut(PC,yol.clientWidth,yol.clientHeight,d),[X,Y,sw,sh]=sap(w,h),g=PG.g,u=PG.u,s=RM?5:((t-PT)/1000)%9.5;g.viewport(0,0,w,h);g.uniform2f(u.r,w,h);g.uniform4f(u.b,X(0),Y(0),sw,sh);g.uniform1f(u.q,Math.min(sin(0,1,(s-.8)/4.2),s>8.5?1-(s-8.5):1));g.drawArrays(g.TRIANGLE_STRIP,0,4)}
 hazir=i=>{if(i===2)PT=performance.now()};
 (function don(t){ciz();if(KB.p<1)gunCiz(t);if(Math.abs(KB.p-2)<1)pasCiz(t);requestAnimationFrame(don)})(performance.now());yol.focus({preventScroll:true});

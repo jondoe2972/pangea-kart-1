@@ -28,7 +28,7 @@ void main(){float A=en.x/en.y;vec2 u=(v-yr.xy)/yr.zw;vec3 c;vec3 ust=vec3(.105,.
  vec3 kr=mix(vec3(.62,.74,.92),vec3(1.),smoothstep(0.,.8,bos));float al=clamp(bos+tz*.75,0.,1.)*ka;c=mix(c,kr,al*.93);
  vec2 q=vec2((v.x-.5)*A,v.y);float k=kar(q,t,.75,.13,.10);c+=k*vec3(.95,.97,1.)*.50*ka*smoothstep(.10,.55,v.y+.25);
  c*=1.-.32*smoothstep(.80,1.,v.y);o=vec4(c+(h1(v*en)-.5)*.012,1.);}`);
-    if(!this.iyi)return;if(!this.d){const i=await GL.yuk('everest/kapak.webp');this.or=i.height/i.width;this.d=GL.doku(this.g,i,{mip:1})}}
+    if(!this.iyi)return;if(!this.d){const i=await GL.yuk('everest/kapak.avif');this.or=i.height/i.width;this.d=GL.doku(this.g,i,{mip:1})}}
   ciz(t,ka=1){if(!this.d)return;this.cizim(t,(g,u)=>{const A=this.c.width/this.c.height;/* dağın bütünü ekrana sığar */let en=1/.615,boy=en*A*this.or;if(boy<.60){en*=.60/boy;boy=.60}const sol=.5-.462*en,ust=Math.max(1-boy,.30-.139*boy);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,this.d);g.uniform1i(u.f,0);g.uniform4f(u.yr,Math.min(0,Math.max(1-en,sol)),ust,en,boy);g.uniform1f(u.ka,ka)})}
 }
 /* --- tırmanış --- istasyon: metre, resim, odak x, ek ayar */
@@ -66,7 +66,7 @@ void main(){float A=en.x/en.y;vec2 p=vec2((v.x-.5)*A,v.y);float yk=h/8849.,zv=sm
  float hp=smoothstep(.55,1.,yk);c=mix(c,vec3(dot(c,vec3(.3,.59,.11))),hp*(.22-.18*zv));c*=1.+.03*zv;vec2 m=vec2((v.x-.5)*1.42,(v.y-.50)*1.12);float R=length(m);float dar=(mix(1.25,.80,hp)+.30*zv)-.075*hp*(1.-nef)-.02*gz;c*=1.-.93*smoothstep(dar-.42,dar+.10,R)*smoothstep(.30,.95,yk);
  c*=1.-.30*smoothstep(.30,.0,v.y);c*=1.-.42*smoothstep(.62,1.,v.y);o=vec4(c+(h1(v*en+t)-.5)*.016,1.);}`);
     if(!this.iyi)return;await this.al(0);this.al(1)}
-  async al(i){if(i<0||i>=YER.length||this.D[i])return;this.D[i]={};const r=await GL.yuk('everest/'+YER[i].f+'.webp').catch(()=>null);if(r)this.D[i]={d:GL.doku(this.g,r,{mip:1}),or:r.width/r.height};else this.D[i]=null}
+  async al(i){if(i<0||i>=YER.length||this.D[i])return;this.D[i]={};const r=await GL.yuk('everest/'+YER[i].f+'.avif').catch(()=>null);if(r)this.D[i]={d:GL.doku(this.g,r,{mip:1}),or:r.width/r.height};else this.D[i]=null}
   /* metre → hangi iki fotoğraf, aradaki yer */
   yer(){let i=0;while(i<YER.length-2&&this.m>=YER[i+1].m)i++;return[i,kis((this.m-YER[i].m)/(YER[i+1].m-YER[i].m))]}
   ciz(t,ruz=1){if(!this.iyi)return;const[i,q0]=this.yer();for(let j=i-1;j<i+3;j++)this.al(j);const a=this.D[i]?.d?this.D[i]:null,b=this.D[i+1]?.d?this.D[i+1]:null;if(!a&&!b)return;const q=a?b?q0:0:1,A=a||b,B=b||a;const yk=this.m/8849;

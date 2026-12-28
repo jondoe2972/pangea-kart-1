@@ -81,7 +81,7 @@ button:focus-visible,#iz-kay:focus-visible{outline:3px solid #ffd27a;outline-off
 #s3 .alt,#s3 .hb,#s3 .bas{z-index:1}
 
 /* sıçrama */
-#yer{position:absolute;left:0;right:0;top:-420px;bottom:-420px;background:url(zemin.webp) 0 0/420px;will-change:transform}
+#yer{position:absolute;left:0;right:0;top:-420px;bottom:-420px;background:url(zemin.avif) 0 0/420px;will-change:transform}
 #dunya{position:absolute;inset:0;will-change:transform}
 .cizgi{position:absolute;left:0;right:0;height:0;border-top:4px solid #a23423;color:#8d2618}
 #c-kl{border-color:var(--koyu);color:var(--koyu)}
@@ -119,7 +119,7 @@ button:focus-visible,#iz-kay:focus-visible{outline:3px solid #ffd27a;outline-off
 /* iz sürme */
 #iz-kay{position:absolute;inset:0;overflow-y:scroll;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;outline-offset:-4px!important}
 #iz-kay::-webkit-scrollbar{display:none}
-#iz-ic{position:relative;overflow:hidden;background:url(zemin.webp) 0 0/420px}
+#iz-ic{position:relative;overflow:hidden;background:url(zemin.avif) 0 0/420px}
 #soy-yaz{position:absolute;left:18px;width:min(64%,330px)}
 .izi{opacity:0;transform:var(--t) scale(1.35)}
 .izi.bas{opacity:1;transform:var(--t);transition:opacity .12s,transform .16s cubic-bezier(.2,.9,.3,1)}

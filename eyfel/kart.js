@@ -20,7 +20,7 @@ addEventListener('pointerdown',()=>ac(),{capture:true});
 
 /* ---------- 0: kapak. Harfler kulenin arkasında, hepsi suya yansır ---------- */
 const kap={O:document.createElement('canvas'),hazir:0,ctx:null,dal:0,dx:.5};
-const KG=resim('eyfel/kapak.webp',kapKur),KK=resim('eyfel/kule.webp',kapKur);
+const KG=resim('eyfel/kapak.avif',kapKur),KK=resim('eyfel/kule.avif',kapKur);
 function kapKur(){
   if(!W||!KG.naturalWidth||!KK.naturalWidth)return;const hz=Math.round(H*.665),O=kap.O;kap.hz=hz;O.width=W*D;O.height=hz*D;const c=O.getContext('2d');c.setTransform(D,0,0,D,0,0);c.imageSmoothingQuality='high';
   const s=Math.max(hz/1364,W/1040)*1.0,x=W/2-523*s,y=hz-1364*s;c.drawImage(KG,x,y,1040*s,1364*s);
@@ -57,7 +57,7 @@ s.addEventListener('pointerdown',e=>{const r=K.getBoundingClientRect();cz.tut=e.
 const KARE=[['10 Ağustos 1887',10],['9 Eylül 1887',20],['8 Ekim 1887',31],['10 Kasım 1887',38],['12 Aralık 1887',45],['15 Mart 1888',57],['10 Nisan 1888',60],['10 Mayıs 1888',68],['14 Haziran 1888',92],['10 Temmuz 1888',115],['14 Ağustos 1888',115],['14 Eylül 1888',126],['14 Ekim 1888',151],['14 Kasım 1888',188],['26 Aralık 1888',219],['20 Ocak 1889',253],['12 Şubat 1889',282],['12 Mart 1889',300],['31 Mart 1889',312]];
 const KSOZ=[[0,'Théophile Feau, karşıdaki sarayın kulesine çıkıp neredeyse her ay aynı kareyi çekti. Kaydır, kule yükselsin.'],[3,'Dört ayak ayrı ayrı çıkıyor. Ortadaki ahşap iskeleler onları tutuyor.'],[5,'Birinci kat. Dört ayak burada birleşti. Bundan sonrası hızlandı.'],[8,'Parçalar fabrikadan hazır geldi: 18.038 parça, hepsinin ayrı çizimi vardı.'],[10,'İkinci kat, 115 metre.'],[13,'Artık Paris’teki her şeyden yüksek.'],[16,'300 işçi çalışıyor. İki yılda bitecek.'],[18,'31 Mart 1889. Eiffel tepeye çıkıp bayrağı astı. Dünyanın en yüksek yapısı, 41 yıl boyunca da öyle kaldı.']];
 const kur={m:[],k:-1};
-function kurKur(){if(kur.m.length)return;KARE.forEach((k,i)=>{const m=resim(`eyfel/y${String(i+1).padStart(2,'0')}.webp`);Z[2].append(m);kur.m.push(m)})}
+function kurKur(){if(kur.m.length)return;KARE.forEach((k,i)=>{const m=resim(`eyfel/y${String(i+1).padStart(2,'0')}.avif`);Z[2].append(m);kur.m.push(m)})}
 function kurCiz(){
   if(!kur.m.length)return;const pan=lerp(-.175,0,yum(.42,.92,q2))*H,f=q2*18,i=Math.min(17,Math.floor(f)),t=f-i,g=yum(.12,.88,t);
   kur.m.forEach((m,n)=>{const o=n===i?1:n===i+1?g:0;if(m.o!==o){m.o=o;m.style.opacity=o;m.style.visibility=o?'inherit':'hidden'}if(o)m.style.transform=`translateY(${pan}px) scale(1.05)`});
@@ -90,7 +90,7 @@ function perCiz(dt,o){
 
 /* ---------- 4: kuleyi Paris'ten silmek ---------- */
 const sil={c:null,m:null,g:null,al:new Set,bitti:0,don:0,dalga:[],eski:null};
-function silKur(){sil.m??=resim('eyfel/paris.webp',silKur);if(!sil.m.naturalWidth||!W)return;sil.c=tuval($('#silcv'));const s=Math.max(W/860,H/1800);sil.s=s;sil.x=(W-860*s)/2;sil.y=(H-1800*s)/2;sil.bitti=0;sil.al.clear();silDol()}
+function silKur(){sil.m??=resim('eyfel/paris.avif',silKur);if(!sil.m.naturalWidth||!W)return;sil.c=tuval($('#silcv'));const s=Math.max(W/860,H/1800);sil.s=s;sil.x=(W-860*s)/2;sil.y=(H-1800*s)/2;sil.bitti=0;sil.al.clear();silDol()}
 function silDol(){sil.c.globalCompositeOperation='source-over';sil.c.clearRect(0,0,W,H);sil.c.drawImage(sil.m,sil.x,sil.y,860*sil.s,1800*sil.s)}
 function silSur(x,y){
   if(!sil.c||sil.bitti)return;const c=sil.c,r=W*.085,o=sil.eski||[x,y];c.globalCompositeOperation='destination-out';const n=Math.ceil(Math.hypot(x-o[0],y-o[1])/(r*.25))+1;
@@ -133,14 +133,14 @@ function asaCiz(dt){
 /* ---------- 6: kulenin altı, kaleydoskop ---------- */
 const kal={gl:null,k:0,hk:0,a:0,ha:0,z:1,x:0};
 function kalKur(){
-  if(kal.gl||kal.yok)return;const c=$('#kalcv');c.width=W*D;c.height=H*D;const g=c.getContext('webgl',{alpha:false,antialias:false});if(!g){kal.yok=1;c.remove();const m=resim('eyfel/kaleyd.webp');Z[6].append(m);return}
+  if(kal.gl||kal.yok)return;const c=$('#kalcv');c.width=W*D;c.height=H*D;const g=c.getContext('webgl',{alpha:false,antialias:false});if(!g){kal.yok=1;c.remove();const m=resim('eyfel/kaleyd.avif');Z[6].append(m);return}
   const P=g.createProgram();[[g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[g.FRAGMENT_SHADER,`precision highp float;uniform sampler2D r;uniform vec2 b;uniform float k,a,z;
 void main(){vec2 u=(gl_FragCoord.xy-.5*b-vec2(0.,.035*b.y))/b.y;float R=length(u),t=atan(u.y,u.x);float N=3.14159265/6.;
 float f=mod(t+a*.35,2.*N);f=abs(f-N)+a*.8+.3;vec2 duz=u*.98,kat=vec2(cos(f),sin(f))*R*1.12+vec2(.055,.025)*k;
 vec2 q=mix(duz,kat,k);q=q*z+.5;q=abs(mod(q+1.,2.)-1.);q=1.-abs(1.-q);vec3 c=texture2D(r,vec2(q.x,q.y)).rgb;
 c=mix(c,c*vec3(1.12,.98,1.1),k);gl_FragColor=vec4(c*(1.-.35*smoothstep(.3,.62,R)),1.);}`]].forEach(([t,s])=>{const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(h));g.attachShader(P,h)});
   g.linkProgram(P);g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'a');const l=g.getAttribLocation(P,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
-  kal.u=Object.fromEntries(['b','k','a','z'].map(n=>[n,g.getUniformLocation(P,n)]));const m=resim('eyfel/kaleyd.webp',()=>{g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,1);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,m);for(const[q,v]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,q,v);kal.hazir=1});kal.gl=g;
+  kal.u=Object.fromEntries(['b','k','a','z'].map(n=>[n,g.getUniformLocation(P,n)]));const m=resim('eyfel/kaleyd.avif',()=>{g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,1);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,m);for(const[q,v]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,q,v);kal.hazir=1});kal.gl=g;
 }
 {const s=$('#s6');s.addEventListener('pointerdown',e=>{kal.bas=1;kal.x=e.clientX;kal.y=e.clientY});s.addEventListener('pointermove',e=>{if(!kal.bas)return;const d=e.clientX-kal.x;kal.x=e.clientX;kal.ha+=d/W*3.2;if(Math.abs(d)>1.5)kal.hk=1;if(kal.hk)yaz($('#kyaz'),'Aynı demir, bin ayrı desen. Bu fotoğrafta hiçbir şey çizilmedi, yalnız aynaya tutuldu.')});for(const o of['pointerup','pointercancel','pointerleave'])s.addEventListener(o,()=>kal.bas=0)}
 function kalCiz(dt){
@@ -151,7 +151,7 @@ function kalCiz(dt){
 /* ---------- 7: kulenin boyaları ---------- */
 const BOYA=[['1887','#d8503a','Parçalar fabrikadan boyalı geldi. Adı Venedik kırmızısı. Parmağını sağa sür, yıllar geçsin.'],['1889','#a8482f','Açılışta kızıl kahveydi.'],['1892','#b9762f','Üç yıl sonra toprak rengine döndü.'],['1899',['#ffe98f','#f0932b'],'Beş ton birden: dibi turuncu, tepesi açık sarı.'],['1907','#cf9d44','Sarımsı kahve. Gustave Eiffel en çok bunu severdi.'],['1968','#a07c5c','Kulenin artık kendi rengi var: Eyfel kahvesi.'],['Şimdi','#d6a74c','Eiffel’in sevdiği sarıya geri dönülüyor. Her boyamada 60 ton boya gider.']];
 const boy={t:0,h:0,m:null,g:null,v:[]};
-function boyKur(){if(!boy.m){boy.m=resim('eyfel/demir.webp',()=>{boy.v=[];boy.kirli=1});boy.g=resim('eyfel/demirgok.webp',()=>boy.kirli=1);BOYA.forEach((b,i)=>{const d=document.createElement('button');d.style.setProperty('--c',Array.isArray(b[1])?`linear-gradient(${b[1]})`:b[1]);d.setAttribute('aria-label',b[0]);d.onclick=()=>{boy.h=i};$('#renkler').append(d)})}boy.c=tuval($('#boycv'));boy.v=[];boy.kirli=1}
+function boyKur(){if(!boy.m){boy.m=resim('eyfel/demir.avif',()=>{boy.v=[];boy.kirli=1});boy.g=resim('eyfel/demirgok.avif',()=>boy.kirli=1);BOYA.forEach((b,i)=>{const d=document.createElement('button');d.style.setProperty('--c',Array.isArray(b[1])?`linear-gradient(${b[1]})`:b[1]);d.setAttribute('aria-label',b[0]);d.onclick=()=>{boy.h=i};$('#renkler').append(d)})}boy.c=tuval($('#boycv'));boy.v=[];boy.kirli=1}
 function boyali(i){
   if(boy.v[i])return boy.v[i];const c=document.createElement('canvas'),x=c.getContext('2d'),s=boy.s,k=Math.min(D,1.6);c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0);x.drawImage(boy.m,boy.x,boy.y,985*s,2133*s);x.globalCompositeOperation='multiply';const r=BOYA[i][1];if(Array.isArray(r)){const g=x.createLinearGradient(0,boy.y,0,boy.y+1750*s);g.addColorStop(0,r[0]);g.addColorStop(1,r[1]);x.fillStyle=g}else x.fillStyle=r;x.fillRect(0,0,W,H);x.globalCompositeOperation='screen';x.globalAlpha=.10;x.fillRect(0,0,W,H);x.globalAlpha=1;x.globalCompositeOperation='destination-in';x.drawImage(boy.m,boy.x,boy.y,985*s,2133*s);return boy.v[i]=c}
 {const s=$('#s7');let x=0,y=0,b=0;s.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;b=1;x=e.clientX});s.addEventListener('pointermove',e=>{if(!b)return;const d=e.clientX-x;x=e.clientX;boy.h=kis(boy.h+d/W*1.25,0,6)});for(const o of['pointerup','pointercancel','pointerleave'])s.addEventListener(o,()=>{if(b){b=0;boy.h=Math.round(boy.h+(boy.h>boy.t?.22:-.22));boy.h=kis(boy.h,0,6)}})}
@@ -169,14 +169,14 @@ function orgKur(){
   const yer=[[.26,.0],[.74,.0],[.26,.5],[.74,.5],[.5,.25],[.5,.75]].map(([a,v],i)=>[w*a,v*bh*2+bh/2]);
   // iki sütun + ortada kayan üçüncü: altı göz
   const pos=[[w*.25,bh*.5],[w*.75,bh*.5],[w*.25,bh*1.52],[w*.75,bh*1.52]];const gw=w*.5,gh=h/3;const g=[];for(let r=0;r<3;r++)for(let s=0;s<2;s++)g.push([gw*(s+.5),gh*(r+.5)]);
-  AKR.forEach((a,i)=>{const d=document.createElement('button'),[cx,cy]=g[i];d.style.cssText=`left:${cx-gw/2}px;top:${cy-gh/2}px;width:${gw}px;height:${gh}px;background-image:url(eyfel/${a[0]}.webp)`;d.innerHTML='<span></span>';d.firstChild.textContent=a[1].split(' ')[a[1][0]==='L'?1:0];d.setAttribute('aria-label',a[1]);d.onclick=()=>akrAc(i);k.append(d)});
+  AKR.forEach((a,i)=>{const d=document.createElement('button'),[cx,cy]=g[i];d.style.cssText=`left:${cx-gw/2}px;top:${cy-gh/2}px;width:${gw}px;height:${gh}px;background-image:url(eyfel/${a[0]}.avif)`;d.innerHTML='<span></span>';d.firstChild.textContent=a[1].split(' ')[a[1][0]==='L'?1:0];d.setAttribute('aria-label',a[1]);d.onclick=()=>akrAc(i);k.append(d)});
   const kiris=(x0,y0,x1,y1)=>{const L=Math.hypot(x1-x0,y1-y0),e=Math.max(11,w*.032);x.save();x.translate(x0,y0);x.rotate(Math.atan2(y1-y0,x1-x0));x.shadowColor='#0009';x.shadowBlur=9;x.shadowOffsetY=5;const q=x.createLinearGradient(0,-e/2,0,e/2);[[0,'#d9c3a4'],[.12,'#a98c6b'],[.2,'#7a6049'],[.5,'#8f745a'],[.82,'#6b523f'],[1,'#3d2c26']].forEach(s=>q.addColorStop(...s));x.fillStyle=q;x.fillRect(-4,-e/2,L+8,e);x.shadowColor='#0000';for(let a=14;a<L-4;a+=22)for(const s of[-.27,.27]){x.fillStyle='#3b2a24';x.beginPath();x.arc(a+.8,e*s+1.1,2.5,0,7);x.fill();x.fillStyle='#d8c2a2';x.beginPath();x.arc(a,e*s,2,0,7);x.fill()}x.restore()};
   for(let r=0;r<3;r++)for(let s=0;s<2;s++){const X=gw*s,Yy=gh*r;kiris(X+gw/2,Yy,X,Yy+gh/2);kiris(X+gw/2,Yy,X+gw,Yy+gh/2);kiris(X,Yy+gh/2,X+gw/2,Yy+gh);kiris(X+gw,Yy+gh/2,X+gw/2,Yy+gh)}
   for(let r=0;r<=3;r++)for(let s=0;s<2;s++)dugum(gw*(s+.5),gh*r);for(let r=0;r<3;r++)for(let s=0;s<=2;s++)dugum(gw*s,gh*(r+.5));
   function dugum(a,b){const e=Math.max(17,w*.05);x.save();x.translate(a,b);x.shadowColor='#000a';x.shadowBlur=8;x.shadowOffsetY=4;const q=x.createLinearGradient(-e,-e,e,e);q.addColorStop(0,'#c4a988');q.addColorStop(1,'#5e4838');x.fillStyle=q;x.beginPath();for(let i=0;i<8;i++){const t=Math.PI/8+i*Math.PI/4;x.lineTo(Math.cos(t)*e,Math.sin(t)*e)}x.fill();x.shadowColor='#0000';for(let i=0;i<6;i++){const t=i*Math.PI/3,c=Math.cos(t)*e*.6,d=Math.sin(t)*e*.6;x.fillStyle='#39281f';x.beginPath();x.arc(c+1,d+1.3,3.2,0,7);x.fill();x.fillStyle='#e2cdae';x.beginPath();x.arc(c,d,2.6,0,7);x.fill()}x.restore()}
   k.append(c);
 }
-function akrAc(i){ac();demirSes(.6);const a=AKR[i],o=$('#oda2');o.innerHTML='<img alt=""><div><h3></h3><b></b><p></p><button class="plaka">Örgüye dön</button></div>';$('img',o).src=`eyfel/${a[0]}.webp`;$('h3',o).textContent=a[1];$('b',o).textContent=a[2];$('p',o).textContent=a[3];$('button',o).onclick=akrKapa;o.hidden=false;if(!sakin)o.animate([{opacity:0},{opacity:1}],{duration:260});$('button',o).focus({preventScroll:true})}
+function akrAc(i){ac();demirSes(.6);const a=AKR[i],o=$('#oda2');o.innerHTML='<img alt=""><div><h3></h3><b></b><p></p><button class="plaka">Örgüye dön</button></div>';$('img',o).src=`eyfel/${a[0]}.avif`;$('h3',o).textContent=a[1];$('b',o).textContent=a[2];$('p',o).textContent=a[3];$('button',o).onclick=akrKapa;o.hidden=false;if(!sakin)o.animate([{opacity:0},{opacity:1}],{duration:260});$('button',o).focus({preventScroll:true})}
 function akrKapa(){$('#oda2').hidden=true}
 
 /* ---------- 9: sorular, isim kuşağında ---------- */

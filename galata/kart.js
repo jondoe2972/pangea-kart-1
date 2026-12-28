@@ -18,7 +18,7 @@ S.forEach(([f,h,yer,g],i)=>{
   const z=document.createElement('div'),t=document.createElement('article');z.className='z';let m;
   if(i===OY){m=document.createElement('canvas');m.id='oyun'}else{m=new Image;m.alt=''}
   z.append(m);if(g)z.style.setProperty('--g',g);
-  if(!i){const h1=document.createElement('h1'),k=new Image;h1.textContent='Galata';k.src='galata/kule.webp';k.alt='';k.className='on';z.append(h1,k);z.classList.add('kap')}
+  if(!i){const h1=document.createElement('h1'),k=new Image;h1.textContent='Galata';k.src='galata/kule.avif';k.alt='';k.className='on';z.append(h1,k);z.classList.add('kap')}
   sah.append(z);L.push({z,m,f,g});yol.append(document.createElement('i'));
   t.className=yer;t.innerHTML=i===OY?$('#oyunyazi').innerHTML:`<div>${h}</div>`;yz.append(t);A.push(t)});
 const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,behavior:yumusak?'smooth':'instant'})}};
@@ -50,7 +50,7 @@ function ciz(){
   const H=yol.clientHeight,p=yol.scrollTop/H,n=Math.floor(p+1e-4),e=sin(0,1,p-n),gec=e>.001;
   if(gec)suru(e,n+1);else if(!temiz)suru(0,0);
   if(p===KB.p)return;KB.p=p;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`galata/${l.f}.webp`;l.z.style.visibility=i===n?'visible':'hidden'});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src)l.m.src=`galata/${l.f}.avif`;l.z.style.visibility=i===n?'visible':'hidden'});
   L[n].m.style.transform=`scale(${1+.05*e})`;
   A.forEach((a,i)=>{const d=Math.abs(p-i),ac=d<.5;a.style.visibility=ac?'visible':'hidden';if(ac)a.style.opacity=1-sin(0,1,(d-.06)/.3)});
   const s=Math.round(p);if(s!==son){son=s;A.forEach((a,i)=>{a.classList.toggle('on',i===s);a.inert=i!==s});hazir(s)}
@@ -61,7 +61,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-git]');if(
 $('#kac').onclick=()=>{const k=$('#kunye');k.hidden=false;k.innerHTML='<h2>Fotoğraflar</h2><p>Hepsi Unsplash’ten. Kapakta kule ayrı katmana alındı, uçuştaki siluetler kodla çizildi. Saray fotoğrafındaki kule Topkapı’nın Adalet Kulesi.</p><ul></ul>';FOT.forEach(f=>{const l=document.createElement('li');l.textContent=f[0]+': '+f[1];$('ul',k).append(l)})};
 $('#kapat').onclick=()=>{const k=$('#kunye');if(!k.hidden){k.hidden=true;return}if(parent!==window)parent.postMessage('kart-kapat','*');else if(history.length>1)history.back();else location.href='index.html'};
 /* ---- uçuş: basılı tut = burnu kaldır, bırak = dal. Martıların döndüğü yerde hava yükselir ---- */
-const O=L[OY].m,ox=O.getContext('2d'),GOK=new Image;GOK.src='galata/gok.webp';
+const O=L[OY].m,ox=O.getContext('2d'),GOK=new Image;GOK.src='galata/gok.avif';
 const U=KB.u={mod:'bekle',x:0,h:98,v:72,a:0,bas:false,t:0,en:0},HED=3200,KIY=2960,YER=14;
 // [x, yükseklik, yarıçap, güç]
 const HAVA=[[430,92,112,38],[880,128,100,38],[1330,92,86,38],[1760,140,84,38],[2190,98,80,38],[2620,128,78,38]];

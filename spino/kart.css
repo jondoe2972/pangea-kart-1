@@ -46,7 +46,7 @@ section.x article{position:absolute;inset:0;padding:0;max-width:none}
 .alt{position:absolute;left:7cqw;right:7cqw;bottom:max(30px,4.6cqh)}
 section.x .alt p{font-size:min(22px,2.7cqh);line-height:1.32;font-weight:700;margin-bottom:12px;text-wrap:balance}
 h1{position:absolute;inset:0;margin:0;overflow:hidden}
-h1 i{position:absolute;top:9.9%;width:9.63%;height:29.49%;background:url(g_harf.webp) 0 0/1100% 100% no-repeat;transform-origin:50% 100%;transform:rotate(var(--r))}
+h1 i{position:absolute;top:9.9%;width:9.63%;height:29.49%;background:url(g_harf.avif) 0 0/1100% 100% no-repeat;transform-origin:50% 100%;transform:rotate(var(--r))}
 .gor h1 i{animation:kalk .9s calc(var(--i)*90ms + .15s) cubic-bezier(.2,1.25,.4,1) both,sal 4.6s calc(var(--i)*120ms + 1.7s) ease-in-out infinite}
 @keyframes kalk{from{transform:rotate(calc(var(--r)*2)) scaleY(.02)}}
 @keyframes sal{50%{transform:rotate(calc(var(--r) + .7deg)) scaleY(1.008)}}

@@ -21,7 +21,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src){l.m.src=`${KLS}/${l.f}.webp`;l.m.decode?.().catch(()=>{})}const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src){l.m.src=`${KLS}/${l.f}.avif`;l.m.decode?.().catch(()=>{})}const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s);if(L[s+1])L[s+1].t.querySelectorAll('img').forEach(r=>r.decode?.().catch(()=>{}))}
 }
@@ -51,7 +51,7 @@ const dokun=(sayfa,f)=>{let b=null;yol.addEventListener('pointerdown',e=>{b=Math
 /* oyun: zincirleri çek, ters çevir, kulen olsun */
 const K=L[OY].t,C=L[OY].m,U=KB.u={mod:'bekle',s:[.33,.23,.14],v:[.33,.23,.14],h:[0,0,0],f:0,d:0};C.style.display='none';const CV=document.createElement('canvas');CV.className='tuv';C.after(CV);
 const mod=m=>{U.mod=m;K.dataset.mod=m;const o=m==='oyna';yol.style.overflowY=o?'hidden':'';yol.style.touchAction=o?'none':'';K.classList.remove('cv');if(o)KB.git(OY)};
-const yuk=a=>{const m=new Image;m.src=`sagrada/${a}.webp`;m.decode?.().catch(()=>{});return m},TAS=yuk('tas'),GOK=yuk('gok');
+const yuk=a=>{const m=new Image;m.src=`sagrada/${a}.avif`;m.decode?.().catch(()=>{});return m},TAS=yuk('tas'),GOK=yuk('gok');
 const DZ=[[.115,.15,2],[.885,.15,2],[.28,.18,1],[.72,.18,1],[.5,.26,0]];
 const egri=(d,W,H,o)=>{const[x,w,g]=d,s=o.v[g]*H,a=1.1+Math.min(1.7,s/(w*W)*.42),sw=o.sal*(g+1)*Math.sin(o.t*.0014+g*1.3+x*4),P=[];for(let i=0;i<=40;i++){const u=i/40,k=kat(u,a);P.push([(x+w*(u-.5))*W+sw*k,o.y+s*k*o.c])}return P};
 function zincir(c,P,z,o){let kalan=0,n=0;const h=new Path2D,b=new Path2D;for(let i=1;i<P.length;i++){const[a,e]=P[i-1],[p,q]=P[i],l=Math.hypot(p-a,q-e),A=Math.atan2(q-e,p-a),C_=Math.cos(A),S_=Math.sin(A);let k=kalan;for(;k<l;k+=6.4*z,n++){const x=a+(p-a)*k/l,y=e+(q-e)*k/l;if(n%2){b.moveTo(x-3*z*C_,y-3*z*S_);b.lineTo(x+3*z*C_,y+3*z*S_)}else{h.moveTo(x+4.6*z*C_,y+4.6*z*S_);h.ellipse(x,y,4.6*z,2.7*z,A,0,7)}}kalan=k-l}c.lineCap='round';c.lineWidth=2.1*z;c.globalAlpha=o;c.strokeStyle='#ffab6b';c.stroke(h);c.strokeStyle='#fff1df';c.stroke(b);c.globalAlpha=1}

@@ -15,7 +15,7 @@ Kur('fuji','M2 20L9 7l2 2 1.500-2L14 9l1-2 7 13zM2 20h20',[
 ['son','Fuji’yi trenden görebilirsin',{f:'tren',alt:'Kiraz ağaçları, hızlı tren ve karlı Fuji',p:'Tokyo’dan Osaka’ya giden hızlı tren dağın önünden geçer. Hava açıksa Fuji’yi pencereden görürsün.',op:'44% 50%',son:1}]
 ],{k:['UNESCO Dünya Mirası, no 1418','British Museum ve Met: Hokusai, Büyük Dalga','C. Korenberg: Büyük Dalga baskılarının sayımı','Japonya Jeoloji Kurumu: Fuji yanardağı','Bulletin of Volcanology, 2015: 1707 patlaması','Cartwright ve Nakamura: resimdeki dalganın türü','Fuji resmî tırmanış sitesi: Tırmanış yolları','Japonya hükûmeti: Fuji için kül planı'],n:'Hareketli dalga, Hokusai’nin gerçek baskısından yapılmış bir canlandırmadır. “Fuji’nin bir günü” sayfası çizimdir.',f:['Hokusai baskıları: kamu malı, Wikimedia Commons','Joshua Rappeneker, Mr Wabu, juglar del zipa: Flickr, CC BY-SA','bixentro, melenama, mayanais, Dave Lonsdale, AnSchieber: Flickr, CC BY'],fn:'Bazı fotoğraflar yapay zekâyla büyütüldü.'});
 let M;const YT=()=>performance.now()/1000%900,D1=new Dalga($('#a1')),D2=new Dalga($('#a2')),G3=new Gun($('#a3'));let isim='';
-const acD=async D=>{await D.kur();D.boyut(M);if(D.yok)D.c.style.background='url(fuji/dalga.webp) 56% 100%/auto 82% no-repeat #ecd9b0'};
+const acD=async D=>{await D.kur();D.boyut(M);if(D.yok)D.c.style.background='url(fuji/dalga.avif) 56% 100%/auto 82% no-repeat #ecd9b0'};
 const kapakCiz=t=>D1.ciz(t,{ust:.17,x:sakin?.60:.60-.10*Math.cos(M.zm*.16)*Math.exp(-M.zm*.02),g:sakin?0:1});
 /* baskı: üç kalıp, en son resim canlanır */
 const SIRA=[[2,'Parmağını kâğıda sürt. Önce koyu mavi basılır.'],[1,'Güzel oldu. Şimdi açık maviyi sürt.'],[0,'Son olarak gökyüzünü ve kayıkları bas.']];let ka=0,bs=[0,0,0],bit=0,gc2=0,son2=null,say2=0,nf2=null;
@@ -38,7 +38,7 @@ c.addEventListener('pointerup',e=>{if(performance.now()-tp<350&&Math.abs(e.clien
 M=new Motor({sn:{
 kapak:{async yukle(){await 0;while(!M)await bekle(5);await acD(D1);if(D1.iyi)kapakCiz(1)},boyut(){D1.boyut(M)},her(){if(D1.iyi)kapakCiz(YT())}},
 baski:{oyun:1,async gir(){await acD(D2);if(D2.yok){$('#bd').hidden=false;ka=3}},boyut(){D2.boyut(M)},cik(){nf2?.kes();nf2=null},her(t,dt){if(!D2.iyi||Afis.acik)return;if(ka>2)gc2=Math.min(sakin?0:1,gc2+dt*.5);D2.ciz(YT(),{ust:.17,x:.60,kip:1,bs:ka>2&&!bit?[1,1,1]:bs,g:gc2*gc2*(3-2*gc2)})}},
-gun:{oyun:1,gir(){G3.kur();G3.boyut(M);if(G3.yok)G3.c.style.background='url(fuji/kizil.webp) 78% 60%/cover';saatYaz()},boyut(){G3.boyut(M)},her(t,dt){if(!G3.iyi)return;if(oto&&!sakin)hd+=dt*.55;sa+=(hd-sa)*Math.min(1,dt*7);saatYaz();G3.ciz(YT(),sa)},tus(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft')return false}}},
+gun:{oyun:1,gir(){G3.kur();G3.boyut(M);if(G3.yok)G3.c.style.background='url(fuji/kizil.avif) 78% 60%/cover';saatYaz()},boyut(){G3.boyut(M)},her(t,dt){if(!G3.iyi)return;if(oto&&!sakin)hd+=dt*.55;sa+=(hd-sa)*Math.min(1,dt*7);saatYaz();G3.ciz(YT(),sa)},tus(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft')return false}}},
 /* geçiş: Hokusai'nin dalgası sayfayı süpürür */
 gec:!sakin&&GecGL(`void main(){float A=en.x/en.y;float x=y>0.?v.x:1.-v.x;float vy=v.y;float X=mix(1.42,-1.35,p*p*(3.-2.*p)*.35+p*.65);float egr=.30*pow(1.-vy,1.7)-.16*sin(vy*3.1);float d=(x-X)+egr*1.05-.05*sin(vy*9.+t*5.);vec2 q=vec2(d*A,vy);
  float par=.030*abs(sin(vy*34.+gur(vec2(vy*9.,1.))*5.))+.045*gur(vec2(vy*13.,t*1.5))+.018*abs(sin(vy*95.+t*3.));float f=d+par;

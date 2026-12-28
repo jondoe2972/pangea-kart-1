@@ -103,7 +103,7 @@ class Kir{
   /* narın duruşu: yan yatmış, tacı sağ üste ve biraz bize doğru */
   const u=[.44,-.76,.48],l=Math.hypot(...u),Y=u.map(v=>v/l);let X=[1,0,0];const d=X[0]*Y[0];X=X.map((v,i)=>v-Y[i]*d);const lx=Math.hypot(...X);X=X.map(v=>v/lx);const Z=[X[1]*Y[2]-X[2]*Y[1],X[2]*Y[0]-X[0]*Y[2],X[0]*Y[1]-X[1]*Y[0]];
   const a=2.2,c=Math.cos(a),s=Math.sin(a),X2=X.map((v,i)=>v*c+Z[i]*s),Z2=Z.map((v,i)=>v*c-X[i]*s);this.O=new Float32Array([...X2,...Y,...Z2]);this.Y=Y;this.bastan()}
- async yukle(){const L=await Promise.all(['mermer','kabuk','ic','tane','egim','yaprak'].map(n=>GL.yuk(`nar/${n}.webp`))),g=this.g;this.d=L.map((i,k)=>GL.doku(g,i,{mip:true,tekrar:k===0}));
+ async yukle(){const L=await Promise.all(['mermer','kabuk','ic','tane','egim','yaprak'].map(n=>GL.yuk(`nar/${n}.avif`))),g=this.g;this.d=L.map((i,k)=>GL.doku(g,i,{mip:true,tekrar:k===0}));
   g.bindTexture(g.TEXTURE_2D,this.d[0]);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.MIRRORED_REPEAT);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.MIRRORED_REPEAT);this.var=1}
  bastan(){this.cat=0;this.cw=this.cl=0;this.cwH=this.clH=0;this.ac=0;this.acH=0;this.ak=0;this.akH=0;this.sar=0;this.tz=0;this.uc=0;this.yan=[-.08,-.10];this.yon([.02,.12,1]);this.taneKur()}
  /* çatlağın çıkacağı yön ve parçalar */

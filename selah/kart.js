@@ -2,7 +2,7 @@
 const $=(s,e=document)=>e.querySelector(s),FOT=[["Kudüs, akşam", "Jonny Gios, Unsplash"], ["Baalbek", "Fred Nassar, Unsplash"], ["Şam, Emevi Camii", "T Foz, Unsplash"], ["Şam, Emevi Camii avlusu", "T Foz, Unsplash"], ["Kahire, Nil", "Jens Aber, Unsplash"], ["Kahire, El-Ezher", "Hongbin, Unsplash"], ["Halep Kalesi", "muhammed almuhammed, Unsplash"], ["Atlılar", "Tobias Keller, Unsplash"], ["Kudüs surları", "Katalin Salles, Unsplash"], ["Siste atlar", "🇸🇮 Janko Ferlič, Unsplash"], ["Kudüs surlarında bir köşe", "Levi Meir Clancy, Unsplash"], ["Şam’da gece", "Laila H, Unsplash"], ["Armut", "Julia Ly, Unsplash"], ["Beyaz at", "Lucia Macedo, Unsplash"], ["Altın para", "Thomas Fatin, Unsplash"], ["Şam’da kuşlar", "abd sarakbi, Unsplash"], ["Kahire Kalesi", "Abdelhakeem Elshinnawi, Unsplash"], ["İskenderiye", "Martijn Vonk, Unsplash"], ["Buz kristalleri", "Sebastián Brito, Unsplash"]],OY=-1,NOT='Doğum yılı kesin değil; yaşlar 1138’e göre hesaplandı. Fotoğraflar yerlerin bugünkü hâlidir. Armut, buz, at, atlılar ve para temsilîdir.';
 const S=[
 ['kapak','<h1>Selahaddin<br>Eyyubi</h1><p>Savaştığı düşmanları bile onu cömertliğiyle anlattı.</p><button id="kaydir" data-git="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>Yukarı kaydır</button>','a','linear-gradient(#211229b0,#0000 15%,#0000 46%,#211229f2 78%)'],
-['duz','<h2 id="yb">Sen 25 yaşındasın.</h2><p id="yo" aria-live="polite"></p><small class="yn">Kendi yaşını bulmak için sayıları sağa sola çek.</small>','x','none'],
+['duz','<h2 id="yb">1163 yılı</h2><p id="yo" aria-live="polite"></p><small class="yn">Sayıları sağa sola çek.</small>','x','none'],
 ['kudus','<h2>Kudüs’ü 1187’de aldı</h2><p>Hıttin’de Haçlı ordusunu yendi. Üç ay sonra şehir teslim oldu.</p><p>Halkın çoğu fidye ödeyip güvenle ayrıldı. Birçok yoksul parasız bırakıldı, ama binlerce kişi de esir düştü.</p>','x','none'],
 ['armut','<h2>Hasta düşmanına meyve gönderdi</h2><p>İngiltere Kralı Aslan Yürekli Richard, onunla savaşırken ateşlenip yatağa düştü.</p><p>Selahaddin ona armut, şeftali ve dağdan getirilmiş kar yolladı. Savaş ise bir yandan sürüyordu.</p>','x','none'],
 ['at','<h2>Atı ölen krala yeni at yolladı</h2><p>Yafa’daki çarpışmada Richard’ın atı vuruldu. Selahaddin’in ona yeni bir at gönderdiği anlatılıyor.</p><p>Olay kesin değil. Yine de ikisi hakkında en çok anlatılan hikâye bu.</p>','x','none'],
@@ -23,7 +23,7 @@ const KB=window.KB={p:-1,git(i,yumusak){yol.scrollTo({top:i*yol.clientHeight,beh
 const sin=(a,b,x)=>Math.min(b,Math.max(a,x)),rast=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)},yum=x=>x*x*(3-2*x);let son=-1,hazir=()=>{};
 function ciz(){
   const H=yol.clientHeight,W=yol.clientWidth,p=yol.scrollTop/H;if(p===KB.p)return;KB.p=p;const n=Math.floor(p+1e-4),e=sin(0,1,p-n),g=e>.001;
-  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src){l.m.src=`${KLS}/${l.f}.webp`;l.m.decode?.().catch(()=>{})}const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
+  L.forEach((l,i)=>{if(Math.abs(i-p)<2.2&&i!==OY&&!l.m.src){l.m.src=`${KLS}/${l.f}.avif`;l.m.decode?.().catch(()=>{})}const ac=i===n||i===n+1&&g;l.z.style.visibility=ac?'visible':'hidden';if(!ac)return;const y=i===n+1;l.z.style.zIndex=y?40:20-i;l.z.style.clipPath=l.z.style.transform='none';l.z.style.opacity=1;if(g)kes(l.z,y,e,n,W,H)});
   gec.hidden=!g;if(g){const d=Math.min(1.5,devicePixelRatio||1);if(gec.width!==Math.round(W*d)||gec.height!==Math.round(H*d)){gec.width=Math.round(W*d);gec.height=Math.round(H*d)}kx.setTransform(d,0,0,d,0,0);kx.clearRect(0,0,W,H);ust(kx,e,n,W,H)}else L[n].z.style.setProperty('--k',0);
   const s=Math.round(p);if(s!==son){son=s;L.forEach((l,i)=>{l.z.classList.toggle('on',i===s);l.t.inert=i!==s});hazir(s);if(L[s+1])L[s+1].t.querySelectorAll('img').forEach(r=>r.decode?.().catch(()=>{}))}
 }
@@ -64,23 +64,23 @@ const C0=tuv(0),k0=cz(C0);
 const kus=(x,X,Y,s,f,a)=>{const k=Math.sin(f)*.55+.12;x.globalAlpha=a;x.beginPath();x.moveTo(X-s,Y-k*s);x.quadraticCurveTo(X-s*.45,Y-k*s*.9-s*.10,X,Y);x.quadraticCurveTo(X+s*.45,Y-k*s*.9-s*.10,X+s,Y-k*s);x.quadraticCurveTo(X+s*.42,Y-k*s*.55+s*.10,X,Y+s*.20);x.quadraticCurveTo(X-s*.42,Y-k*s*.55+s*.10,X-s,Y-k*s);x.fill();x.globalAlpha=1};
 function kapak(t){const[x,W,H]=k0(),[X,Y,sw]=sap(W,H),n=.5+.5*Math.sin(t*.0011),kx0=X(.520),ky=Y(.385);x.globalCompositeOperation='lighter';x.globalAlpha=.16+.26*n;x.drawImage(SR,kx0-sw*.17,ky-sw*.15,sw*.34,sw*.30);x.globalAlpha=.35+.5*n;x.drawImage(SR,X(.505)-sw*.035,Y(.375)-sw*.03,sw*.07,sw*.06);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#33203a';for(let i=0;i<11;i++){const u=((t*.000022+.62+i*.013+rast(i)*.05)%1.25)-.12,y=.235+rast(i+20)*.05-.045*Math.sin(u*3)+.004*Math.sin(t*.0013+i);kus(x,X(u),Y(y),sw*(.012+.006*rast(i+40)),t*.011+i*1.7,.85)}}
 /* yaş: sayı çekildikçe kum esintisi eski yeri götürür, yenisini getirir */
-const DG=1138,O_=[[5,'baalbek','Baalbek, bugün','O, 5 yaşında Baalbek’te yaşıyordu. Babası bu şehri yönetiyordu.','O bu yaşta Baalbek’te yaşıyordu. Babası bu şehri yönetiyordu.'],
-[9,'emevi','Şam, Emevi Camii, bugün','O bu yaşlarda Şam’daydı. Babası şehrin ileri gelenlerinden biri olmuştu.','O bu yaşlarda Şam’da büyüyordu. Ailesi bu şehre yerleşmişti.'],
-[14,'halep','Halep Kalesi, bugün','O, 14 yaşında Halep’e, amcasının yanına gitti ve onun hizmetine girdi.','O bu yaşta Halep’te, komutan olan amcasının yanında yetişiyordu.'],
-[18,'atlar','Siste atlar, temsilî','O bu yaşlarda Suriye’nin hükümdarı Nureddin’in yanındaydı. At üstünde çevgan oynamayı seviyordu.','O bu yaşlarda henüz tanınmıyordu. Hükümdar Nureddin’in yanında görev yapıyor, at üstünde çevgan oynuyordu.'],
-[26,'nil','Kahire, Nil, bugün','O, 26 yaşında amcasının ordusuyla ilk kez Mısır’a gitti.','O bu yaşta Mısır seferlerine katılan genç bir komutandı.'],
-[29,'iskender','İskenderiye, bugün','O, 29 yaşında kuşatılan İskenderiye’yi savundu. İlk büyük sınavı buydu.','O, 30 yaşına geldiğinde kuşatma görmüş bir komutandı. Henüz hiçbir yeri yönetmiyordu.'],
-[31,'ezher','Kahire, El-Ezher, bugün','O, 31 yaşında Mısır’ın veziri oldu. Genç olduğu için onu kolay yöneteceklerini düşünmüşlerdi.','O bu yaşta Mısır’ı yönetiyordu. Kâğıt üstünde hâlâ Nureddin’e bağlıydı, ama araları açılmıştı.'],
-[36,'sam','Şam, Emevi Camii, bugün','O, 36 yaşında Şam’a savaşmadan girdi. Büyüdüğü şehir artık onundu.','O bu yaşta hem Mısır’ı hem Şam’ı yönetiyordu.'],
-[38,'kale','Kahire Kalesi’ndeki cami, bugün','O, 38 yaşında Kahire Kalesi’nin yapımını başlattı. Kale bugün hâlâ ayakta.','O bu yaşlarda Suriye’deki şehirleri tek yönetim altında toplamaya çalışıyordu.'],
-[45,'halep','Halep Kalesi, bugün','O, 45 yaşında Halep’i de aldı. Mısır ile Suriye artık onun yönetimindeydi.','O bu yaşta Mısır’dan Suriye’ye uzanan bir ülkeyi yönetiyordu.'],
-[49,'hittin','Atlılar, temsilî','O, 49 yaşında Hıttin’de Haçlı ordusunu yendi ve üç ay sonra Kudüs’e girdi.',''],
-[50,'kule','Kudüs surları, bugün','O bu yaşta Haçlıların elindeki kaleleri birer birer alıyordu.','O bu yaşta Akkâ’yı kuşatan Haçlılarla savaşıyordu. Kuşatma iki yıl sürdü.'],
-[53,'hittin','Atlılar, temsilî','O, 53 yaşında Aslan Yürekli Richard ile karşı karşıya geldi.',''],
-[54,'surlar','Kudüs surları, bugün','O, 54 yaşında Richard ile barış yaptı. Hristiyan hacılar Kudüs’ü güvenle ziyaret edebilecekti.',''],
-[55,'gece','Şam, bugün','O, 55 yaşında Şam’da ateşli bir hastalıktan öldü.','']];
-const EN=5,EB=80,evre=n=>{let k=0;O_.forEach((o,i)=>{if(n>=o[0])k=i});return k},cumle=n=>{const o=O_[evre(n)];return n>55?`O bu yaşı göremedi. 55 yaşında öldü, senden ${n-55} yaş küçüktü.`:n===o[0]?o[3]:o[4]};
-const CY=tuv(1),C1=tuv(1),k1=cz(C1);CY.after(C1);const FT={};const foto=a=>FT[a]||(FT[a]=(()=>{const m=new Image;m.src='selah/y-'+a+'.webp';return m})());
+const DG=1138,O_=[[5,'baalbek','Baalbek, bugün','5 yaşında Baalbek’te yaşıyordu. Babası bu şehri yönetiyordu.','Bu yaşta Baalbek’te yaşıyordu. Babası bu şehri yönetiyordu.'],
+[9,'emevi','Şam, Emevi Camii, bugün','Bu yaşlarda Şam’daydı. Babası şehrin ileri gelenlerinden biri olmuştu.','Bu yaşlarda Şam’da büyüyordu. Ailesi bu şehre yerleşmişti.'],
+[14,'halep','Halep Kalesi, bugün','14 yaşında Halep’e, amcasının yanına gitti ve onun hizmetine girdi.','Bu yaşta Halep’te, komutan olan amcasının yanında yetişiyordu.'],
+[18,'atlar','Siste atlar, temsilî','Bu yaşlarda Suriye’nin hükümdarı Nureddin’in yanındaydı. At üstünde çevgan oynamayı seviyordu.','Bu yaşlarda henüz tanınmıyordu. Hükümdar Nureddin’in yanında görev yapıyor, at üstünde çevgan oynuyordu.'],
+[26,'nil','Kahire, Nil, bugün','26 yaşında amcasının ordusuyla ilk kez Mısır’a gitti.','Bu yaşta Mısır seferlerine katılan genç bir komutandı.'],
+[29,'iskender','İskenderiye, bugün','29 yaşında kuşatılan İskenderiye’yi savundu. İlk büyük sınavı buydu.','30 yaşına geldiğinde kuşatma görmüş bir komutandı. Henüz hiçbir yeri yönetmiyordu.'],
+[31,'ezher','Kahire, El-Ezher, bugün','31 yaşında Mısır’ın veziri oldu. Genç olduğu için onu kolay yöneteceklerini düşünmüşlerdi.','Bu yaşta Mısır’ı yönetiyordu. Kâğıt üstünde hâlâ Nureddin’e bağlıydı, ama araları açılmıştı.'],
+[36,'sam','Şam, Emevi Camii, bugün','36 yaşında Şam’a savaşmadan girdi. Büyüdüğü şehir artık onundu.','Bu yaşta hem Mısır’ı hem Şam’ı yönetiyordu.'],
+[38,'kale','Kahire Kalesi’ndeki cami, bugün','38 yaşında Kahire Kalesi’nin yapımını başlattı. Kale bugün hâlâ ayakta.','Bu yaşlarda Suriye’deki şehirleri tek yönetim altında toplamaya çalışıyordu.'],
+[45,'halep','Halep Kalesi, bugün','45 yaşında Halep’i de aldı. Mısır ile Suriye artık onun yönetimindeydi.','Bu yaşta Mısır’dan Suriye’ye uzanan bir ülkeyi yönetiyordu.'],
+[49,'hittin','Atlılar, temsilî','49 yaşında Hıttin’de Haçlı ordusunu yendi ve üç ay sonra Kudüs’e girdi.',''],
+[50,'kule','Kudüs surları, bugün','Bu yaşta Haçlıların elindeki kaleleri birer birer alıyordu.','Bu yaşta Akkâ’yı kuşatan Haçlılarla savaşıyordu. Kuşatma iki yıl sürdü.'],
+[53,'hittin','Atlılar, temsilî','53 yaşında Aslan Yürekli Richard ile karşı karşıya geldi.',''],
+[54,'surlar','Kudüs surları, bugün','54 yaşında Richard ile barış yaptı. Hristiyan hacılar Kudüs’ü güvenle ziyaret edebilecekti.',''],
+[55,'gece','Şam, bugün','55 yaşında Şam’da ateşli bir hastalıktan öldü.','']];
+const EN=5,EB=55,evre=n=>{let k=0;O_.forEach((o,i)=>{if(n>=o[0])k=i});return k},cumle=n=>{const o=O_[evre(n)];return n===o[0]?o[3]:o[4]};
+const CY=tuv(1),C1=tuv(1),k1=cz(C1);CY.after(C1);const FT={};const foto=a=>FT[a]||(FT[a]=(()=>{const m=new Image;m.src='selah/y-'+a+'.avif';return m})());
 let G1=null,yas=25,he=25,son_=25,cek=null,hz=0,A_=null,B_=null,ug=1,yn=1,YB=600,H1=0,TX={};
 const YF=`uniform sampler2D t0,t1;uniform vec4 b;uniform vec3 w;uniform float s;
 float h1(vec2 q){return fract(sin(dot(q,vec2(41.3,289.1)))*43758.5453);}float gu(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}float fb(vec2 q){return .5*gu(q)+.3*gu(q*2.3+7.)+.2*gu(q*5.1+3.);}
@@ -92,7 +92,7 @@ o=mix(o,z,smoothstep(.62,1.,y));o=mix(o,o*.72,smoothstep(.16,0.,y));gl_FragColor
 function kurG(){const g=CY.getContext('webgl',{premultipliedAlpha:false,alpha:false});if(!g)return 0;const s=(t,k)=>{const q=g.createShader(t);g.shaderSource(q,k);g.compileShader(q);if(!g.getShaderParameter(q,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(q));return q},P=g.createProgram();g.attachShader(P,s(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));g.attachShader(P,s(g.FRAGMENT_SHADER,'precision highp float;varying vec2 v;'+YF));g.bindAttribLocation(P,0,'a');g.linkProgram(P);g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);TX={};const u=n=>g.getUniformLocation(P,n);return{g,b:u('b'),w:u('w'),s:u('s'),t0:u('t0'),t1:u('t1')}}
 CY.addEventListener('webglcontextlost',e=>{e.preventDefault();G1=null;CY._k=1});CY.addEventListener('webglcontextrestored',()=>{CY._k=0});
 const dok=(g,a)=>{if(TX[a])return TX[a];const T=g.createTexture();g.bindTexture(g.TEXTURE_2D,T);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,FT[a]);for(const[k,v]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,v);return TX[a]=T};
-const yb=document.getElementById('yb'),yo=document.getElementById('yo'),yaz_=n=>{yb.textContent=`Sen ${n} yaşındasın.`;yo.textContent=cumle(n);H1=0};yaz_(25);
+const yb=document.getElementById('yb'),yo=document.getElementById('yo'),yaz_=n=>{yb.textContent=`${1138+n} yılı`;yo.textContent=cumle(n);H1=0};yaz_(25);
 const gor=n=>O_[evre(n)][1];
 function yasS(t,dt){const[x,W,H]=k1();if(H1!==H){H1=H;YB=yb.getBoundingClientRect().top-C1.getBoundingClientRect().top}
  if(!cek){if(Math.abs(hz)>.4){he=Math.max(EN,Math.min(EB,he+hz*dt));hz*=Math.exp(-dt*3.4);yas=he;if(Math.abs(hz)<=.4||he<=EN||he>=EB){hz=0;he=Math.round(he)}}else{he=Math.round(he);yas+=(he-yas)*(1-Math.exp(-dt*11))}}
@@ -109,7 +109,7 @@ const birak=e=>{if(!cek)return;const c=cek;cek=null;if(!c.o){hz=0;if(e.type==='p
 /* Kudüs: bulut gölgeleri taşların üstünden geçer */
 const C2=tuv(2),k2=cz(C2,1);function kudus(t){const[x,W,H]=k2(),[X,Y,sw]=sap(W,H);x.save();x.beginPath();x.moveTo(X(0),Y(.245));x.lineTo(X(.335),Y(.243));x.lineTo(X(.335),Y(.205));x.lineTo(X(.715),Y(.200));x.lineTo(X(.715),Y(.243));x.lineTo(X(1),Y(.245));x.lineTo(X(1),Y(.60));x.lineTo(X(0),Y(.60));x.clip();for(let i=0;i<5;i++){const u=((t*.00003+i*.31+rast(i)*.1)%1.8)-.4,w=sw*(.55+.35*rast(i+3));x.globalAlpha=.62;x.drawImage(KO,X(u)-w/2,Y(.20+.05*i)-w*.13,w,w*.34)}x.restore();x.globalAlpha=1}
 /* armut: üstünü kar kristalleri sarar */
-const CB=tuv(3);let G3=null,t3=0;const IA=new Image,IB=new Image;IA.src='selah/armut.webp';IB.src='selah/buz.webp';
+const CB=tuv(3);let G3=null,t3=0;const IA=new Image,IB=new Image;IA.src='selah/armut.avif';IB.src='selah/buz.avif';
 function buz(t){const W=yol.clientWidth,H=yol.clientHeight;if(G3===null){G3=gl_(CB,`uniform sampler2D a0,b0;uniform vec4 k;uniform vec2 z;void main(){vec2 p=vec2(gl_FragCoord.x,k.y-gl_FragCoord.y);vec2 u=(p-k.zw)/z;vec3 c=texture2D(a0,u).rgb;float y=u.y*2340./1500.;if(y<1.){float f=texture2D(b0,vec2(u.x/3.,y)).r,m=texture2D(b0,vec2((1.+u.x)/3.,y)).r,g=texture2D(b0,vec2((2.+u.x)/3.,y)).r;m*=step(.003,u.x)*step(u.x,.997);float s=k.x,e=smoothstep(1.-s*1.25,1.-s*1.25+.16,1.-g)*m,kn=smoothstep(.0,.5,e)*(1.-smoothstep(.5,1.,e));float l=dot(c,vec3(.3,.55,.15));vec3 b=mix(c,vec3(.70,.82,1.)*(.10+l*1.0),e*.44);b+=vec3(.82,.92,1.)*pow(f,1.5)*e*(.14+.62*l)*(1.-.55*l)+vec3(.8,.92,1.)*kn*.22*f;c=b;}gl_FragColor=vec4(c,1.);}`,(g,u)=>{g.uniform1i(u.a0,0);g.uniform1i(u.b0,1)})||0;if(G3){G3.doku(0,IA.src);G3.doku(1,IB.src)}}
  if(!G3||G3.hz<2){CB.style.opacity=0;return}CB.style.opacity=1;const g=G3.g,d=Math.min(2,devicePixelRatio||1);boyut(CB,W,H,d);g.viewport(0,0,CB.width,CB.height);const[X,Y,sw,sh]=sap(W,H),s=RM?1:yu((t-t3-500)/4200);g.uniform4f(G3.u.k,s,CB.height,X(0)*d,Y(0)*d);g.uniform2f(G3.u.z,sw*d,sh*d);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
 /* at: soğukta verdiği nefes */

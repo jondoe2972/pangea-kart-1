@@ -1,0 +1,19 @@
+/* Kalıp kartların yazı tipleri. kbN başlık, kmN metin; N = veri dosyasındaki yazi. Hepsi SIL Open Font License. */
+@font-face{font-family:kb0;font-weight:800;font-display:block;src:url(kb0.woff2) format('woff2')}
+@font-face{font-family:km0;font-weight:500;font-display:block;src:url(km0-500.woff2) format('woff2')}
+@font-face{font-family:km0;font-weight:700;font-display:block;src:url(km0-700.woff2) format('woff2')}
+@font-face{font-family:kb1;font-weight:400;font-display:block;src:url(kb1.woff2) format('woff2')}
+@font-face{font-family:km1;font-weight:500;font-display:block;src:url(km1-500.woff2) format('woff2')}
+@font-face{font-family:km1;font-weight:700;font-display:block;src:url(km1-700.woff2) format('woff2')}
+@font-face{font-family:kb2;font-weight:900;font-display:block;src:url(kb2.woff2) format('woff2')}
+@font-face{font-family:km2;font-weight:500;font-display:block;src:url(km2-500.woff2) format('woff2')}
+@font-face{font-family:km2;font-weight:700;font-display:block;src:url(km2-700.woff2) format('woff2')}
+@font-face{font-family:kb3;font-weight:400;font-display:block;src:url(kb3.woff2) format('woff2')}
+@font-face{font-family:km3;font-weight:500;font-display:block;src:url(km3-500.woff2) format('woff2')}
+@font-face{font-family:km3;font-weight:700;font-display:block;src:url(km3-700.woff2) format('woff2')}
+@font-face{font-family:kb4;font-weight:700;font-display:block;src:url(kb4.woff2) format('woff2')}
+@font-face{font-family:km4;font-weight:500;font-display:block;src:url(km4-500.woff2) format('woff2')}
+@font-face{font-family:km4;font-weight:700;font-display:block;src:url(km4-700.woff2) format('woff2')}
+@font-face{font-family:kb5;font-weight:400;font-display:block;src:url(kb5.woff2) format('woff2')}
+@font-face{font-family:km5;font-weight:500;font-display:block;src:url(km5-500.woff2) format('woff2')}
+@font-face{font-family:km5;font-weight:700;font-display:block;src:url(km5-700.woff2) format('woff2')}

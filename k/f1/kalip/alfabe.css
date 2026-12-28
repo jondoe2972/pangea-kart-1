@@ -1,0 +1,10 @@
+/* alfabe: taş tam ekran, yazı altta */
+#harf{background:#1a120d;--yy:#f7f3ec;--vv:#ffd46b}.alf .ta{position:absolute;inset:0;width:100%;height:100%}.alf .ta.yok{display:none}
+.alf .kr{position:absolute;inset:42% 0 0;background:linear-gradient(#0c0a0a00,#0c0a0a99 30%,#0c0a0ae0 62%,#0c0a0af5);pointer-events:none}
+.alf .yo{position:absolute;inset:0;z-index:1;touch-action:none;cursor:ew-resize}.alf .yo:focus-visible{outline:2px solid #ffd46b;outline-offset:-4px}
+.alf .yz{bottom:176px;color:#f7f3ec;pointer-events:none}.alf .ev{transition:opacity .15s}.alf .ev.git{opacity:0}.alf .e{display:block;font:var(--ag,800) 32px/1.06 var(--bf);letter-spacing:var(--hs,0)}.alf .c{font-size:18px;line-height:1.36;margin-top:8px;font-weight:500}
+.alf .hr{position:absolute;z-index:2;left:24px;right:24px;bottom:112px;display:flex;justify-content:space-between;pointer-events:none}.alf .hr button{pointer-events:auto;width:48px;height:48px;padding:0;background:none;border:0;color:#f7f3ec;opacity:.55;font:var(--ag,800) 27px/48px var(--bf);position:relative}.alf .hr .a{opacity:1;color:#ffd46b}.alf .hr .a:after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:3px;background:#ffd46b;border-radius:2px}
+.alf .yd{position:absolute;z-index:2;left:50%;translate:-50% 0;bottom:58px;display:flex;align-items:center;gap:4px;color:#f7f3ec;pointer-events:none}.alf .yd>button{pointer-events:auto;width:46px;height:46px;display:grid;place-items:center;color:inherit;background:none;border:0;padding:0;transition:opacity .2s}.alf .yd svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.alf .bas .g,.alf .son .i{opacity:.28}
+.alf .fr{min-width:212px;text-align:center;font-weight:700;font-size:17px;line-height:1.2}
+@media(max-width:360px),(max-height:620px){.alf .yz{bottom:140px}.alf .hr{bottom:86px;left:18px;right:18px}.alf .yd{bottom:38px}.alf .e{font-size:25px}.alf .c{font-size:15.5px;margin-top:5px}}
+@media(min-height:800px){.alf .e{font-size:36px}.alf .c{font-size:19.5px}}

@@ -1,0 +1,7 @@
+/* yildiz: üstte ölçek sahnesi, altta yazı */
+#yildiz{background:#080607;--yy:#f7f1e6;--vv:#ff9a6b}.yld .gl,.yld .ov{position:absolute;inset:0;width:100%;height:100%}.yld .gl.yok{display:none}.yld .ov{pointer-events:none}
+.yld .yo{position:absolute;inset:0;z-index:1;touch-action:none;cursor:ew-resize}.yld .yo:focus-visible{outline:2px solid #ff9a6b;outline-offset:-4px}
+.yld .yz{bottom:112px;color:#f7f1e6;pointer-events:none}.yld .ev{transition:opacity .15s}.yld .ev.git{opacity:0}.yld .e{display:block;font:var(--ag,800) 30px/1.08 var(--bf);letter-spacing:var(--hs,0)}.yld .c{font-size:18px;line-height:1.36;margin-top:7px;font-weight:500}
+.yld .yd{position:absolute;z-index:2;left:50%;translate:-50% 0;bottom:58px;display:flex;align-items:center;gap:4px;color:#f7f1e6;pointer-events:none}.yld .yd>button{pointer-events:auto;width:46px;height:46px;display:grid;place-items:center;color:inherit;background:none;border:0;padding:0;transition:opacity .2s}.yld .yd svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.yld .bas .g,.yld .son .i{opacity:.28}.yld .fr{min-width:190px;text-align:center;font-weight:700;font-size:17px;line-height:1.2}
+@media(max-width:360px),(max-height:620px){.yld .yz{bottom:84px}.yld .yd{bottom:38px}.yld .e{font-size:23px}.yld .c{font-size:15.5px;margin-top:4px}}
+@media(min-height:800px){.yld .e{font-size:34px}.yld .c{font-size:19.5px}}

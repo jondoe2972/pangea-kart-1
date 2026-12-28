@@ -1,0 +1,15 @@
+/* yasa: imza sahnesinin yerleşimi */
+.ysa .yo{position:absolute;inset:0;z-index:2;touch-action:none;cursor:ew-resize}
+.ysa .yz{bottom:128px;pointer-events:none}.ysa .ilk,.ysa .ev{position:absolute;left:24px;right:24px;bottom:0;transition:opacity .28s,translate .45s cubic-bezier(.3,.7,.2,1)}
+.ysa .ilk h2{line-height:1.02}.ysa .ilk p{font-size:calc(17.5px*var(--o,1));line-height:1.34;margin-top:10px}
+.ysa .ilk.git{opacity:0;translate:-46px 0}.ysa .ev.sak,.ysa .ev.git{opacity:0}.ysa .ev.sak{translate:40px 0}
+.ysa .e{display:block;font:var(--ag,800) calc(29px*var(--o,1))/1.08 var(--bf);color:var(--kv);letter-spacing:var(--hs,0)}
+.ysa .ev.gn .e{color:color-mix(in srgb,var(--kv) 50%,var(--ky))}
+.ysa .c{font-size:calc(18.5px*var(--o,1));line-height:1.34;margin-top:7px!important;font-weight:500;text-wrap:pretty}
+.ysa .n{display:block;margin-top:6px;font-size:13.5px;line-height:1.25;opacity:.86}
+.ysa .cz{position:absolute;z-index:3;left:0;right:0;bottom:66px;width:100%;height:50px;touch-action:none;cursor:ew-resize}.ysa .cz:focus-visible{outline:2px solid var(--kv);outline-offset:-3px}
+.ysa .cn{position:absolute;z-index:3;left:24px;bottom:25px;font-size:13px;line-height:1.2;color:var(--ky);opacity:0;transition:opacity .35s;pointer-events:none}.ysa .cn.var{opacity:.9}
+.ysa .byk{display:none}.gsiz .ysa .byk{display:block;position:absolute;text-align:center;line-height:1}
+.c-halka .cz{-webkit-mask:linear-gradient(#0000,#000 36% 72%,#0000);mask:linear-gradient(#0000,#000 36% 72%,#0000)}
+@media(max-width:360px),(max-height:620px){.ysa .yz{bottom:104px}.ysa .ilk,.ysa .ev{left:20px;right:20px}.ysa .cz{bottom:56px;height:42px}.ysa .e{font-size:calc(23px*var(--o,1))}.ysa .c{font-size:calc(16px*var(--o,1))}.ysa .ilk p{font-size:calc(15.5px*var(--o,1))}.ysa .cn{left:20px;bottom:22px}.ysa .n{font-size:12.5px}}
+@media(min-height:840px){.ysa .yz{bottom:140px}.ysa .cz{bottom:72px;height:56px}.ysa .e{font-size:calc(33px*var(--o,1))}.ysa .c{font-size:calc(20px*var(--o,1))}.ysa .ilk p{font-size:calc(19px*var(--o,1))}}

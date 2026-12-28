@@ -1,0 +1,27 @@
+/* mum: karanlıkta ışık sahnesinin yerleşimi */
+.mmm .yo{position:absolute;inset:0;z-index:2;touch-action:none;cursor:grab}
+.mmm .yz{bottom:122px;pointer-events:none}.mmm.m-ust .yz{bottom:auto;top:64px}
+.mmm .ilk,.mmm .ev{position:absolute;left:24px;right:24px;bottom:0}.mmm.m-ust :is(.ilk,.ev){bottom:auto;top:0}
+.mmm .ilk{transition:opacity .3s,translate .5s cubic-bezier(.3,.7,.2,1)}.mmm .ilk h2{line-height:1.02;text-wrap:balance}.mmm .ilk p{font-size:18px;line-height:1.36;margin-top:10px}.mmm .ilk b{font-weight:700;color:var(--kv)}
+.mmm .ilk.git{opacity:0;translate:0 -18px;visibility:hidden;transition:opacity .3s,translate .5s,visibility 0s .5s}
+.mmm h3{margin:0;font-family:var(--bf);font-weight:var(--ag);letter-spacing:var(--hs);line-height:1.06;color:var(--kv);text-wrap:balance}
+.mmm .c{font-size:19.5px;line-height:1.33;margin-top:7px}.mmm .ev{opacity:0}.mmm .ev.gel{opacity:1}
+.mmm .tep{position:absolute;inset:0;pointer-events:none;opacity:0}
+/* duraklar: bulunan yer kadar ışık yanar. Biçimi ışığın türüne göre değişir */
+.mmm .dz{position:absolute;z-index:3;left:16px;bottom:62px;height:48px;display:flex;align-items:center}
+.mmm .dg{flex:none;width:44px;height:48px;display:grid;place-items:center;color:var(--ky);transition:opacity .3s}.mmm .dg svg{width:32px;height:32px;padding:5px;border-radius:50%;border:1.5px solid color-mix(in srgb,currentColor 70%,transparent);background:var(--gz,#0009);fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.mmm .dg:active svg{background:var(--kv);color:#000}.mmm .dg:disabled{opacity:.3;pointer-events:none}
+.mmm .cz{height:48px;display:flex;touch-action:none;border-radius:8px}.mmm .cz:focus-visible{outline:2px solid var(--kv);outline-offset:-2px}
+.mmm .cz i{position:relative;width:38px;height:48px;cursor:pointer}.mmm .cz i::before{content:'';position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-6px 0 0 -6px;border:1.6px solid var(--ky);opacity:.72;border-radius:50%;transition:background .4s,opacity .4s,scale .4s,border-color .4s,box-shadow .4s}
+.mmm .cz i.v::before{background:var(--kv);border-color:var(--kv);opacity:1}.mmm .cz i.bu::before{scale:1.4;box-shadow:0 0 14px 2px var(--kv)}
+.t-mum .cz i::before{width:9px;height:15px;margin:-8px 0 0 -5px;border-radius:50% 50% 50% 50%/68% 68% 32% 32%}
+.t-kandil .cz i::before{width:12px;height:12px;border-radius:0 60% 60% 60%;rotate:45deg}
+.t-mesale .cz i::before{width:10px;height:18px;margin:-10px 0 0 -5px;border-radius:60% 30% 50% 50%/75% 60% 30% 30%}
+.t-gun .cz i::before{width:13px;height:17px;margin:-9px 0 0 -7px;border-radius:0}
+.t-fener .cz i::before{width:12px;height:12px}
+.mmm .cn{position:absolute;z-index:3;left:24px;bottom:25px;font-size:13px;line-height:1.2;color:var(--ky);opacity:.95;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.mmm .ev.gel>*{animation:gir .6s cubic-bezier(.2,.7,.2,1) both}.mmm .ev.gel>.c{animation-delay:.09s}}
+@media(max-width:360px),(max-height:620px){.mmm .yz{bottom:98px}.mmm.m-ust .yz{top:58px}.mmm .ilk,.mmm .ev{left:20px;right:20px}.mmm .ilk p{font-size:15.8px;margin-top:7px}.mmm .c{font-size:16.6px;margin-top:5px}.mmm .dz{bottom:50px;left:12px;height:44px}.mmm .cz,.mmm .dg{height:44px}.mmm .dg{width:40px}.mmm .cz i{height:44px;width:36px}.mmm .cn{left:20px;bottom:22px}}
+@media(min-height:810px){.mmm .yz{bottom:134px}.mmm.m-ust .yz{bottom:auto}.mmm .dz{bottom:70px}.mmm .c{font-size:21.5px}.mmm .ilk p{font-size:19.5px}}
+.mmm.soner .dz{opacity:0;transition:opacity .2s}
+/* Geç: ışık arkasında gezerken de okunsun diye koyu bir zemin taşır */
+#gecd::before{background:var(--gz,#0009);border-color:color-mix(in srgb,currentColor 75%,transparent);opacity:1}

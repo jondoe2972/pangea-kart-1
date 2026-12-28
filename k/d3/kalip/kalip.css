@@ -1,0 +1,31 @@
+/* kalip.css: kalıp kartların ortak görünüşü. Renkler kalip.js'te fotoğraftan çıkar:
+   --z zemin, --y yazı, --v vurgu · fotoğraf üstünde: --kd koyu örtü, --ky yazı, --kv vurgu · açık fotoğrafta: --ad örtü, --ay yazı, --av vurgu */
+#k{background:var(--z,#4a4a42);color:var(--y,#fff);font-family:var(--mf);font-weight:500}
+.yt0{--bf:kb0;--mf:km0;--ag:800;--hs:-.02em}.yt1{--bf:kb1;--mf:km1;--ag:400;--hs:-.012em}.yt2{--bf:kb2;--mf:km2;--ag:900;--hs:-.005em}.yt3{--bf:kb3;--mf:km3;--ag:400;--hs:-.015em}.yt4{--bf:kb4;--mf:km4;--ag:700;--hs:-.04em}.yt5{--bf:kb5;--mf:km5;--ag:400;--hs:0em}
+#sahne{position:absolute;inset:0;width:100%;height:100%;z-index:0}.s{z-index:1}.ort{position:absolute;inset:0;pointer-events:none}
+h1,h2,.byk,#liste button,#kaynak h3{font-family:var(--bf);font-weight:var(--ag);letter-spacing:var(--hs);overflow-wrap:normal}
+.yz{position:absolute;left:0;right:0;z-index:1;padding:0 24px;--yy:var(--ky);--vv:var(--kv);color:var(--yy)}.acz .yz{--yy:var(--ay);--vv:var(--av)}
+.yz p{text-wrap:pretty}
+/* düğmeler */
+#kapat,#menu{color:var(--nu)}#geri,#ileri{color:var(--na)}:is(#kapat,#menu,#geri,#ileri){transition:color .3s;filter:drop-shadow(0 0 5px #0007)}.nuk :is(#kapat,#menu){filter:drop-shadow(0 0 5px #fff9)}
+#gecd{color:var(--nu);filter:none;font-weight:700}#gecd::before{background:none;border-width:1.5px;opacity:.75}
+/* kapak */
+.kpk .yz{bottom:62px}h1{line-height:.95;text-wrap:balance}.cm{font-size:19px;line-height:1.34;margin-top:13px;max-width:21em}
+.k-ust .yz{bottom:auto;top:62px}
+.k-arka .yz{bottom:62px;top:58px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;align-items:center}.k-arka h1{width:100%;line-height:.92}.k-arka .cm{margin:0}
+.k-dik .yz{bottom:62px;padding-left:24px}.k-dik h1{position:absolute;left:20px;bottom:calc(100% + 14px);white-space:nowrap;transform-origin:0 100%;transform:translateY(0) rotate(-90deg) translateY(100%);line-height:.9;color:var(--kv);width:max-content}
+/* bilgi */
+.blg .yz{bottom:64px}.d-ust .yz{bottom:auto;top:64px}.blg h2{font-size:calc(36px*var(--o,1));line-height:1.03;text-wrap:balance}.blg .yz p{font-size:calc(17.5px*var(--o,1));line-height:1.38;margin-top:calc(9px*var(--o,1))}.blg .yz p:first-of-type{margin-top:12px}
+.blg .byk{position:absolute;left:0;right:0;top:max(11%,76px);margin:auto;width:max-content;line-height:.9;white-space:nowrap}
+/* sorular: üstte fotoğraf, altta fotoğraftan çıkan düz renk */
+.sor .zem{position:absolute;inset:0;background:linear-gradient(to bottom,color-mix(in srgb,var(--z) 0%,transparent) 0,color-mix(in srgb,var(--z) 0%,transparent) calc(var(--st) - 110px),color-mix(in srgb,var(--z) 62%,transparent) calc(var(--st) - 44px),var(--z) calc(var(--st) + 10px))}
+.sy{position:absolute;inset:var(--st,21%) 0 58px;display:flex;flex-direction:column}.sy h2{font-size:33px;line-height:1.05;padding:0 24px}.sor .sss{position:relative;top:0;bottom:auto;flex:1;min-height:0;margin-top:6px;padding:0 24px 6px}
+.sss button{font:700 18px/1.2 var(--mf);padding:11px 0;color:inherit}.sss button::after{background:var(--v);width:13px;height:13px}.sss button[aria-expanded=true]{color:var(--v)}.sss button[aria-expanded=true]::after{scale:.5}.sss div p{font-size:17px;line-height:1.38;opacity:0;transition:opacity .25s}.sss div.a p{opacity:1}
+#kay{align-self:flex-start;margin:6px 24px 0;font-size:16px;color:inherit;text-decoration-color:var(--v)}
+#kaynak,#liste{background:var(--z);color:var(--y)}#kaynak h3:first-child{margin-top:0}#liste button[aria-current=true]{color:var(--v)}.liste :is(#kapat,#menu),.kay-acik #kapat{color:var(--y)!important;filter:none!important}
+/* giriş ve çıkış */
+@media(prefers-reduced-motion:no-preference){.s .yz>*{transition:opacity .2s,translate .2s}.soner :is(.yz,.sy,.cz,.cn){opacity:0;translate:0 -14px;transition:opacity .2s,translate .2s}.soner .ort,.soner .zem{opacity:0;transition:opacity .45s}
+.s.acik :is(.kpk .yz>*,.blg .yz>*,.sy>*){}.kpk.acik .cm,.blg.acik .yz>*,.sor.acik .sy>*{animation:gir .62s cubic-bezier(.2,.7,.2,1) both}.kpk:not(.k-dik).acik h1:not(.arka){animation:gir .62s cubic-bezier(.2,.7,.2,1) both}.blg.acik .yz>:nth-child(2),.kpk.acik .cm,.sor.acik .sy>:nth-child(2){animation-delay:.10s}.blg.acik .yz>:nth-child(n+3),.sor.acik .sy>:nth-child(3){animation-delay:.18s}.s.acik :is(.ort,.zem){animation:bel .5s both}}
+@keyframes gir{from{opacity:0;translate:0 18px}}@keyframes bel{from{opacity:0}}
+@media(min-height:840px){.cm{font-size:21px}.blg h2{font-size:calc(41px*var(--o,1))}.blg .yz p{font-size:calc(19.5px*var(--o,1))}.sy h2{font-size:38px}.sss button{font-size:20px;padding:13px 0}.sss div p{font-size:18.5px}}
+@media(max-width:360px),(max-height:620px){.yz{padding:0 20px}.cm{font-size:16.5px;margin-top:9px}.blg h2{font-size:calc(27px*var(--o,1))}.blg .yz p{font-size:calc(15.5px*var(--o,1));line-height:1.32;margin-top:calc(6px*var(--o,1))}.kpk .yz,.blg .yz{bottom:54px}.k-ust .yz,.d-ust .yz{bottom:auto;top:62px}.k-arka .yz{bottom:54px;top:50px}.sy{bottom:50px}.sy h2{font-size:26px;padding:0 20px}.sor .sss{padding:0 20px 4px}.sss button{font-size:15.8px;padding:6px 0;min-height:40px}.sss div p{font-size:15.2px}#kay{margin:2px 20px 0;font-size:15px}}

@@ -1,0 +1,5 @@
+@import url(arazi.css);
+.kab .anl{text-align:left}.kab .trh{font-size:54px}.kab .anl .c{margin-left:0}.kab .st{font-weight:700;color:#fff;font-size:15px;font-variant-numeric:tabular-nums}.kab .cn{bottom:19px;max-width:62%}.kab .cn span{display:block}
+.gun{position:absolute;left:24px;right:24px;bottom:74px;height:1.5px;background:linear-gradient(90deg,#fff1,#ffb27a 12%,#fff 50%,#ff9a5e 88%,#fff1);z-index:2}.gun i{position:absolute;top:-5.5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px #ffd9a099}
+.y-ust .anl{bottom:auto;top:66px}.y-orta .anl{text-align:center}.y-orta .anl .c{margin:9px auto 0}
+@media(min-height:840px){.kab .trh{font-size:62px}}@media(max-width:360px),(max-height:620px){.kab .trh{font-size:40px}.gun{left:20px;right:20px;bottom:62px}.kab .cn{bottom:14px}.y-ust .anl{top:52px;bottom:auto}}

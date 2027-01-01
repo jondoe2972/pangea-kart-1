@@ -71,7 +71,7 @@ class YasSahne{
   adim(dt,t){this.t=t;if(this.b){const ac=this.bek&&this.bek[0]!==this.b;this.u+=dt/(ac?.55:this.sakinMi()?2.6:1.6);if(this.u>=1){this.a=this.b;this.b=null;this.u=0;this.o.a=this.o.b;this.h=this.hb}}
     else if(this.h){const k=1-Math.exp(-dt*(this.sakinMi()?.9:2.4));for(let i=0;i<3;i++)this.o.a[i]+=(this.h[i]-this.o.a[i])*k}
     if(!this.b&&this.bek){const b=this.bek;this.bek=null;this.git(...b)}}
-  ciz(W,H,yr,su,ze,sal=1){if(!this.a||!this.var(this.a))return;if(!this.g)return this.duz(W,H,yr,su,ze);const g=this.g,P=this.P;if(!P||g.isContextLost())return;const n=P.u,S=this.D.s,A=S[this.a],B=S[this.b||this.a],tb=this.al(this.b||this.a),ta=this.al(this.a),t=this.t;
+  ciz(W,H,yr,su,ze,sal=1){if(!this.a||!this.var(this.a)){const g=this.g;if(g){g.clearColor(ze[0],ze[1],ze[2],1);g.clear(g.COLOR_BUFFER_BIT)}return}if(!this.g)return this.duz(W,H,yr,su,ze);const g=this.g,P=this.P;if(!P||g.isContextLost())return;const n=P.u,S=this.D.s,A=S[this.a],B=S[this.b||this.a],tb=this.al(this.b||this.a),ta=this.al(this.a),t=this.t;
     g.viewport(0,0,this.c.width,this.c.height);g.useProgram(P.p);g.bindVertexArray(this.va);
     /* yaş küçülürken aynı yolculuk geriye oynar */
     const sk=this.sakinMi(),ge=!sk&&this.b&&this.yn<0,u=this.b?(ge?1-this.u:this.u):0,e=lerp(u,u*u*(3-2*u),sk?1:.6),x=.034*Math.sin(t*.42)*sal,y=.016*Math.sin(t*.31+1)*sal,o=[0,0,0,0],X=ge?B:A,Z=ge?A:B,ox=this.o.a,oz=this.b?this.o.b:this.o.a;
